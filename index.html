@@ -39,7 +39,13 @@
     line-height:1.55;
   }
   button{font:inherit;cursor:pointer;min-height:44px}
-  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+  .wrap{max-width:1080px;margin:0 auto;
+    padding:calc(72px + env(safe-area-inset-top,0px))
+      calc(16px + env(safe-area-inset-right,0px))
+      calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+      calc(16px + env(safe-area-inset-left,0px))}
+  /* anchored/scrolled-to screens land below the status bar + floating lock */
+  section[id],.card,header.hero{scroll-margin-top:calc(78px + env(safe-area-inset-top,0px))}
   .hero{padding:14px 2px 8px}
   .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0 0 8px;letter-spacing:.01em}
   .hero p{margin:0;color:var(--muted);max-width:640px;font-size:16px}
@@ -345,7 +351,7 @@
   #dSession.d-live{position:relative;z-index:60;
     height:100svh;max-height:100svh;min-height:0;border:0;border-radius:0;
     display:flex;flex-direction:column;gap:8px;overflow:hidden;
-    padding:calc(10px + env(safe-area-inset-top,0px)) 14px
+    padding:calc(70px + env(safe-area-inset-top,0px)) 14px
       calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:linear-gradient(180deg,var(--bg),var(--bg2))}
   .d-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex:none}
@@ -395,7 +401,7 @@
      No stage chips or progress in here; training pauses while open. */
   #dMore{position:fixed;inset:0;z-index:240;overflow-y:auto;overscroll-behavior:contain;
     background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);
-    padding:calc(14px + env(safe-area-inset-top,0px)) 16px
+    padding:calc(16px + env(safe-area-inset-top,0px)) 16px
       calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #dMore[hidden]{display:none!important}
   .d-more-inner{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px;min-height:100%}
@@ -760,19 +766,22 @@
 
   /* bottom sheet */
   #sheetOverlay{position:fixed;inset:0;z-index:280;background:rgba(0,0,0,.62);
-    display:grid;place-items:end center}
+    display:grid;place-items:end center;
+    padding-top:calc(16px + env(safe-area-inset-top,0px))}
   #sheetOverlay[hidden]{display:none!important}
   .sheet{background:var(--card);border:1px solid var(--line);border-bottom:0;
-    border-radius:24px 24px 0 0;width:min(100%,640px);max-height:92svh;overflow-y:auto;
+    border-radius:24px 24px 0 0;width:min(100%,640px);max-height:100%;overflow-y:auto;
     overscroll-behavior:contain;padding:18px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  @media(min-width:700px){#sheetOverlay{place-items:center;padding:20px}
+  @media(min-width:700px){#sheetOverlay{place-items:center;
+    padding:calc(20px + env(safe-area-inset-top,0px)) 20px
+      calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .sheet{border-radius:24px;border-bottom:1px solid var(--line)}}
   .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
   .sheet-head h3{margin:0;font-size:21px}
   .sheet-close{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
     background:transparent;color:var(--ink);font-size:18px;font-weight:800}
   .sheet .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
-  .sheet input[type=text],.sheet input[type=number],.sheet select,.sheet textarea,
+  .sheet input[type=text],.sheet input[type=number],.sheet input[type=time],.sheet select,.sheet textarea,
   .combo-step select,.combo-step input[type=number]{
     width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);
     background:#101013;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
@@ -838,13 +847,13 @@
   .combo-total b{font-size:22px;color:#8fb8a8}
 
   /* combo running pill + transition */
-  body.combo-on .wrap{padding-top:64px}
+  body.combo-on .wrap{padding-top:calc(140px + env(safe-area-inset-top,0px))}
   body.combo-on.d-lock .wrap{padding-top:0}
-  body.combo-on #dSession.d-live{padding-top:calc(56px + env(safe-area-inset-top,0px))}
-  #comboBar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;
+  body.combo-on #dSession.d-live{padding-top:calc(134px + env(safe-area-inset-top,0px))}
+  #comboBar{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));left:50%;
     transform:translateX(-50%);z-index:235;display:flex;align-items:center;gap:10px;
     background:rgba(20,26,22,.94);border:1.5px solid #8fb8a8;border-radius:99px;
-    padding:7px 8px 7px 16px;box-shadow:var(--shadow);max-width:94vw}
+    padding:7px 8px 7px 16px;box-shadow:var(--shadow);max-width:calc(100vw - 24px)}
   #comboBar[hidden]{display:none!important}
   #comboBar span{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #comboBar span b{color:#8fb8a8}
@@ -852,11 +861,13 @@
     font-size:13.5px;background:#8fb8a8;color:#0b0b0d;min-height:40px}
   #comboBar button.stop{background:transparent;border:1.5px solid var(--warn);color:var(--warn)}
   #comboOverlay{position:fixed;inset:0;z-index:270;background:rgba(0,0,0,.72);
-    display:grid;place-items:center;padding:20px}
+    display:grid;place-items:center;
+    padding:calc(16px + env(safe-area-inset-top,0px)) 20px
+      calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #comboOverlay[hidden]{display:none!important}
   .combo-sheet{background:var(--card);border:1.5px solid #8fb8a8;border-radius:24px;
     width:min(100%,440px);padding:26px 22px;text-align:center;box-shadow:var(--shadow);
-    max-height:92svh;overflow-y:auto}
+    max-height:100%;overflow-y:auto}
   .combo-sheet .cs-big{font-size:27px;font-weight:800;line-height:1.25}
   .combo-sheet .cs-sub{color:var(--muted);margin:8px 0 0;font-size:15px}
   .combo-sheet .cs-next{margin:18px 0 4px;border:1px solid var(--line);border-radius:16px;
@@ -945,30 +956,114 @@
     .coffee-time{font-size:54px}
   }
 
-  /* ===== 一撳即鎖返咖啡畫面（任何畫面都撳到） ===== */
-  #quickLockBtn{position:fixed;z-index:330;
-    top:calc(10px + env(safe-area-inset-top,0px));right:12px;
-    width:54px;height:54px;min-height:54px;border-radius:50%;
-    border:1.5px solid rgba(245,130,31,.75);
-    background:rgba(12,10,9,.82);color:#ffb066;font-size:24px;line-height:1;
-    display:grid;place-items:center;padding:0;
-    box-shadow:0 8px 24px rgba(0,0,0,.45);
-    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  /* ===== 一撳即鎖返咖啡畫面 =====
+     唔再用浮動圓掣：頂部有一條預留高度嘅欄，內容永遠由欄下面開始，
+     捲動嗰陣欄係不透明底，唔會遮標題／返回／下一提示／底部控制。
+     欄嘅 z-index 低過所有 sheet／overlay；嗰啲畫面開咗嗰陣，
+     用返佢哋自己 header 入面嘅 ☕ 掣即鎖，唔同關閉掣重疊。 */
+  #quickLockBar{position:fixed;z-index:230;top:0;left:0;right:0;
+    height:calc(54px + env(safe-area-inset-top,0px));
+    padding:env(safe-area-inset-top,0px)
+      calc(12px + env(safe-area-inset-right,0px)) 0
+      calc(12px + env(safe-area-inset-left,0px));
+    display:flex;align-items:center;justify-content:flex-end;
+    background:rgba(11,11,13,.94);border-bottom:1px solid #2a2a2e;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  #quickLockBar:has(#quickLockBtn[hidden]){display:none}
+  #quickLockBtn{min-height:44px;border-radius:99px;padding:8px 18px;
+    border:1.5px solid rgba(245,130,31,.8);
+    background:rgba(245,130,31,.12);color:#ffb066;
+    font-size:16px;font-weight:800;line-height:1;white-space:nowrap}
   #quickLockBtn:active{background:#f5821f;color:#1a1005}
   #quickLockBtn[hidden]{display:none!important}
-  /* keep the floating lock clear of the combo pill / dildo clock
-     without shrinking any training stage */
-  body.combo-on #comboBar{left:calc(50% - 36px);max-width:calc(100vw - 88px)}
-  body.d-lock .d-top{padding-right:58px}
-  body.combo-on.d-lock #dSession.d-live{padding-top:calc(56px + env(safe-area-inset-top,0px))}
+  .coffee-lock-inline{flex:none;min-height:44px;border-radius:99px;
+    padding:8px 15px;border:1.5px solid rgba(245,130,31,.8);
+    background:rgba(245,130,31,.12);color:#ffb066;
+    font-size:15px;font-weight:800;line-height:1;white-space:nowrap}
+  .coffee-lock-inline:active{background:#f5821f;color:#1a1005}
+  .overlay-lock-row{display:flex;justify-content:flex-end;margin-bottom:10px}
+  .sheet-head h3{flex:1;min-width:0}
+  .d-sheet-head h3{flex:1;min-width:0}
+  @media(max-width:560px){
+    .d-sheet-head{gap:7px}
+    .d-sheet-head h3{font-size:19px}
+    .d-sheet-head button{padding:8px 13px;font-size:15px}
+    .coffee-lock-inline{padding:8px 11px;font-size:14px}
+  }
+
+  /* ===== 詳細教學（開發課程 + 肛塞） ===== */
+  details.guide-details{margin-top:14px;border:1.5px solid var(--accent);
+    border-radius:16px;padding:12px 15px;background:var(--soft)}
+  details.guide-details>summary{cursor:pointer;font-weight:900;
+    color:var(--accent);font-size:16.5px;min-height:32px;line-height:1.5}
+  .guide-pre{margin-top:8px}
+  .guide-rows{display:grid;gap:9px;margin:10px 0}
+  .guide-row{display:grid;grid-template-columns:104px 1fr;gap:10px;
+    align-items:start}
+  .guide-row b{color:var(--accent);font-size:14px;line-height:1.5;
+    padding-top:1px}
+  .guide-row span{color:var(--ink);font-size:15px;line-height:1.65;
+    min-width:0}
+  .guide-row.warn-row b{color:var(--warn)}
+  @media(max-width:560px){
+    .guide-row{grid-template-columns:1fr;gap:1px}
+    .guide-row b{font-size:13px}
+  }
+  .guide-full-btn{width:100%;margin-top:10px;border:1.5px solid var(--accent);
+    background:transparent;color:var(--accent);border-radius:14px;
+    padding:13px 12px;font-weight:900;font-size:16px}
+  .guide-full-btn:active{background:var(--accent);color:#fff}
+  #guideOverlay{position:fixed;inset:0;z-index:285;overflow-y:auto;
+    overscroll-behavior:contain;color:var(--ink);
+    background:linear-gradient(180deg,var(--bg),var(--bg2))}
+  #guideOverlay[hidden]{display:none!important}
+  .guide-inner{max-width:680px;margin:0 auto;
+    padding:0 calc(16px + env(safe-area-inset-right,0px))
+      calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+      calc(16px + env(safe-area-inset-left,0px))}
+  .guide-head{position:sticky;top:0;z-index:2;display:flex;
+    align-items:center;gap:9px;
+    padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;
+    background:rgba(11,11,13,.95);border-bottom:1px solid var(--line);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .guide-head h3{flex:1;min-width:0;margin:0;font-size:19px;line-height:1.3}
+  .guide-close{flex:none;width:44px;height:44px;min-height:44px;
+    border-radius:50%;border:1.5px solid var(--line);
+    background:transparent;color:var(--ink);font-size:18px;font-weight:800}
+  .guide-now{border:1.5px solid var(--accent);border-radius:18px;
+    padding:15px 16px;background:var(--soft);margin-top:16px}
+  .guide-now h4,.guide-sec h4{margin:0 0 4px;font-size:18px;color:var(--accent)}
+  .guide-now .guide-now-title{font-size:21px;font-weight:900;line-height:1.35}
+  .guide-now p,.guide-sec p{margin:6px 0;color:var(--muted);line-height:1.65}
+  .guide-sec{margin-top:20px;border-top:1.5px solid var(--line);padding-top:16px}
+  .guide-stage{border:1px solid var(--line);border-radius:16px;
+    padding:13px 15px;background:#17171b;margin-top:10px}
+  .guide-stage b{display:block;font-size:16.5px;margin-bottom:6px}
+  .guide-stage ul{margin:0;padding-left:20px;display:grid;gap:7px;
+    color:var(--muted);line-height:1.6;font-size:14.5px}
+  .guide-stage li b{display:inline;font-size:14.5px;color:var(--ink);margin:0}
+  .guide-resume{width:100%;margin-top:22px;border:0;border-radius:16px;
+    padding:16px;background:linear-gradient(135deg,var(--accent2),var(--accent));
+    color:#fff;font-size:17px;font-weight:900}
+  /* 課程／肛塞訓練控制：暫停保持大掣，教學同隱藏排第二行，唔擠埋一齊 */
+  #devSession .controls,#plugSession .controls{display:grid;
+    grid-template-columns:1.5fr 1fr 1fr;gap:9px}
+  #devSession .controls .main,#plugSession .controls .main{font-size:18px;
+    min-height:58px}
+  #devSession .controls .guide-open,#plugSession .controls .guide-open{
+    grid-column:span 2;border-color:var(--accent);color:var(--accent);
+    font-size:16.5px;min-height:52px}
+  #devSession .controls button,#plugSession .controls button{min-height:52px}
 
   /* ===== 中斷續玩 ===== */
   #resumeOverlay{position:fixed;inset:0;z-index:320;background:rgba(0,0,0,.72);
-    display:grid;place-items:center;padding:20px}
+    display:grid;place-items:center;
+    padding:calc(16px + env(safe-area-inset-top,0px)) 20px
+      calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #resumeOverlay[hidden]{display:none!important}
   .resume-card{background:var(--card);border:1.5px solid var(--accent);
     border-radius:24px;width:min(100%,440px);padding:24px 22px;
-    box-shadow:var(--shadow);max-height:92svh;overflow-y:auto}
+    box-shadow:var(--shadow);max-height:100%;overflow-y:auto}
   .resume-card h2{margin:0 0 6px;font-size:23px}
   .resume-card p{color:var(--muted);margin:0 0 14px;font-size:15px}
   .resume-card p b{color:var(--ink)}
@@ -1027,6 +1122,122 @@
   .trend-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
     color:var(--muted);font-size:12.5px;font-weight:700;margin-top:4px}
   .trend-meta b{color:var(--accent)}
+
+
+  /* ===== 前列腺肛塞 + 前列腺開發 ===== */
+  .flow-stage{margin-top:8px;border:1px solid var(--line);border-radius:20px;
+    background:radial-gradient(420px 260px at 50% 0%,var(--soft),transparent 70%),#14161a;
+    padding:10px 8px 4px;overflow:hidden}
+  .flow-stage svg{display:block;width:100%;height:auto;max-height:340px}
+  .flow-big{font-size:clamp(42px,11vw,64px);font-weight:900;line-height:1.12;
+    text-align:center;color:var(--accent);margin:10px 0 2px;overflow-wrap:anywhere}
+  .flow-big.relax{color:var(--good)}
+  .flow-big.warn{color:var(--warn)}
+  .flow-next{text-align:center;color:var(--muted);font-weight:700;font-size:14.5px}
+  .flow-next b{color:var(--ink)}
+  .flow-clock{text-align:center;margin-top:8px;font-variant-numeric:tabular-nums}
+  .flow-clock b{font-size:clamp(40px,10vw,56px);line-height:1;font-weight:900}
+  .flow-clock span{display:block;color:var(--muted);font-weight:700;margin-top:3px}
+  .flow-vib{text-align:center;margin-top:14px;border:1.5px solid var(--accent);
+    border-radius:16px;padding:13px 10px;background:var(--soft)}
+  .flow-vib b{display:block;font-size:clamp(24px,7vw,34px);color:var(--accent);line-height:1.2}
+  .flow-vib span{color:var(--muted);font-size:13.5px;font-weight:700}
+  .flow-vib[hidden]{display:none!important}
+  .safety-strip{margin-top:14px;border:1.5px solid var(--warn);border-radius:16px;
+    padding:12px 14px;background:color-mix(in srgb,var(--warn) 10%,transparent);
+    font-weight:700;line-height:1.6}
+  .safety-strip b{color:var(--warn)}
+  .lesson-list{display:grid;gap:10px;margin-top:14px}
+  .lesson-row{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;
+    border:1.5px solid var(--line);border-radius:18px;padding:14px;background:#17171b}
+  .lesson-row.next{border-color:var(--accent);background:var(--soft)}
+  .lesson-row.done{opacity:.82}
+  .lesson-no{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    border:2px solid var(--line);font-weight:900;color:var(--muted);font-size:18px}
+  .lesson-row.next .lesson-no{border-color:var(--accent);color:var(--accent)}
+  .lesson-row.done .lesson-no{border-color:var(--good);color:var(--good)}
+  .lesson-main{min-width:0}
+  .lesson-main b{font-size:18px;display:block;line-height:1.3}
+  .lesson-main p{margin:4px 0;color:var(--muted);font-size:14px}
+  .lesson-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .lesson-meta span{border:1px solid var(--line);border-radius:99px;padding:3px 9px;
+    font-size:12.5px;font-weight:700;color:var(--muted)}
+  .lesson-meta .tag-next{color:var(--accent);border-color:var(--accent)}
+  .lesson-meta .tag-done{color:var(--good);border-color:var(--good)}
+  .lesson-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .lesson-btns button{border-radius:12px;padding:10px 14px;font-weight:800;
+    border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+  .lesson-btns .lesson-go{border:0;color:#fff;
+    background:linear-gradient(135deg,var(--accent2),var(--accent))}
+  .lesson-btns .lesson-skip{color:var(--muted)}
+  .dev-progress{height:12px;border-radius:99px;background:var(--line);
+    overflow:hidden;margin:12px 0 6px}
+  .dev-progress i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .4s}
+  .dev-next{border:1.5px solid var(--accent);background:var(--soft);
+    border-radius:18px;padding:15px 16px;margin-top:14px}
+  .dev-next b{font-size:19px;color:var(--accent);display:block}
+  .dev-next p{margin:4px 0 0;color:var(--muted)}
+  @media(max-width:560px){
+    .lesson-row{grid-template-columns:38px 1fr;padding:12px}
+    .lesson-no{width:38px;height:38px}
+    .lesson-btns button{flex:1 1 auto}
+  }
+  @media (prefers-reduced-motion: reduce){.dev-progress i{transition:none}}
+
+  /* ===== 每週訓練計劃 + 開發課程總覽 ===== */
+  .weekly-card{margin-top:14px;max-width:760px}
+  .weekly-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .weekly-head h2{margin:0;font-size:21px;flex:1;min-width:160px}
+  .weekly-chip{border:1.5px solid var(--accent);color:var(--accent);
+    border-radius:99px;padding:6px 13px;font-weight:900;font-size:13.5px;
+    background:var(--soft);white-space:nowrap}
+  .weekly-open{border:1.5px solid var(--line);background:transparent;
+    color:var(--ink);border-radius:99px;padding:9px 15px;font-weight:800;
+    min-height:44px;white-space:nowrap}
+  #weeklyToday{margin-top:10px}
+  #weeklyToday>b{font-size:20px;color:var(--accent);display:block;line-height:1.35}
+  #weeklyToday p{margin:6px 0;color:var(--muted);line-height:1.6}
+  #weeklyToday .weekly-tonight{color:var(--ink);font-weight:800;font-size:16.5px}
+  #weeklyToday .weekly-meta{font-size:13.5px;font-weight:700}
+  .weekly-dots{display:flex;gap:7px;margin:10px 0 4px;flex-wrap:wrap}
+  .wdot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    border:2px solid var(--line);color:var(--muted);font-weight:900;font-size:14px;
+    background:transparent}
+  .wdot.done{border-color:var(--good);color:#0b0b0d;background:var(--good)}
+  .wdot.rest-done{border-color:var(--accent);color:#fff;background:var(--accent2)}
+  .wdot.skipped{opacity:.45;text-decoration:line-through}
+  .wdot.rest{border-style:dashed}
+  .wdot.today{box-shadow:0 0 0 3px var(--soft),0 0 0 5px var(--accent)}
+  .weekly-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .weekly-btns button{border-radius:13px;padding:13px 16px;font-weight:900;
+    font-size:15.5px;border:1.5px solid var(--line);background:transparent;
+    color:var(--ink);min-height:52px;flex:1 1 auto}
+  .weekly-btns .weekly-main{border:0;color:#fff;flex:2 1 180px;
+    background:linear-gradient(135deg,var(--accent2),var(--accent))}
+  .weekly-list{display:grid;gap:10px;margin:14px 0}
+  .weekly-row{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start;
+    border:1.5px solid var(--line);border-radius:18px;padding:13px 14px;
+    background:#17171b}
+  .weekly-row.today{border-color:var(--accent);background:var(--soft)}
+  .weekly-row.done{opacity:.85}
+  .weekly-day b{display:block;font-size:16px}
+  .weekly-day span{color:var(--muted);font-size:12.5px;font-weight:700}
+  .weekly-main{min-width:0}
+  .weekly-main>b{font-size:16.5px;line-height:1.35;display:block}
+  .weekly-main p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+  @media(max-width:560px){
+    .weekly-row{grid-template-columns:64px 1fr;padding:12px}
+    .wdot{width:34px;height:34px}
+    .weekly-btns button{flex:1 1 44%}
+    .weekly-btns .weekly-main{flex:1 1 100%}
+  }
+  #courseSession .controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:9px}
+  #courseSession .controls .main{font-size:18px;min-height:58px}
+  #courseSession .controls .guide-open{grid-column:span 2;
+    border-color:var(--accent);color:var(--accent);font-size:16.5px;min-height:52px}
+  #courseSession .controls button{min-height:52px}
+  .courses-card{--mc:#e88ab8}
 
 </style>
 </head>
@@ -1095,8 +1306,8 @@
       <button class="menu-card" data-mode="prostate">
         <span class="mc-icon" aria-hidden="true">🌙</span>
         <b>前列腺玩具引導</b>
-        <span>五段引導（自動 13 段震動）或者 dildo 抽插動畫訓練。</span>
-        <span class="mc-meta">五段引導（自動 13 段）／Dildo 動畫訓練 ›</span>
+        <span>五段引導、dildo 抽插、前列腺肛塞戴住玩，同 8 課前列腺開發課程。</span>
+        <span class="mc-meta">五段／Dildo／肛塞／開發課程 ›</span>
       </button>
     </div>
     <div class="duo-row">
@@ -1113,6 +1324,22 @@
       <span class="mc-meta">›</span>
     </button>
     </div>
+
+    <section class="card weekly-card" id="weeklyCard" aria-label="每週訓練計劃">
+      <div class="weekly-head">
+        <h2>📅 每週訓練計劃</h2>
+        <span class="weekly-chip" id="weeklyStreakChip">未設定</span>
+        <button type="button" class="weekly-open" id="weeklyOpenBtn">計劃設定 ›</button>
+      </div>
+      <div id="weeklyToday"></div>
+      <div class="weekly-btns" id="weeklyCardBtns"></div>
+    </section>
+    <button class="combo-card courses-card" id="coursesBtn" type="button">
+      <span class="mc-icon" aria-hidden="true">🌱</span>
+      <span><b>開發課程總覽</b>
+      <span id="coursesSub">前列腺／控射／龜頭／提肛盆底 · 各 8 課逐課進度</span></span>
+      <span class="mc-meta">›</span>
+    </button>
     <div class="util-row">
       <button type="button" data-sheet="records"><span class="u-icon" aria-hidden="true">🗓️</span>訓練紀錄<small id="utilRecSub">未有紀錄</small></button>
       <button type="button" data-sheet="toys"><span class="u-icon" aria-hidden="true">🧸</span>玩具檔案<small id="utilToySub">未儲存</small></button>
@@ -1175,6 +1402,68 @@
       </div>
       <button class="ghost-btn" id="favSaveBtn" type="button">⭐ 將上面個組合儲存做最愛</button>
       <p class="sheet-status" id="favStatus" role="status"></p>
+    </section>
+  </section>
+
+
+  <!-- ===== DEVELOPMENT COURSES (控射／龜頭／提肛盆底) ===== -->
+  <section id="coursesView" hidden>
+    <button class="back-btn" data-mode="menu">‹ 返主選單</button>
+    <header class="hero">
+      <h1>開發課程</h1>
+      <p>同前列腺開發一樣逐課嚟：<b>放鬆、感覺、節奏</b>，唔谷、唔逼結果。每課有詳細教學，做完記進度，可以重做／跳過，仲可以一撳去連結模式實戰。</p>
+    </header>
+    <div class="seg" id="courseTabs" role="group" aria-label="揀開發課程" style="max-width:760px">
+      <button type="button" data-course="prostate" aria-pressed="false">🌙 前列腺開發<small>原有 8 課</small></button>
+      <button type="button" data-course="edge" aria-pressed="true">🌊 控射開發<small>覺察／停起／平台</small></button>
+      <button type="button" data-course="glans" aria-pressed="false">💧 龜頭敏感／潮吹<small>捽法／平台／唔谷尿</small></button>
+      <button type="button" data-course="pelvic" aria-pressed="false">🎵 提肛／盆底<small>收放／呼吸／維持</small></button>
+    </div>
+    <section class="card" id="courseSetup" style="max-width:760px;margin-top:16px">
+      <h2 id="courseHeadTitle">控射開發課程</h2>
+      <p class="sub" id="courseHeadIntro"></p>
+      <div class="dev-progress" aria-hidden="true"><i id="courseProgressFill"></i></div>
+      <p class="note" id="courseProgressText" style="margin-top:0">未開始 · 共 8 課</p>
+      <div class="dev-next" id="courseNextBox"></div>
+      <div class="lesson-list" id="courseLessonList"></div>
+      <p class="note">可以重做任何一課，亦可以跳過唔啱你嘅課；跳過唔會鎖死後面。做完一課，建議至少休息一日，痠、痛或者唔舒服就休息耐啲。</p>
+    </section>
+    <section class="card" id="courseSession" hidden style="max-width:760px;margin-top:16px">
+      <div class="phase-head">
+        <div class="phase-name" id="coursePhase">準備</div>
+        <div class="phase-count" id="courseCount">第 1 / 4 段</div>
+      </div>
+      <div class="timeline" id="courseTimeline"></div>
+      <div class="flow-big" id="courseWord">呼吸</div>
+      <div class="flow-next">下一提示：<b id="courseNext">—</b></div>
+      <div class="flow-clock"><b id="courseClock">10:00</b><span id="courseClockSub">剩餘</span></div>
+      <div class="prompt-title" id="courseTitle" style="text-align:center"></div>
+      <p class="prompt-desc" id="courseDesc" style="text-align:center"></p>
+      <div class="meta-row" id="coursePills"></div>
+      <div class="controls">
+        <button class="main" id="coursePauseBtn" type="button">⏸ 暫停</button>
+        <button class="ghost" id="courseSkipBtn" type="button">下一段 ›</button>
+        <button class="ghost danger" id="courseEndBtn" type="button">結束呢課</button>
+        <button class="ghost guide-open" id="courseGuideBtn" type="button">📖 詳細教學（會暫停）</button>
+        <button class="ghost privacy-hide" type="button">🙈 隱藏</button>
+      </div>
+      <p class="note"><b>痛、麻、唔舒服即刻停。</b>唔好為咗「開發」谷自己；放鬆先係重點。</p>
+    </section>
+    <section class="card" id="courseDone" hidden style="max-width:760px;margin-top:16px">
+      <div class="big-word" style="font-size:34px">呢課完成 🌱</div>
+      <p class="center-note" id="courseDoneMsg"></p>
+      <div class="stats">
+        <div class="stat"><b id="courseStatLesson">第 1 課</b><span>完成課程</span></div>
+        <div class="stat"><b id="courseStatTime">0:00</b><span>用咗時間</span></div>
+      </div>
+      <div class="dev-next" id="courseDoneNext"></div>
+      <button class="start-btn" id="courseAgainBtn" type="button">返課程表</button>
+      <button class="ghost-btn" id="courseRepeatBtn" type="button">重做呢一課</button>
+      <button class="ghost-btn" id="courseDoneLinkBtn" type="button" hidden>去練連結模式 ›</button>
+    </section>
+    <section class="card" style="max-width:760px;margin-top:16px">
+      <h2>休息同安全</h2>
+      <p class="sub" id="courseSafetyText"></p>
     </section>
   </section>
 
@@ -1863,6 +2152,18 @@
       <span>八段動畫跟拍，中央完整人形跟 12 個體位姿勢郁，體位按階段加權隨機換。</span>
       <span class="mc-meta">5／15／30 分鐘＋自訂 · 11 體位加權 ›</span>
     </button>
+    <button class="submode-card" data-sub="plug" aria-pressed="false">
+      <span class="mc-icon" aria-hidden="true">🍑</span>
+      <b>前列腺肛塞・戴住玩</b>
+      <span>普通／震動肛塞坐定唔抽插，靠坐、企、行幾步同收緊—放鬆；有低調偷玩大字提示。</span>
+      <span class="mc-meta">10／20／30 分鐘＋自訂 · 戴住計時 ›</span>
+    </button>
+    <button class="submode-card" data-sub="develop" aria-pressed="false">
+      <span class="mc-icon" aria-hidden="true">🌱</span>
+      <b>前列腺開發課程</b>
+      <span>8 課漸進：放鬆、外圍感覺、入口適應、向肚角度、收放、戴住、節奏、平台期。</span>
+      <span class="mc-meta">逐課進度 · 可重做／跳過 ›</span>
+    </button>
   </div>
   <p class="note" id="submodeHint">揀一樣開始。切換會即刻停低計時同聲音。</p>
   <button class="last-start" id="lastProstateBtn" type="button" hidden></button>
@@ -2370,6 +2671,7 @@
           <div class="d-more-inner">
             <div class="d-sheet-head">
               <h3>體位 · 速度</h3>
+              <button class="coffee-lock-inline" type="button" aria-label="即刻鎖返咖啡計時畫面">☕ 隱藏</button>
               <button id="dMoreClose">返訓練 ›</button>
             </div>
             <div class="d-more-tabs" role="group" aria-label="設定分頁">
@@ -2479,11 +2781,251 @@
       </section>
     </div>
   </div>
+  <div class="grid" id="plugWrap" hidden>
+    <div>
+      <section class="card" id="plugSetup">
+        <h2>前列腺肛塞・戴住玩</h2>
+        <p class="sub">同按摩器唔同：肛塞係<b>放入去坐定</b>，靠坐、企、行幾步同盆底收緊—放鬆去刺激，唔係抽插。第一次揀 10–20 分鐘就夠。</p>
+        <div class="label">肛塞類型</div>
+        <div class="seg" id="plugTypeSeg">
+          <button type="button" data-plug-type="plain" aria-pressed="true">普通肛塞<small>唔震，靠姿勢同收緊</small></button>
+          <button type="button" data-plug-type="vib" aria-pressed="false">震動肛塞<small>跟大字調低／中／脈衝／停</small></button>
+        </div>
+        <div class="label">今次戴幾耐（連放入同拎出）</div>
+        <div class="seg" id="plugDurSeg">
+          <button type="button" data-plug-min="10" aria-pressed="false">10 分鐘<small>偷玩短版</small></button>
+          <button type="button" data-plug-min="20" aria-pressed="true">20 分鐘<small>標準</small></button>
+          <button type="button" data-plug-min="30" aria-pressed="false">30 分鐘<small>慢慢感受</small></button>
+          <button type="button" data-plug-min="custom" aria-pressed="false">自訂<small>5–45 分鐘</small></button>
+        </div>
+        <div class="custom-min-row" id="plugCustomDur" hidden>
+          <label for="plugCustomMin">自訂分鐘</label>
+          <input type="number" id="plugCustomMin" min="5" max="45" step="1" value="15" aria-label="自訂分鐘">
+          <input type="range" id="plugCustomMinRange" min="5" max="45" step="1" value="15" aria-label="自訂分鐘滑桿">
+          <span class="freq-num" id="plugCustomMinNum">15 分鐘</span>
+        </div>
+        <div class="label">情境</div>
+        <div class="seg" id="plugSceneSeg">
+          <button type="button" data-plug-scene="home" aria-pressed="true">屋企慢慢<small>可以坐、企、行嚟行去</small></button>
+          <button type="button" data-plug-scene="stealth" aria-pressed="false">低調偷玩<small>大字短提示，隨時撳上面 ☕ 隱藏即鎖</small></button>
+        </div>
+        <div class="safety-strip"><b>開始前 check：</b>一定要有闊底座（flared base）留喺外面、玩具洗乾淨、潤滑要夠、唔好用麻醉產品。唔好戴住瞓，亦唔好戴太耐。</div>
+        <details class="guide-details" id="plugPreGuide">
+          <summary>📖 開始前詳細教學 — 點放入、點戴、幾時要拎出</summary>
+          <div class="guide-pre" id="plugPreGuideBody"></div>
+          <button class="guide-full-btn" id="plugPreGuideBtn" type="button">睇全版逐步教學 ›</button>
+        </details>
+        <button class="start-btn" id="plugStartBtn" type="button">開始戴住玩</button>
+        <p class="note">唔舒服唔使等計時完：痛、麻、出血、強烈便意或者好唔舒服，即刻停震、放鬆、慢慢拎出。</p>
+      </section>
+
+      <section class="card" id="plugSession" hidden>
+        <div class="phase-head">
+          <div class="phase-name" id="plugPhase">準備檢查</div>
+          <div class="phase-count" id="plugCount">第 1 / 6 段</div>
+        </div>
+        <div class="timeline" id="plugTimeline"></div>
+        <div class="flow-big" id="plugWord">檢查底座</div>
+        <div class="flow-next">下一提示：<b id="plugNext">—</b></div>
+        <div class="flow-stage" aria-hidden="true">
+          <svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="plugGrad" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffd9e8"></stop>
+                <stop offset=".45" stop-color="#ef6fa5"></stop>
+                <stop offset="1" stop-color="#b92a63"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="24" y1="262" x2="336" y2="262" stroke="#34343a" stroke-width="3" stroke-linecap="round"></line>
+            <g id="plugChair" opacity="0" stroke="#8fa6b8" stroke-width="7" stroke-linecap="round" fill="none">
+              <path d="M92 196 H196"></path><path d="M104 196 V258"></path><path d="M184 196 V258"></path><path d="M92 196 V128"></path>
+            </g>
+            <g id="plugBodyG">
+              <circle cx="150" cy="42" r="24" fill="#9db4c6"></circle>
+              <path d="M150 66 C146 104 144 132 150 162" fill="none" stroke="#9db4c6" stroke-width="30" stroke-linecap="round"></path>
+              <path d="M148 92 C120 112 104 132 104 156" fill="none" stroke="#7d97ab" stroke-width="17" stroke-linecap="round"></path>
+              <path d="M154 92 C184 108 198 128 200 152" fill="none" stroke="#9db4c6" stroke-width="17" stroke-linecap="round"></path>
+              <ellipse cx="152" cy="176" rx="47" ry="42" fill="#a8c2da" opacity=".92"></ellipse>
+              <path id="plugLegA" d="M138 208 C128 228 122 242 118 258" fill="none" stroke="#7d97ab" stroke-width="19" stroke-linecap="round"></path>
+              <path id="plugLegB" d="M170 208 C182 228 190 242 198 258" fill="none" stroke="#9db4c6" stroke-width="19" stroke-linecap="round"></path>
+              <circle id="plugGlow" cx="176" cy="158" r="17" fill="#7d9fc0" opacity=".35"></circle>
+              <circle cx="176" cy="158" r="7" fill="#7d9fc0"></circle>
+              <ellipse id="plugRing" cx="150" cy="190" rx="34" ry="24" fill="none" stroke="#6fae8d" stroke-width="4" opacity=".75"></ellipse>
+              <g id="plugVibRings" fill="none" stroke="#e88ab8" stroke-width="3" opacity="0">
+                <ellipse cx="166" cy="172" rx="30" ry="22"></ellipse>
+                <ellipse cx="166" cy="172" rx="45" ry="33"></ellipse>
+                <ellipse cx="166" cy="172" rx="60" ry="44"></ellipse>
+              </g>
+              <g id="plugToyG">
+                <path d="M166 140 C188 146 196 162 188 180 C182 194 168 200 158 194 C146 187 144 168 150 154 C154 144 158 138 166 140 Z" fill="url(#plugGrad)"></path>
+                <path d="M156 192 C150 202 146 210 142 218 L164 226 C166 216 168 205 170 196 Z" fill="url(#plugGrad)"></path>
+                <rect x="112" y="220" width="76" height="17" rx="8" fill="#c93a76"></rect>
+                <rect x="122" y="224" width="42" height="4" rx="2" fill="#fff" opacity=".45"></rect>
+              </g>
+            </g>
+            <text x="196" y="152" font-size="13" font-weight="800" fill="#a8c2da">前列腺方向（向肚）</text>
+            <text x="196" y="232" font-size="13" font-weight="800" fill="#e88ab8">闊底座留喺外面</text>
+            <text id="plugActionText" x="24" y="30" font-size="16" font-weight="900" fill="#7d9fc0">坐定適應</text>
+          </svg>
+        </div>
+        <div class="flow-clock"><b id="plugClock">20:00</b><span id="plugClockSub">剩餘 · 已戴 0:00</span></div>
+        <div class="prompt-title" id="plugTitle" style="text-align:center"></div>
+        <p class="prompt-desc" id="plugDesc" style="text-align:center"></p>
+        <div class="flow-vib" id="plugVib" hidden><b id="plugVibBig">震動：停</b><span>跟住調你件震動肛塞；唔舒服即刻調低或者停</span></div>
+        <div class="meta-row" id="plugPills"></div>
+        <div class="controls">
+          <button class="main" id="plugPauseBtn" type="button">⏸ 暫停</button>
+          <button class="ghost" id="plugSkipBtn" type="button">下一段 ›</button>
+          <button class="ghost danger" id="plugEndBtn" type="button">結束／拎出</button>
+          <button class="ghost guide-open" id="plugGuideBtn" type="button">📖 詳細教學（會暫停）</button>
+          <button class="ghost privacy-hide" type="button">🙈 隱藏</button>
+        </div>
+        <p class="note"><b>痛、麻、出血、強烈便意即刻停同拎出。</b>有人行埋嚟撳最上面 ☕ 隱藏，即刻鎖返咖啡畫面，之後可以續玩。</p>
+      </section>
+
+      <section class="card" id="plugDone" hidden>
+        <div class="big-word" style="font-size:34px">戴完啦 🌙</div>
+        <p class="center-note" id="plugDoneMsg">慢慢拎出、洗乾淨玩具，留意有冇痛、麻或者出血。</p>
+        <div class="stats">
+          <div class="stat"><b id="plugStatWear">0:00</b><span>實際戴住時間</span></div>
+          <div class="stat"><b id="plugStatTotal">0:00</b><span>成節時間</span></div>
+        </div>
+        <p class="note" style="text-align:left">收尾：停震、呼氣放鬆、捉住底座慢慢拎出，唔好扯。玩具用暖水加溫和梘液洗乾淨晾乾；矽膠玩具只用<b>水性潤滑劑</b>。如果持續痛、排尿困難或者出血，去睇醫生。</p>
+        <button class="start-btn" id="plugAgainBtn" type="button">再嚟一次</button>
+      </section>
+    </div>
+    <div style="display:grid;gap:16px">
+      <section class="card">
+        <h2>肛塞安全清單</h2>
+        <p class="sub">戴之前望一次，尤其係偷玩嗰陣。</p>
+        <details class="flow-details" open><summary>展開／收起</summary><ul class="prep">
+          <li><span><b>一定要有闊底座</b>，而且成個底座要留喺肛門外面。冇底座、底座太細或者會滑入嘅，唔好用。</span></li>
+          <li><span>玩具用前用後都要洗乾淨；<b>潤滑要用夠</b>，矽膠玩具用水性潤滑劑，乾就補。</span></li>
+          <li><span><b>唔好用麻醉膏／麻醉潤滑劑</b>，痛係警告，唔好遮住佢。</span></li>
+          <li><span><b>唔好戴住瞓覺</b>，亦唔好戴太耐；第一次短啲，身體反應好先慢慢加。</span></li>
+          <li class="stop"><span><b>痛、麻、出血、強烈便意、頭暈或者好唔舒服</b> — 即刻停震、放鬆、慢慢拎出。</span></li>
+          <li class="stop"><span>有前列腺炎、痔瘡出血、肛裂或者做過相關手術，先問醫生。</span></li>
+        </ul></details>
+      </section>
+      <section class="card">
+        <h2>同按摩器有咩唔同？</h2>
+        <p class="sub">按摩器多數彎曲加會陰臂，靠手輕壓搖動；肛塞就坐定喺入面，靠你坐低、企起、行幾步同收緊盆底肌改變壓力。唔使抽插，感覺通常慢熱啲。</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="grid" id="devWrap" hidden>
+    <div>
+      <section class="card" id="devSetup">
+        <h2>前列腺開發課程</h2>
+        <p class="sub">「開發」唔係谷大、谷深或者逼高潮，而係逐課學識<b>放鬆、角度、節奏同身體反應</b>。敏感度同高潮唔保證，每個人都唔同；有感覺就記住，冇都唔代表失敗。</p>
+        <div class="dev-progress" aria-hidden="true"><i id="devProgressFill"></i></div>
+        <p class="note" id="devProgressText" style="margin-top:0">未開始 · 共 8 課</p>
+        <div class="dev-next" id="devNextBox"></div>
+        <details class="guide-details" id="devPreGuide">
+          <summary>📖 開始前詳細教學 — 建議下一課點做</summary>
+          <div class="guide-pre" id="devPreGuideBody"></div>
+        </details>
+        <div class="label">用咩玩具（第 3 課打後會用到）</div>
+        <div class="seg" id="devToySeg">
+          <button type="button" data-dev-toy="plug" aria-pressed="true">前列腺肛塞<small>戴住感受</small></button>
+          <button type="button" data-dev-toy="massager" aria-pressed="false">前列腺按摩器<small>輕壓搖動</small></button>
+          <button type="button" data-dev-toy="either" aria-pressed="false">邊樣都得<small>跟提示揀</small></button>
+        </div>
+        <div class="lesson-list" id="devLessonList"></div>
+        <p class="note">可以重做任何一課，亦可以跳過唔啱你嘅課；跳過唔會鎖死後面。做完一課，建議至少休息一日，痠、痛或者唔舒服就休息耐啲。</p>
+      </section>
+
+      <section class="card" id="devSession" hidden>
+        <div class="phase-head">
+          <div class="phase-name" id="devPhase">放鬆</div>
+          <div class="phase-count" id="devCount">第 1 / 4 段</div>
+        </div>
+        <div class="timeline" id="devTimeline"></div>
+        <div class="flow-big" id="devWord">呼吸</div>
+        <div class="flow-next">下一提示：<b id="devNext">—</b></div>
+        <div class="flow-stage" aria-hidden="true">
+          <svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="devToyGrad" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffd9e8"></stop>
+                <stop offset=".45" stop-color="#ef6fa5"></stop>
+                <stop offset="1" stop-color="#b92a63"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="24" y1="262" x2="336" y2="262" stroke="#34343a" stroke-width="3" stroke-linecap="round"></line>
+            <path id="devWave" d="M24 238 C70 210 105 252 150 226 C195 200 230 248 276 222 C305 206 322 220 338 210" fill="none" stroke="#7d9fc0" stroke-width="4" stroke-linecap="round" opacity=".55"></path>
+            <g id="devBodyG">
+              <circle cx="150" cy="42" r="24" fill="#9db4c6"></circle>
+              <path d="M150 66 C146 104 144 132 150 162" fill="none" stroke="#9db4c6" stroke-width="30" stroke-linecap="round"></path>
+              <path d="M148 92 C120 112 104 132 104 156" fill="none" stroke="#7d97ab" stroke-width="17" stroke-linecap="round"></path>
+              <path d="M154 92 C184 108 198 128 200 152" fill="none" stroke="#9db4c6" stroke-width="17" stroke-linecap="round"></path>
+              <ellipse cx="152" cy="176" rx="47" ry="42" fill="#a8c2da" opacity=".92"></ellipse>
+              <path d="M138 208 C128 228 122 242 118 258" fill="none" stroke="#7d97ab" stroke-width="19" stroke-linecap="round"></path>
+              <path d="M170 208 C182 228 190 242 198 258" fill="none" stroke="#9db4c6" stroke-width="19" stroke-linecap="round"></path>
+              <circle id="devGlow" cx="176" cy="158" r="18" fill="#7d9fc0" opacity=".32"></circle>
+              <circle cx="176" cy="158" r="7" fill="#7d9fc0"></circle>
+              <ellipse id="devRing" cx="150" cy="190" rx="34" ry="24" fill="none" stroke="#6fae8d" stroke-width="4" opacity=".75"></ellipse>
+              <g id="devToyG" opacity="0">
+                <path d="M166 140 C188 146 196 162 188 180 C182 194 168 200 158 194 C146 187 144 168 150 154 C154 144 158 138 166 140 Z" fill="url(#devToyGrad)"></path>
+                <path d="M156 192 C150 202 146 210 142 218 L164 226 C166 216 168 205 170 196 Z" fill="url(#devToyGrad)"></path>
+                <rect x="112" y="220" width="76" height="17" rx="8" fill="#c93a76"></rect>
+              </g>
+            </g>
+            <text x="196" y="152" font-size="13" font-weight="800" fill="#a8c2da">向肚方向，唔係谷深</text>
+            <text id="devActionText" x="24" y="30" font-size="16" font-weight="900" fill="#7d9fc0">放鬆呼吸</text>
+          </svg>
+        </div>
+        <div class="flow-clock"><b id="devClock">12:00</b><span id="devClockSub">剩餘</span></div>
+        <div class="prompt-title" id="devTitle" style="text-align:center"></div>
+        <p class="prompt-desc" id="devDesc" style="text-align:center"></p>
+        <div class="meta-row" id="devPills"></div>
+        <div class="controls">
+          <button class="main" id="devPauseBtn" type="button">⏸ 暫停</button>
+          <button class="ghost" id="devSkipBtn" type="button">下一段 ›</button>
+          <button class="ghost danger" id="devEndBtn" type="button">結束呢課</button>
+          <button class="ghost guide-open" id="devGuideBtn" type="button">📖 詳細教學（會暫停）</button>
+          <button class="ghost privacy-hide" type="button">🙈 隱藏</button>
+        </div>
+        <p class="note"><b>痛、麻、出血即刻停。</b>唔好為咗「開發」谷深、谷大或者逼自己高潮；放鬆先係重點。</p>
+      </section>
+
+      <section class="card" id="devDone" hidden>
+        <div class="big-word" style="font-size:34px">呢課完成 🌱</div>
+        <p class="center-note" id="devDoneMsg"></p>
+        <div class="stats">
+          <div class="stat"><b id="devStatLesson">第 1 課</b><span>完成課程</span></div>
+          <div class="stat"><b id="devStatTime">0:00</b><span>用咗時間</span></div>
+        </div>
+        <div class="dev-next" id="devDoneNext"></div>
+        <button class="start-btn" id="devAgainBtn" type="button">返課程表</button>
+        <button class="ghost-btn" id="devRepeatBtn" type="button">重做呢一課</button>
+      </section>
+    </div>
+    <div style="display:grid;gap:16px">
+      <section class="card">
+        <h2>點先算有進步？</h2>
+        <details class="flow-details" open><summary>展開／收起</summary><ul class="prep">
+          <li><span>入玩具嗰陣冇咁緊張、括約肌鬆得快啲。</span></li>
+          <li><span>搵得到邊個角度、邊種節奏令你有痠脹、想尿或者酥麻感。</span></li>
+          <li><span>興奮嗰陣識得呼氣放鬆，唔係一路死收緊。</span></li>
+          <li><span>唔使射、唔使高潮，都享受得到平台期嗰種波浪感。</span></li>
+        </ul></details>
+        <p class="note">呢啲先係開發。唔保證敏感度或者高潮，亦唔需要越玩越大、越入越深。</p>
+      </section>
+      <section class="card">
+        <h2>休息同安全</h2>
+        <p class="sub">每課之間至少休息一日；有痠痛、麻、出血或者排尿唔舒服，就停低休息，持續就睇醫生。玩具要有闊底座、洗乾淨、潤滑夠，唔好用麻醉產品，唔好戴住瞓。</p>
+      </section>
+    </div>
+  </div>
+
   </div><!-- /prostateView -->
 
   <div id="comboBar" hidden><span id="comboBarText"></span><button type="button" id="comboBarNext" hidden>下一步 ▶</button><button type="button" class="stop" id="comboBarStop">停止組合</button></div>
   <div id="comboOverlay" hidden role="dialog" aria-modal="true" aria-label="組合訓練轉站">
     <div class="combo-sheet">
+      <div class="overlay-lock-row"><button class="coffee-lock-inline" type="button" aria-label="即刻鎖返咖啡計時畫面">☕ 隱藏</button></div>
       <div class="cs-big" id="comboOvTitle">完成一步</div>
       <p class="cs-sub" id="comboOvSub"></p>
       <div class="cs-next" id="comboOvNext"><small>下一步</small><b id="comboOvNextName">—</b></div>
@@ -2498,7 +3040,7 @@
   </div>
   <div id="sheetOverlay" hidden role="dialog" aria-modal="true">
     <div class="sheet">
-      <div class="sheet-head"><h3 id="sheetTitle"></h3><button class="sheet-close" id="sheetClose" type="button" aria-label="關閉">✕</button></div>
+      <div class="sheet-head"><h3 id="sheetTitle"></h3><button class="coffee-lock-inline" type="button" aria-label="即刻鎖返咖啡計時畫面">☕ 隱藏</button><button class="sheet-close" id="sheetClose" type="button" aria-label="關閉">✕</button></div>
       <div id="sheetBody"></div>
     </div>
   </div>
@@ -2511,9 +3053,21 @@
     </div>
   </div>
   <div id="appToast" hidden role="status" aria-live="polite"></div>
-  <button id="quickLockBtn" type="button" hidden aria-label="即刻鎖返咖啡計時畫面" title="即刻鎖返咖啡計時">☕</button>
+  <div id="quickLockBar"><button id="quickLockBtn" type="button" hidden aria-label="即刻鎖返咖啡計時畫面" title="即刻鎖返咖啡計時">☕ 隱藏</button></div>
+  <div id="guideOverlay" hidden role="dialog" aria-modal="true" aria-label="詳細教學">
+    <div class="guide-inner">
+      <div class="guide-head">
+        <h3 id="guideTitle">詳細教學</h3>
+        <button class="coffee-lock-inline" type="button" aria-label="即刻鎖返咖啡計時畫面">☕ 隱藏</button>
+        <button class="guide-close" id="guideClose" type="button" aria-label="關閉教學">✕</button>
+      </div>
+      <div id="guideBody"></div>
+      <button class="guide-resume" id="guideResumeBtn" type="button">返去繼續</button>
+    </div>
+  </div>
   <div id="resumeOverlay" hidden role="dialog" aria-modal="true" aria-label="繼續上次訓練">
     <div class="resume-card">
+      <div class="overlay-lock-row"><button class="coffee-lock-inline" type="button" aria-label="即刻鎖返咖啡計時畫面">☕ 隱藏</button></div>
       <h2>上次未做完</h2>
       <p>上次訓練中斷咗，進度有記低。<b>唔會自動開始</b>，你撳繼續先會由嗰度行返。</p>
       <div class="resume-detail" id="resumeDetail"></div>
@@ -7427,11 +7981,15 @@
     stopPreview();
     stopProstate();
     dReset();
+    if(typeof stopPlug==="function") stopPlug();
+    if(typeof stopDev==="function") stopDev();
     Array.prototype.forEach.call(document.querySelectorAll("[data-sub]"),function(b){
       b.setAttribute("aria-pressed",String(b.dataset.sub===name));
     });
     $("guidedWrap").hidden=name!=="guided";
     $("thrustWrap").hidden=name!=="thrust";
+    $("plugWrap").hidden=name!=="plug";
+    $("devWrap").hidden=name!=="develop";
     $("submodeHint").hidden=!!name;
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-sub]"),function(b){
@@ -7458,6 +8016,13 @@
       "五段引導 · "+state.minutes+" 分鐘 · "+TOY_LABEL[state.toy]+" · "+
       (state.exp==="new"?"第一次／未成功過":"已經摸到感覺"));
   });
+  $("plugStartBtn").addEventListener("click",function(){
+    rememberProstate({type:"plug",plugType:plug.type,minutes:plug.minutes,
+      customMin:plug.customMin,customDur:plug.customDur,scene:plug.scene},
+      "前列腺肛塞 · "+plug.minutes+" 分鐘 · "+
+      (plug.type==="vib"?"震動肛塞":"普通肛塞")+" · "+
+      (plug.scene==="stealth"?"低調偷玩":"屋企慢慢"));
+  });
   $("dStartBtn").addEventListener("click",function(){
     rememberProstate({type:"thrust",minutes:d.minutes,customMin:d.customMin,
       durCustom:!$("dCustomDur").hidden,size:d.size,lenCm:d.lenCm,diaCm:d.diaCm,
@@ -7479,6 +8044,13 @@
       syncSegPressed("expSeg","exp",s.exp);
       state.vibCap=13; syncVibUI(); layoutGuided(); drawGuided();
       $("startBtn").click();
+    }else if(s.type==="plug"){
+      setSubmode("plug");
+      plug.type=s.plugType||"plain"; plug.minutes=s.minutes||20;
+      plug.customMin=s.customMin||15; plug.customDur=!!s.customDur;
+      plug.scene=s.scene||"home";
+      syncPlugSetupUI();
+      $("plugStartBtn").click();
     }else{
       setSubmode("thrust");
       d.minutes=s.minutes; d.customMin=s.customMin; d.size=s.size;
@@ -7640,8 +8212,9 @@
   /* ---------- 永久記住設定 ---------- */
   var SEG_IDS=["durSeg","toySeg","expSeg","ebDurSeg","eDiffSeg","eDurSeg",
     "glDurSeg","glToySeg","mDurSeg","mIntSeg","mEndSeg",
-    "dSizeSeg","dPaceSeg","dDurSeg","dStartSeg","dEndingSeg"];
-  var INPUT_IDS=["mCustomMin","glCustomMin","dCustomMin",
+    "dSizeSeg","dPaceSeg","dDurSeg","dStartSeg","dEndingSeg",
+    "plugTypeSeg","plugDurSeg","plugSceneSeg","devToySeg"];
+  var INPUT_IDS=["mCustomMin","glCustomMin","dCustomMin","plugCustomMin",
     "kBpm","ebBpm","dFreq","mDeny","dLen","dDia"];
   var restoring=false, saveTimer=0;
   function pressedIndex(id){
@@ -7736,7 +8309,7 @@
     d.posStart=btn.dataset.pos; saveSettingsSoon();
   });
   /* persist the 上次設定 shortcut across restarts too */
-  ["startBtn","dStartBtn"].forEach(function(id){
+  ["startBtn","dStartBtn","plugStartBtn"].forEach(function(id){
     $(id).addEventListener("click",function(){
       setTimeout(function(){
         if(lastProstate) storeSet(K_LAST,{snap:lastProstate,
@@ -7763,8 +8336,26 @@
       elapsed:function(){return state.totalElapsed;},
       done:function(){return $("done").classList.contains("on");}},
     thrust:{label:"Dildo 抽插訓練",planned:function(){return d.minutes;},
-      elapsed:function(){return d.elapsed;},done:function(){return !$("dDone").hidden;}}
+      elapsed:function(){return d.elapsed;},done:function(){return !$("dDone").hidden;}},
+    plug:{label:"前列腺肛塞",planned:function(){return plug.minutes;},
+      elapsed:function(){return plug.elapsed;},done:function(){return !$("plugDone").hidden;}},
+    develop:{label:"前列腺開發課程",planned:function(){return dev.minutes;},
+      elapsed:function(){return dev.elapsed;},done:function(){return !$("devDone").hidden;}}
   };
+  function modeLabel(key,data){
+    var dta=data||{};
+    if(key==="plug"){
+      var t=dta.type||(typeof plug!=="undefined"&&plug?plug.type:"plain");
+      return "前列腺肛塞（"+(t==="vib"?"震動":"普通")+"）";
+    }
+    if(key==="develop"){
+      var idx=(typeof dta.lessonIdx==="number")?dta.lessonIdx:
+        (typeof dev!=="undefined"&&dev?dev.lessonIdx:0);
+      var L=(typeof DEV_LESSONS!=="undefined")?DEV_LESSONS[idx]:null;
+      return "前列腺開發 · 第 "+(idx+1)+" 課"+(L?" "+L.title:"");
+    }
+    return MODE_INFO[key].label;
+  }
   var sessionTrack=null, promptRec=null, promptTimer=0;
   function saveRecords(){ storeSet(K_REC,records.slice(0,500)); updateUtilSubs(); }
   function addRecord(label,plannedMin,elapsedSec,completed,isCombo){
@@ -7796,7 +8387,7 @@
     sessionTrack.recorded=true;
     var rec=null;
     if(elapsed>=20)
-      rec=addRecord(info.label,planned,elapsed,elapsed>=planned*60-10,combo.active);
+      rec=addRecord(modeLabel(sessionTrack.key),planned,elapsed,elapsed>=planned*60-10,combo.active);
     sessionTrack=null;
     if(!combo.active){
       wakeWanted=false; releaseSentinel();
@@ -7804,7 +8395,8 @@
     }
   }
   var START_BTNS={kStartBtn:"kegel",ebStartBtn:"beat",eStartBtn:"edge",
-    glStartBtn:"glans",mStartBtn:"master",startBtn:"guided",dStartBtn:"thrust"};
+    glStartBtn:"glans",mStartBtn:"master",startBtn:"guided",dStartBtn:"thrust",
+    plugStartBtn:"plug"};
   Object.keys(START_BTNS).forEach(function(btnId){
     $(btnId).addEventListener("click",function(){
       var key=START_BTNS[btnId];
@@ -8008,7 +8600,8 @@
   /* ---------- 玩具檔案 ---------- */
   var toyProfiles=storeGet(K_TOY,[]);
   if(!Array.isArray(toyProfiles)) toyProfiles=[];
-  var TOY_PROFILE_TYPES={massager:"前列腺按摩器",egg:"震蛋／跳蛋",wand:"震動棒",
+  var TOY_PROFILE_TYPES={massager:"前列腺按摩器",plug:"前列腺肛塞（普通）",
+    plugvib:"前列腺肛塞（震動）",egg:"震蛋／跳蛋",wand:"震動棒",
     dildo:"假陽具",other:"其他玩具"};
   function saveToys(){ storeSet(K_TOY,toyProfiles); updateUtilSubs(); }
   function applyToyProfile(p){
@@ -8023,7 +8616,14 @@
       if(tb&&tb.getAttribute("aria-pressed")!=="true") tb.click();
     }
     showMode("prostate");
-    setSubmode(TOY_TYPES[p.type]&&TOY_TYPES[p.type].vib?"guided":"thrust");
+    if(p.type==="plug"||p.type==="plugvib"){
+      setSubmode("plug");
+      var pb=document.querySelector('#plugTypeSeg button[data-plug-type="'+
+        (p.type==="plugvib"?"vib":"plain")+'"]');
+      if(pb) pb.click();
+    }else{
+      setSubmode(TOY_TYPES[p.type]&&TOY_TYPES[p.type].vib?"guided":"thrust");
+    }
     appToast("已套用「"+p.name+"」："+p.len+" cm × Ø"+Number(p.dia).toFixed(1)+" cm");
   }
   function renderToys(body){
@@ -8296,7 +8896,8 @@
     glans:{label:"龜頭捽磨",custom:[3,45],def:10},
     master:{label:"主人指令",custom:[3,45],def:10},
     guided:{label:"前列腺五段引導",mins:[15,25,40]},
-    thrust:{label:"Dildo 抽插訓練",custom:[3,60],def:15}
+    thrust:{label:"Dildo 抽插訓練",custom:[3,60],def:15},
+    plug:{label:"前列腺肛塞",custom:[10,45],def:20}
   };
   var COMBO_PRESETS={
     classic:[{type:"kegel",min:2},{type:"thrust",min:10},{type:"edge",min:10}],
@@ -8396,7 +8997,8 @@
     saveComboPlan(); renderCombo();
   });
   function clickSegBtn(segId,attr,val){
-    var b=document.querySelector("#"+segId+' button[data-'+attr+'="'+val+'"]');
+    var kebab=attr.replace(/[A-Z]/g,function(c){return "-"+c.toLowerCase();});
+    var b=document.querySelector("#"+segId+' button[data-'+kebab+'="'+val+'"]');
     if(b) b.click();
   }
   function setCustomMin(inputId,val){
@@ -8438,6 +9040,10 @@
       showMode("prostate"); setSubmode("thrust");
       clickSegBtn("dDurSeg","min","custom");
       setCustomMin("dCustomMin",step.min); $("dStartBtn").click();
+    }else if(step.type==="plug"){
+      showMode("prostate"); setSubmode("plug");
+      clickSegBtn("plugDurSeg","plugMin","custom");
+      setCustomMin("plugCustomMin",step.min); $("plugStartBtn").click();
     }
     wakeWanted=true; acquireWake();
     clearInterval(combo.poll);
@@ -8573,7 +9179,7 @@
       if(sessionTrack&&!sessionTrack.recorded){
         var info=MODE_INFO[sessionTrack.key], elapsed=info.elapsed();
         if(elapsed>=60)
-          addRecord(info.label,sessionTrack.plannedMin,elapsed,false,combo.active);
+          addRecord(modeLabel(sessionTrack.key),sessionTrack.plannedMin,elapsed,false,combo.active);
         sessionTrack=null;
       }
       if(combo.active) cancelCombo(true);
@@ -8715,7 +9321,8 @@
   });
   /* ============================================================
      一撳即鎖 + 中斷續玩
-     - 右上角 ☕ 掣任何畫面都撳到：即刻停晒聲音／計時／震動，
+     - 頂部預留欄 ☕ 隱藏掣任何畫面都撳到（sheet／overlay 入面用返
+       佢哋 header 嘅 ☕ 掣）：即刻停晒聲音／計時／震動，
        變返咖啡計時畫面。
      - 訓練進行中每秒將進度存入 localStorage；唔小心關 app、
        電話鎖屏俾系統殺咗、或者撳咗即鎖，重開經咖啡畫面入返
@@ -8764,6 +9371,17 @@
       eligibleElapsed:d.eligibleElapsed,eligibleTotal:d.eligibleTotal,
       posDone:d.posDone,posBudget:d.posBudget,posThresholds:d.posThresholds,
       posNextAt:isFinite(d.posNextAt)?d.posNextAt:null,paused:d.paused};
+    if(key==="plug") return {type:plug.type,minutes:plug.minutes,
+      customMin:plug.customMin,customDur:plug.customDur,scene:plug.scene,
+      elapsed:plug.elapsed,wearElapsed:plug.wearElapsed,phaseIdx:plug.phaseIdx,
+      phaseName:plug.phases[plug.phaseIdx]?plug.phases[plug.phaseIdx].name:"",
+      phaseElapsed:plug.phaseElapsed,promptIdx:plug.promptIdx,
+      promptElapsed:plug.promptElapsed,paused:plug.paused};
+    if(key==="develop") return {lessonIdx:dev.lessonIdx,minutes:dev.minutes,
+      toy:dev.toy,elapsed:dev.elapsed,phaseIdx:dev.phaseIdx,
+      phaseName:dev.phases[dev.phaseIdx]?dev.phases[dev.phaseIdx].name:"",
+      phaseElapsed:dev.phaseElapsed,promptIdx:dev.promptIdx,
+      promptElapsed:dev.promptElapsed,paused:dev.paused};
     return null;
   }
   function currentResumeSnapshot(){
@@ -8817,7 +9435,7 @@
     updateResumeBanner();
   }
   function resumeDetailText(snap){
-    var label=MODE_INFO[snap.key].label, stage="";
+    var label=modeLabel(snap.key,snap.data), stage="";
     var dta=snap.data||{};
     if(snap.combo){
       stage="組合第 "+(snap.combo.idx+1)+" / "+snap.combo.steps.length+" 步 · ";
@@ -8839,6 +9457,10 @@
       stage+=(dta.stageName||"訓練中")+
         (dta.phase==="rest"?" · 休息中":dta.phase==="prep"?" · 換體位中":
          dta.phase==="ending"?" · 高潮判定":"");
+    else if(snap.key==="plug")
+      stage+=(dta.phaseName||"戴住玩")+" · 已戴 "+fmt(dta.wearElapsed||0);
+    else if(snap.key==="develop")
+      stage+=(dta.phaseName||"課程中");
     var when=new Date(snap.savedAt);
     var whenTxt=(when.getMonth()+1)+"月"+when.getDate()+"日 "+
       String(when.getHours()).padStart(2,"0")+":"+
@@ -8872,7 +9494,7 @@
     var snap=loadResumeSnapshot();
     if(snap&&snap.data&&snap.elapsed>=60){
       /* 同中途返主選單一樣，記低做咗嗰段 */
-      addRecord(MODE_INFO[snap.key].label,snap.plannedMin,snap.elapsed,
+      addRecord(modeLabel(snap.key,snap.data),snap.plannedMin,snap.elapsed,
         false,!!snap.combo);
     }
     clearResumeSnapshot();
@@ -9233,6 +9855,12 @@
       requestWake();
       d.last=performance.now();
       d.raf=requestAnimationFrame(dTick);
+    }else if(snap.key==="plug"){
+      showMode("prostate"); setSubmode("plug");
+      flowRestore("plug",dta);
+    }else if(snap.key==="develop"){
+      showMode("prostate"); setSubmode("develop");
+      flowRestore("dev",dta);
     }
     appToast("已由上次進度繼續："+resumeDetailText(snap).text);
     saveResumeSnapshot();
@@ -9277,6 +9905,7 @@
     setESubmode(null);  /* 跟拍／邊緣／龜頭／主人指令全部停 */
     kReset();           /* 提肛停 */
     closeSheet();
+    $("guideOverlay").hidden=true;
     $("recPrompt").hidden=true;
     $("appToast").hidden=true;
     $("lubeToast").hidden=true;
@@ -9314,6 +9943,10 @@
   }
   $("lockBtn").addEventListener("click",lockApp);
   $("quickLockBtn").addEventListener("click",lockApp);
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".coffee-lock-inline"),function(b){
+      b.addEventListener("click",lockApp);
+    });
   $("privacyReturn").addEventListener("click",function(){ lockApp(); });
   /* logo：用返 head 入面內嵌嘅 COFFEETIME icon，
      咁匯出 index.html 一個檔都唔使另外上載圖片 */
@@ -9345,11 +9978,13 @@
         [{type:"thrust",min:15}],
         [{type:"master",min:15}],
         [{type:"guided",min:15}],
+        [{type:"plug",min:15}],
         [{type:"kegel",min:2},{type:"beat",min:8}]],
     30:[[{type:"kegel",min:2},{type:"thrust",min:15},{type:"edge",min:10}],
         [{type:"beat",min:5},{type:"edge",min:15},{type:"glans",min:10}],
         [{type:"guided",min:15},{type:"edge",min:15}],
         [{type:"kegel",min:2},{type:"guided",min:15},{type:"master",min:10}],
+        [{type:"kegel",min:2},{type:"plug",min:20},{type:"edge",min:8}],
         [{type:"beat",min:8},{type:"thrust",min:15},{type:"glans",min:5}]],
     45:[[{type:"kegel",min:2},{type:"guided",min:25},{type:"edge",min:15}],
         [{type:"beat",min:8},{type:"thrust",min:20},{type:"master",min:15}],
@@ -9488,17 +10123,2147 @@
   });
   renderFavList();
 
+
+  /* ============================================================
+     前列腺肛塞（戴住玩）+ 前列腺開發課程
+     肛塞：坐定唔抽插，靠坐／企／行／收緊—放鬆。
+     開發：8 課漸進，學放鬆、角度、節奏，唔谷深、唔逼高潮。
+     兩者都接返即鎖（setSubmode 停）、續玩、紀錄同備份。
+     ============================================================ */
+  var plug={type:"plain",minutes:20,customMin:15,customDur:false,scene:"home",
+    running:false,paused:false,finished:false,elapsed:0,wearElapsed:0,
+    phaseIdx:0,phaseElapsed:0,promptIdx:0,promptElapsed:0,phases:[],raf:0,last:0};
+  var dev={toy:"plug",lessonIdx:0,minutes:12,running:false,paused:false,
+    finished:false,elapsed:0,phaseIdx:0,phaseElapsed:0,promptIdx:0,
+    promptElapsed:0,phases:[],raf:0,last:0};
+  var K_DEV="trainingApp.v1.develop";
+  var devProgress=storeGet(K_DEV,null);
+  if(!devProgress||typeof devProgress!=="object")
+    devProgress={done:{},skipped:{},lastAt:0,selected:0};
+  if(!devProgress.done) devProgress.done={};
+  if(!devProgress.skipped) devProgress.skipped={};
+  function saveDevProgress(){ storeSet(K_DEV,devProgress); }
+  var FLOW_REDUCED=false;
+  try{ FLOW_REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+
+  function plugPhases(){
+    var vib=plug.type==="vib", stealth=plug.scene==="stealth";
+    var move=[
+      ["坐低","坐低，感受壓力","慢慢坐喺硬少少嘅椅面，唔好突然壓落去。留意壓力係咪向肚方向，唔舒服就企返起身。","sit",vib?"低":""],
+      ["企起身","企起身，慢慢呼吸","企直、放鬆膊頭同盆底。感覺肛塞坐定喺入面，唔好刻意夾實佢。","stand",vib?"低":""],
+      ["行幾步","行幾步，步伐細啲","喺屋企慢慢行幾步，步伐細啲，感受每一步帶嚟嘅輕微壓力變化。唔好行去會令你唔安全或者暴露俾其他人嘅地方。","walk",vib?"脈衝":""],
+      ["收緊","輕收盆底","用三成力輕輕收緊盆底肌，好似忍尿咁，維持幾秒。唔好死夾，唔好谷氣。","contract",vib?"中":""],
+      ["完全放鬆","放鬆先係主角","呼氣，完全放鬆盆底、下巴同膊頭。好多感覺係放鬆嗰下先湧出嚟。","relax",vib?"停":""],
+      ["坐定感受","坐定，唔好郁住","坐定半分鐘，淨係留意痠脹、想尿或者酥麻感喺邊度。冇感覺都唔使谷，換姿勢就得。","sit",vib?"低":""]
+    ];
+    if(stealth){
+      move=[
+        ["坐定","坐定，表情放鬆","坐穩，呼吸慢啲。先確認周圍私隱、安全，唔會令其他人唔舒服或者暴露自己。","sit",vib?"低":""],
+        ["企起身","企起身，慢慢呼吸","企直放鬆，唔好刻意夾實。有人行埋嚟，撳最上面 ☕ 隱藏即鎖。","stand",vib?"低":""],
+        ["行幾步","行幾步就夠","喺安全、私隱嘅範圍慢慢行幾步，步伐細啲，感受壓力變化。","walk",vib?"脈衝":""],
+        ["收緊","輕收，唔好死夾","三成力輕收盆底幾秒，面部同膊頭保持放鬆。","contract",vib?"中":""],
+        ["完全放鬆","呼氣放鬆","完全放鬆盆底。低調玩最緊要係隨時停得到、拎得出。","relax",vib?"停":""],
+        ["檢查環境","望一望周圍","確認私隱同安全，手機靜音。唔安心就提早結束，唔好勉強。","stand",vib?"停":""]
+      ];
+    }
+    return [
+      {name:"準備檢查",ratio:.08,prompts:[
+        ["檢查底座","闊底座一定要喺外面","確認肛塞有闊底座、冇裂痕、洗乾淨。去廁所、鎖門、潤滑放手邊；唔好用麻醉產品。","check",vib?"停":""],
+        ["搽足潤滑","玩具同入口都搽夠","肛門唔會自己分泌潤滑，寧願多啲。矽膠玩具用水性潤滑劑。","check",vib?"停":""]
+      ]},
+      {name:"慢慢放入",ratio:.14,prompts:[
+        ["門口按摩","先喺門口打圈","用肛塞尖端喺入口輕輕打圈按摩，等括約肌習慣，唔好急住入。","insert",vib?"停":""],
+        ["呼氣慢慢入","呼氣嗰陣慢慢推入","吸氣，呼氣嗰陣輕輕向下推，同時慢慢推入。去到最闊嗰位停低呼吸，唔好夾硬嚟。","insert",vib?"停":""],
+        ["坐定底座","底座留喺外面","入晒之後，闊底座要貼住外面。輕輕確認底座冇入去，先開始戴住感受。","sit",vib?"停":""]
+      ]},
+      {name:"適應坐定",ratio:.16,prompts:[
+        ["唔好郁住","先適應入面有嘢","坐定或者側躺，淨係呼吸。輕微痠脹、想尿感可以正常；痛、麻、出血就即刻拎出。","sit",vib?"低":""],
+        ["輕收輕放","三成力收，完全放","輕輕收緊盆底幾秒，再完全放鬆。記住放鬆嗰下嘅感覺。","contract",vib?"低":""],
+        ["完全放鬆","呼氣，盆底降落","呼氣嗰陣想像盆底慢慢降落。唔好一路夾實肛塞。","relax",vib?"停":""]
+      ]},
+      {name:"戴住郁動",ratio:.34,prompts:move},
+      {name:"平台感受",ratio:.18,prompts:[
+        ["坐定感受","唔好追感覺","坐定，留意壓力同波浪感。感覺嚟就享受，唔嚟都唔好谷深或者大力收緊。","sit",vib?"低":""],
+        ["收緊—放鬆","收幾秒，放耐啲","輕收盆底幾秒，跟住放鬆更耐。放鬆嗰下先係重點。","contract",vib?"中":""],
+        ["企起身","換個姿勢","企起身慢慢呼吸，感受壓力位置有冇唔同。","stand",vib?"脈衝":""],
+        ["完全放鬆","俾身體自己嚟","唔好掂陰莖住，唔好逼高潮。平台期可以好耐，冇高潮都唔代表失敗。","relax",vib?"停":""]
+      ]},
+      {name:"到時拎出",ratio:.10,prompts:[
+        ["停震放鬆","準備拎出","停震，坐定或者側躺，呼氣放鬆盆底。唔好戴住瞓，亦唔好因為舒服就無限延長。","remove",vib?"停":""],
+        ["慢慢拎出","捉住底座，慢慢嚟","捉實闊底座，呼氣嗰陣慢慢拉出。去到最闊嗰位停一停呼吸，唔好扯。","remove",vib?"停":""],
+        ["洗乾淨","檢查身體反應","玩具洗乾淨晾乾。留意有冇痛、麻、出血；持續唔舒服就睇醫生。","check",vib?"停":""]
+      ]}
+    ];
+  }
+
+  var DEV_LESSONS=[
+    {title:"放鬆同外圍感覺",mins:12,toy:"唔使入玩具",goal:"學識呼吸、盆底降落同會陰外圍感覺。",
+     stages:[
+       {name:"呼吸放鬆",ratio:.30,prompts:[["呼吸","波脹吸氣，縮細呼氣","躺低屈膝，吸氣四秒、呼氣六秒。呼氣嗰陣放鬆下巴、膊頭同盆底。","breathe"],["盆底降落","想像電梯慢慢落","唔好推、唔好谷，淨係想像盆底肌慢慢降落、完全鬆開。","relax"]]},
+       {name:"外圍感覺",ratio:.35,prompts:[["輕壓會陰","隔住皮膚輕輕壓","用手指或者玩具底座喺會陰（陰囊同肛門之間）輕壓打圈，搵痠脹感。唔使入去。","external"],["輕收輕放","三成力收，完全放","輕收盆底幾秒，再完全放鬆，留意放鬆嗰下外圍有冇酥麻感。","contract"]]},
+       {name:"記住感覺",ratio:.20,prompts:[["完全放鬆","唔追感覺","淨係呼吸，留意身體邊度最放鬆。呢課成功唔係有高潮，係識得鬆。","relax"]]},
+       {name:"收尾",ratio:.15,prompts:[["慢慢起身","休息一日先下一課","慢慢坐起身飲啖水。記住邊種呼吸最幫到你放鬆。","check"]]}
+     ]},
+    {title:"入口適應",mins:15,toy:"細玩具／手指（可選）",goal:"慢慢適應入口，唔夾硬、唔谷深。",
+     stages:[
+       {name:"放鬆準備",ratio:.22,prompts:[["呼吸","先鬆先入","去廁所、洗手同玩具、潤滑放手邊。躺低屈膝，呼氣放鬆。","breathe"],["門口按摩","入口打圈","搽足潤滑，喺入口輕輕打圈按摩，等括約肌習慣。","external"]]},
+       {name:"慢慢入少少",ratio:.38,prompts:[["呼氣慢慢入","入少少就停","呼氣嗰陣慢慢入少少，停低呼吸。痛就退返出嚟，唔好用麻醉產品遮痛。","insert"],["停低適應","唔好郁住","停喺舒服深度，輕收輕放盆底。入唔到都唔緊要，今日做到門口都算完成。","relax"]]},
+       {name:"輕微郁動",ratio:.25,prompts:[["細幅度","郁少少就夠","舒服先至細幅度慢慢郁，唔好抽插加速。乾就補潤滑。","angle"],["完全放鬆","放鬆嗰下留意感覺","停低，呼氣完全放鬆，留意痠脹或者想尿感。","relax"]]},
+       {name:"收尾",ratio:.15,prompts:[["慢慢拎出","唔好扯","呼氣慢慢拎出，洗乾淨玩具。痠痛就休息耐啲先下一課。","remove"]]}
+     ]},
+    {title:"搵向肚方向",mins:15,toy:"按摩器／肛塞",goal:"搵前列腺約 5–7cm、向肚方向嘅壓力點。",
+     stages:[
+       {name:"放鬆放入",ratio:.25,prompts:[["慢慢入","底座留喺外面","潤滑夠、呼氣慢慢入，入到舒服深度停低適應。","insert"],["唔好郁住","先呼吸","完全放鬆盆底，唔好一入就大力壓。","relax"]]},
+       {name:"向肚輕壓",ratio:.40,prompts:[["向肚壓","唔係向尾龍骨","將尖端向肚臍方向輕輕壓，約 5–7cm 深。力度細啲，停幾秒再放。","angle"],["試角度","左右移少少","角度左右移少少，搵邊度有痠脹、想尿或者酥麻感。記住嗰個角度。","angle"],["輕壓—放鬆","壓幾秒，放耐啲","輕壓幾秒，跟住完全放鬆。感覺多數喺放鬆嗰下先出。","relax"]]},
+       {name:"收緊配合",ratio:.20,prompts:[["輕收盆底","收嗰陣留意壓力","三成力輕收盆底，留意前列腺壓力有冇變；跟住完全放鬆。","contract"]]},
+       {name:"收尾",ratio:.15,prompts:[["慢慢拎出","記低角度","慢慢拎出、洗乾淨。記住今次邊個角度最有感覺，下次由嗰度開始。","remove"]]}
+     ]},
+    {title:"收緊—放鬆配合",mins:18,toy:"按摩器／肛塞",goal:"學識興奮嗰陣唔死夾，識得放鬆。",
+     stages:[
+       {name:"放鬆放入",ratio:.20,prompts:[["慢慢入","向肚方向坐定","慢慢入、停低適應，尖端向肚方向輕壓。","insert"]]},
+       {name:"收放練習",ratio:.45,prompts:[["收緊","三成力，維持幾秒","輕收盆底，唔好谷氣、唔好夾到面都紅。","contract"],["完全放鬆","放耐過收","呼氣完全放鬆，留意感覺有冇湧上嚟。呢下先係主角。","relax"],["收緊—放鬆","跟住節奏","收幾秒、放更耐，慢慢搵到自己節奏。唔舒服就停。","contract"]]},
+       {name:"平台感受",ratio:.20,prompts:[["唔好死夾","興奮就呼氣","越興奮越呼氣放鬆，唔好用收緊去追高潮。","plateau"]]},
+       {name:"收尾",ratio:.15,prompts:[["慢慢拎出","休息一日","慢慢拎出、洗乾淨。盆底痠就休息耐啲。","remove"]]}
+     ]},
+    {title:"戴住感受",mins:20,toy:"肛塞／按摩器",goal:"戴住坐、企、行幾步，感受姿勢帶嚟嘅壓力。",
+     stages:[
+       {name:"放入適應",ratio:.22,prompts:[["慢慢入","底座留喺外面","慢慢入、坐定適應。痛、麻、出血即刻拎出。","insert"],["坐定呼吸","唔好郁住","坐定呼吸，輕收輕放。","sit"]]},
+       {name:"姿勢探索",ratio:.48,prompts:[["坐低","感受椅面壓力","慢慢坐低，留意壓力係咪向肚方向。","sit"],["企起身","放鬆企直","企直呼吸，唔好刻意夾實。","stand"],["行幾步","步伐細啲","喺屋企慢慢行幾步，感受每一步嘅壓力變化。","walk"],["收緊—放鬆","輕收，完全放","三成力收幾秒，再完全放鬆。","contract"]]},
+       {name:"平台感受",ratio:.18,prompts:[["坐定感受","唔追高潮","坐定留意波浪感，冇高潮都唔代表失敗。","plateau"]]},
+       {name:"收尾",ratio:.12,prompts:[["慢慢拎出","唔好戴太耐","停震、放鬆、慢慢拎出，洗乾淨。唔好戴住瞓。","remove"]]}
+     ]},
+    {title:"節奏同角度探索",mins:20,toy:"按摩器／肛塞",goal:"細幅度試節奏同角度，唔谷深、唔谷大。",
+     stages:[
+       {name:"放鬆放入",ratio:.18,prompts:[["慢慢入","搵返上次角度","慢慢入，向肚方向輕壓，搵返之前最有感覺嘅角度。","insert"]]},
+       {name:"角度探索",ratio:.32,prompts:[["角度移少少","每次只改少少","角度左右、上下移少少，停低感受。唔好一次改晒所有嘢。","angle"],["輕壓停留","壓幾秒，放耐啲","輕壓幾秒，完全放鬆，留意邊個角度最啱。","relax"]]},
+       {name:"節奏探索",ratio:.35,prompts:[["慢節奏","細幅度慢慢郁","細幅度、慢節奏，唔好抽插加速。","rhythm"],["停低感受","停嗰陣先最有感覺","郁一陣就停低呼吸，俾感覺自己湧上嚟。","plateau"],["收放配合","收幾秒，放更耐","輕收盆底配合壓力，跟住完全放鬆。","contract"]]},
+       {name:"收尾",ratio:.15,prompts:[["慢慢拎出","記低節奏","慢慢拎出、洗乾淨。記住邊種節奏同角度最啱你。","remove"]]}
+     ]},
+    {title:"平台期",mins:25,toy:"按摩器／肛塞",goal:"停喺興奮平台，唔逼射、唔逼高潮。",
+     stages:[
+       {name:"放鬆放入",ratio:.16,prompts:[["慢慢入","向肚輕壓","慢慢入、適應、向肚方向輕壓。","insert"]]},
+       {name:"喚醒感覺",ratio:.30,prompts:[["輕壓—放鬆","搵返感覺","用你最啱嘅角度輕壓、放鬆，慢慢喚醒感覺。","angle"],["收放配合","唔好死夾","輕收盆底幾秒，完全放鬆。","contract"]]},
+       {name:"平台期",ratio:.39,prompts:[["停喺平台","唔好追高潮","感覺升到平台就停低呼吸，唔好掂陰莖、唔好加速。俾波浪自己嚟。","plateau"],["呼氣放鬆","越興奮越鬆","興奮嗰陣呼氣放鬆盆底，唔好用力谷。","relax"],["細幅度","郁少少就停","細幅度郁少少，再停低感受。冇高潮都係成功練習。","rhythm"]]},
+       {name:"收尾",ratio:.15,prompts:[["慢慢降落","慢慢拎出","呼吸拉長，慢慢拎出、洗乾淨。休息一日先下一課。","remove"]]}
+     ]},
+    {title:"整合收尾",mins:25,toy:"你最啱嗰件",goal:"用返自己角度同節奏，完整行一次，唔逼結果。",
+     stages:[
+       {name:"放鬆準備",ratio:.16,prompts:[["呼吸","先鬆先開始","躺低呼吸，放鬆盆底。今日唔追成績，淨係用返學到嘅嘢。","breathe"],["慢慢入","底座留喺外面","潤滑夠、慢慢入、停低適應。","insert"]]},
+       {name:"你嘅角度",ratio:.30,prompts:[["向肚輕壓","用返最啱角度","向肚方向輕壓，試返之前記低嘅角度。","angle"],["收放配合","收幾秒，放更耐","輕收盆底，完全放鬆，留意感覺。","contract"]]},
+       {name:"你嘅節奏",ratio:.34,prompts:[["慢節奏","細幅度，停低感受","用你最啱嘅節奏細幅度郁，郁一陣停一陣。","rhythm"],["平台感受","唔逼高潮","停喺平台呼吸，享受波浪感。有冇高潮都唔使評價自己。","plateau"],["坐定感受","換姿勢都得","坐、企或者行幾步，揀最有感覺嗰個姿勢。","sit"]]},
+       {name:"收尾",ratio:.20,prompts:[["慢慢拎出","洗乾淨，休息","慢慢拎出、洗乾淨。之後可以重做任何一課，或者用肛塞模式自由玩。","remove"]]}
+     ]}
+  ];
+
+  /* ---------- 詳細教學內容 ----------
+     每課：目的／準備／姿勢／呼吸／手同玩具／角度力度速度／
+     正常感覺／警告／常見錯／幾時重做定下一課／休息。
+     每一步再按動作類型俾即時做法，訓練中開教學會暫停。 */
+  var GUIDE_WARN="痛（唔係輕微痠脹）、刺痛、麻、出血、強烈便意、頭暈、噁心、"+
+    "玩具郁唔到或者底座好似入咗去 — 即刻停：停震、呼氣放鬆、捉住底座慢慢拎出，"+
+    "唔好扯。持續痛、出血唔停、排尿困難或者發燒，要去睇醫生／急症。"+
+    "有前列腺炎、痔瘡出血、肛裂、近期做過肛門／前列腺手術，先問醫生先好玩。";
+  var GUIDE_WARN_EXTERNAL="呢課唔入玩具：會陰壓到痛、刺痛、麻、皮膚損傷、"+
+    "頭暈或者呼吸唔順，就即刻停低、放開隻手、回復正常呼吸，唔好再壓。"+
+    "持續痛、出血、排尿困難或者發燒，要去睇醫生。有前列腺炎、痔瘡出血、"+
+    "肛裂、近期做過肛門／前列腺手術，先問醫生先好做。";
+  var GUIDE_SAFETY_EXTERNAL="洗手、指甲剪短磨平，只用指腹輕壓，唔好用指甲刮；"+
+    "力度 1–2／10，痛就減力或者停。唔好用麻醉產品遮住痛感。"+
+    "呢課唔需要入任何玩具，唔好臨時改做入玩具。";
+  var GUIDE_SAFETY="玩具一定要有闊底座（flared base）而且成個留喺外面；"+
+    "用前用後用暖水加溫和梘液洗乾淨、晾乾；矽膠玩具只用水性潤滑劑，"+
+    "乾就補，寧願多唔好少。唔好用麻醉膏／麻醉潤滑劑遮住痛感。"+
+    "指甲剪短磨平、洗手；唔好同人共用玩具，要共用就套安全套兼換套。"+
+    "唔好戴住瞓、唔好飲醉／食藥到判斷唔到痛先玩。";
+  var DEV_GUIDES=[
+    {purpose:"呢課唔入任何玩具，淨係學識兩樣嘢：一係呼氣嗰陣盆底肌識得降落放鬆，二係分得出會陰（陰囊同肛門之間）外圍嘅痠脹感。之後每一課入玩具順唔順，八成睇呢課鬆唔鬆到。",
+     setup:"去廁所、沖涼或者洗乾淨下身。準備一張床或者瑜伽墊、一個薄枕頭、一杯水。手機靜音，鎖門，俾自己 12 分鐘唔俾人打擾。唔使準備潤滑同玩具。",
+     position:"仰躺，膝頭屈起、雙腳平放床面，腳掌同膊頭同闊；腰後或者膝頭下面墊薄枕頭，腰唔好懸空用力。雙手放肚上面，方便感受呼吸起伏。覺得仰躺唔舒服，可以側躺屈膝，兩膝之間夾枕頭。",
+     breathing:"鼻吸氣 4 秒（肚先脹，胸後脹），口慢慢呼氣 6 秒，呼氣嗰陣下巴、膊頭、臀部同盆底一齊鬆。做 6–8 個循環先開始下一步。唔好谷氣，唔好吸到頭暈；頭暈就回復正常呼吸。",
+     hands:"外圍感覺嗰段：用一隻手食指同中指指腹（唔好用指甲），隔住皮膚喺會陰中間輕輕打圈，或者用玩具嘅闊底座輕壓。另一隻手繼續放肚上面監察呼吸。唔好掂陰莖住，呢課唔係追勃起。",
+     angle:"力度用 1–2／10 就夠，即係壓落去皮膚微微凹陷、唔痛嘅程度。打圈速度大約每秒一圈，壓 3–5 秒就放開 5 秒。搵到痠脹位就停喺嗰度輕壓，唔好越壓越大力。",
+     feel:"正常：會陰有輕微痠、脹、暖，或者盆底放鬆嗰下有少少酥麻；呼吸慢咗、臀部唔再夾實。冇乜感覺都完全正常，呢課嘅成功標準係「識得鬆」，唔係有幾強感覺。",
+     mistakes:"最常見係一路收緊盆底當做緊練習、呼氣嗰陣仲夾實臀部、同埋用手指大力捅會陰。記住：收緊只係用嚟對比，放鬆先係主角；壓到痛就係太大力。",
+     advance:"做到呼氣嗰陣盆底明顯降落、臀部唔夾、呼吸唔亂，先至去第 2 課。如果成課都好緊張、呼吸急、或者分唔出收緊同放鬆嘅分別，隔一日重做呢課，唔使急。",
+     rest:"做完慢慢坐起身，飲啖水。呢課冇入玩具，唔使特別休息，但都建議隔一日先做第 2 課，等身體記住放鬆嘅感覺。",
+     warn:"GUIDE_WARN_EXTERNAL",safety:"GUIDE_SAFETY_EXTERNAL"},
+    {purpose:"學識點樣喺唔痛、唔夾硬嘅情況下，等肛門括約肌適應有嘢慢慢入少少。呢課嘅目標唔係入得深，係入同出都由你控制，痛就退，隨時停得到。",
+     setup:"去廁所排空、洗手、指甲剪短磨平。準備水性潤滑劑（唔好慳）、毛巾墊底、細尺寸有闊底座嘅玩具或者用手指；玩具用前洗乾淨。第一次唔好用粗或者長嘅玩具。",
+     position:"側躺屈膝係最易放鬆：上面嗰隻腳屈起跨前，下面嗰隻腳伸直少少，臀部向後微微翹。或者仰躺屈膝、雙腳踩床。唔好一開始就蹲或者企，嗰啲姿勢括約肌會緊啲。",
+     breathing:"入之前做 3 個「吸 4 秒、呼 6 秒」。真正推入嗰下要喺呼氣嗰陣，呼氣同時想像盆底降落、輕輕向下推（好似去大便咁輕推，唔好谷）。吸氣嗰陣停低唔郁。",
+     hands:"一隻手扶住玩具底座或者用手指，另一隻手可以輕扶臀部。先搽足潤滑喺入口同玩具尖端，喺門口打圈按摩 30–60 秒，等括約肌唔再一掂就縮，先至慢慢推入少少。",
+     angle:"每次只入約 1–2cm 就停低呼吸 3–5 個循環。方向先順住身體入，唔好一入就大力向肚撬。去到最闊嗰位有阻力係正常，停低、呼氣、等佢自己鬆，唔好夾硬推過。乾就退出補潤滑。",
+     feel:"正常：入口有脹、被撐開嘅感覺、輕微想去大便嘅感覺，停低呼吸之後慢慢減退。唔正常：尖痛、撕裂感、痛到要縮起身 — 即刻退返出嚟，今日做到門口都算完成。",
+     mistakes:"潤滑唔夠、入得太快、痛都照推、用麻醉產品遮痛、入唔到就換大件啲「撐開佢」。全部都唔好。括約肌係靠放鬆入，唔係靠力撐開。",
+     advance:"入到少少深度、停低嗰陣唔痛、拎出嗰陣都順，先去第 3 課。如果入嗰陣成日好痛或者好驚，重做呢課幾次，或者返第 1 課練放鬆；唔好跳級用大玩具。",
+     rest:"拎出之後洗乾淨玩具，留意有冇痛、麻、出血。至少休息一日；有痠痛就休息到完全冇事先下一課。"},
+    {purpose:"搵前列腺嘅位置：大約入肛門 5–7cm、向肚臍方向嘅前壁，摸落好似一粒栗子／核桃咁，輕壓會有痠脹、想尿或者酥麻感。呢課要記低邊個角度、邊種力度最啱你。",
+     setup:"同第 2 課一樣：排空、洗手、潤滑要夠、玩具洗乾淨。揀前列腺按摩器（彎曲尖端加會陰臂）或者前列腺肛塞（尖端向肚彎、闊底座）。唔好用直身大玩具亂撬。",
+     position:"側躺屈膝最易控制角度；或者仰躺屈膝、臀部下面墊枕頭抬高少少。入嗰陣用返第 2 課方法：呼氣慢慢入、停低適應，先開始搵角度。",
+     breathing:"全程保持吸 4 秒、呼 6 秒。輕壓嗰下喺呼氣嗰陣做，壓住維持 3–5 秒，吸氣嗰陣放鬆壓力。呼吸亂咗就停低，回復慢呼吸先繼續。",
+     hands:"按摩器：一隻手輕扶底座／會陰臂，用手腕細幅度搖，唔好成隻手大力推。肛塞：入好之後唔使扶實，靠坐低、輕收盆底改變壓力；要調角度就輕扶底座移少少。",
+     angle:"尖端向肚臍方向輕壓，唔係向尾龍骨，亦唔係再深入。力度 2–3／10，壓 3–5 秒、放 8–10 秒。角度每次只移少少（左右、上下各移約 1cm），停低感受邊度最痠脹；記低嗰個位置，唔好一次過亂咁撬晒所有方向。",
+     feel:"正常：前壁有痠、脹、想尿、酥麻，或者陰莖有少少反應；放鬆壓力嗰下感覺反而湧上嚟。冇感覺可能係角度未啱或者太緊張，唔代表你冇前列腺感覺，慢慢試，唔好加大力。",
+     mistakes:"入得太深以為越深越掂、大力撬向肚、壓住唔放、覺得冇感覺就加速抽插。前列腺係輕壓加放鬆先有感覺，唔係捅。",
+     advance:"搵到一個角度係重複輕壓都有痠脹／酥麻感，而且唔痛，先去第 4 課。搵唔到就隔一日重做，換個姿勢（側躺轉仰躺）再試，唔好同日玩到痛先停。",
+     rest:"慢慢拎出、洗乾淨。至少休息一日；前列腺位痠脹持續超過一日或者排尿唔舒服，就休息耐啲，持續就睇醫生。"},
+    {purpose:"學識盆底肌收緊同放鬆點樣配合前列腺壓力：輕收嗰陣壓力增加，完全放鬆嗰下感覺湧出嚟。興奮嗰陣唔死夾，先至上到平台期而唔係好快射或者好快謝。",
+     setup:"用返第 3 課搵到角度嗰件玩具，潤滑夠、洗乾淨、排空。開始之前記低上次角度，入好之後先向肚輕壓，確認有感覺先開始收放練習。",
+     position:"側躺或者仰躺屈膝，臀部放鬆唔夾。做到一半覺得攰可以轉側躺。唔好坐喺硬椅上面做呢課，壓力會太集中，唔易分辨收放分別。",
+     breathing:"收緊嗰陣慢慢吸氣或者保持呼吸，唔好谷氣；放鬆嗰陣長呼氣 6 秒。節奏大約：收 3–5 秒、放 8–10 秒，放嘅時間要長過收。面、膊頭、下巴全程放鬆。",
+     hands:"按摩器輕扶底座保持角度，唔好跟住收緊一齊大力推；肛塞就唔使扶，淨係靠盆底收放。另一隻手放肚上面，確保收緊嗰陣肚唔係硬到谷氣。",
+     angle:"向肚輕壓維持 2–3／10 力度，角度固定唔好亂移，變嘅只有盆底收放。收緊用三成力就夠，好似忍尿咁輕收；唔好收到臀部同大髀都夾實。",
+     feel:"正常：收緊嗰陣前列腺壓力大咗、痠脹明顯；放鬆嗰下有波浪感、酥麻感湧上嚟，興奮慢慢升。盆底輕微痠係正常，痠到痛或者抽筋就停。",
+     mistakes:"收到十成力、收住唔放、谷氣谷到面紅、越興奮越死夾想追高潮。死夾只會令感覺斷咗或者好快射，唔係開發。",
+     advance:"做到連續幾組收放都唔亂呼吸、放鬆嗰下有感覺、興奮升到中段都控制到，先去第 5 課。成日收完放唔鬆，就重做呢課，縮短收緊時間。",
+     rest:"拎出洗乾淨，盆底痠就休息兩日。至少休息一日先下一課；唔好同日再做控射或者提肛訓練疊加疲勞。"},
+    {purpose:"試下戴住肛塞／按摩器坐、企、行幾步，感受姿勢點樣改變前列腺壓力。呢課係為之後低調戴住玩打底：要知邊個姿勢最有感覺、邊個姿勢唔舒服要即刻停。",
+     setup:"揀有闊底座、尺寸舒服嘅前列腺肛塞；震動款先充電、試下開關同檔位。潤滑夠、排空、洗乾淨。屋企入面行，唔好出街試第一次；準備定隨時可以入廁所拎出。",
+     position:"入好之後依次試：坐喺硬少少嘅椅面邊緣（唔好成個人壓落去）、企直放鬆、喺屋企慢慢行幾步、再坐定。每次換姿勢都停低呼吸，確認底座仲喺外面、冇痛先繼續。",
+     breathing:"坐低同企起身嗰下呼氣，唔好谷氣用力。行嗰陣正常呼吸，步伐細啲。覺得壓力太大就企起身、長呼氣放鬆盆底。",
+     hands:"戴住嗰陣唔使扶，雙手自然放鬆；要檢查底座就輕摸確認。震動款用遙控／開關調低檔開始，唔好一嚟就開最強；唔舒服即刻調低或者停震。",
+     angle:"唔好抽插，唔好坐住搖到好大力。壓力嚟自椅面同姿勢，力度大約 2–4／10；坐低嗰陣慢慢落，唔好突然壓落去。行嗰陣每一步壓力輕微變化就夠。",
+     feel:"正常：坐低嗰陣痠脹明顯啲，企起身減退，行嗰陣一陣陣波浪感；輕收盆底壓力大啲，放鬆嗰下酥麻。痛、麻、強烈便意、底座好似入咗去，即刻停低拎出。",
+     mistakes:"戴太耐唔捨得拎出、坐軟梳化成個人陷落去壓住、行去人多地方試、唔舒服都死忍。戴住玩最緊要隨時停得到、拎得出，唔係戴得耐先勁。",
+     advance:"坐、企、行都唔痛，知邊個姿勢最啱自己，拎出順暢，先去第 6 課。邊個姿勢痛就記低避開；成課都唔舒服就換細件啲或者返第 3、4 課。",
+     rest:"到時就停震、放鬆、慢慢拎出，唔好因為舒服無限延長。洗乾淨，至少休息一日；唔好戴住瞓。"},
+    {purpose:"喺已經搵到角度嘅基礎上，細幅度試節奏：郁幾下、停低、收放配合，搵出你自己最有感覺嘅速度同幅度。唔係抽插比賽，慢同停先係重點。",
+     setup:"用最啱嗰件玩具，潤滑夠、洗乾淨、排空。開始前回想第 3 課角度同第 5 課姿勢，入好之後先輕壓確認感覺，唔好一入就郁。",
+     position:"側躺或者仰躺最易控制細幅度；想試坐姿就坐椅邊緣慢慢搖臀，幅度細啲。攰或者角度走咗，就停低重新入好、搵返角度。",
+     breathing:"郁嗰陣保持慢呼吸，停低嗰陣長呼氣放鬆。節奏可以跟呼吸：呼氣輕壓／郁少少，吸氣停低放鬆。呼吸急咗即係太快或者太興奮，停低抖順先。",
+     hands:"按摩器用手指同手腕細幅度搖，幅度約 0.5–1cm；肛塞靠臀部細幅度搖或者輕收盆底。唔好成隻手前後抽插，唔好掂陰莖追感覺住。",
+     angle:"每次只改一樣嘢：先試角度移少少，停低感受；再試節奏慢啲或者快少少。力度維持 2–4／10，速度大約每 2–3 秒一下，郁 4–6 下就停 10 秒感受。乾就補潤滑。",
+     feel:"正常：停低嗰陣感覺最明顯，波浪一陣陣嚟，興奮慢慢升但未到射嘅邊緣。冇感覺就返去輕壓停留，唔好加速亂郁。",
+     mistakes:"越郁越快、幅度越嚟越大、同時改角度加速度加力度搞到唔知邊樣有效、覺得就快射仲加速。呢啲只會變返普通抽插，唔係開發。",
+     advance:"搵到一組角度加節奏係重複做都有感覺、又控制到唔射，先去第 7 課平台期。搵唔到就重做，逐樣變數慢慢試。",
+     rest:"慢慢拎出洗乾淨，記低最啱嘅角度同節奏（例如「向肚偏左、每 3 秒一下、停 10 秒」）。至少休息一日。"},
+    {purpose:"學識停喺興奮平台：感覺升到中高段（大約 6–7／10）就停低呼吸、放鬆，俾波浪自己嚟，唔逼射、唔逼高潮。前列腺高潮好多時係喺放鬆平台期自己出現，唔係谷出嚟。",
+     setup:"用最啱玩具同角度，潤滑夠、洗乾淨、排空，預留唔俾人打擾嘅時間。開始前同自己講定：今日冇高潮都係成功，唔好俾自己壓力。",
+     position:"揀最有感覺又最放鬆嘅姿勢：側躺、仰躺屈膝，或者坐椅邊緣。興奮升嗰陣唔好轉姿勢追感覺，停喺原位呼吸就得。",
+     breathing:"感覺升嗰陣拉長呼氣：吸 4 秒、呼 8 秒，呼氣嗰陣盆底、下巴、膊頭一齊鬆。想射嘅感覺嚟就完全停低、唔郁、長呼氣，等佢跌返落平台先再輕壓。",
+     hands:"雙手放鬆，唔好掂陰莖（掂好易變返射精路線）。按摩器只係輕扶保持角度；震動款保持低檔或者停震，唔好開大追高潮。",
+     angle:"向肚輕壓 2–3／10，細幅度郁 2–3 下就停 15–30 秒。興奮去到 7／10 就減壓、停郁；跌返 5／10 先再輕壓。成課就係喺 5–7／10 之間上落。",
+     feel:"正常：痠脹、想尿、酥麻、成身暖、波浪感一陣陣，興奮升但唔係射精嗰種急。冇高潮、得平台感，已經係好嘅練習；有高潮都唔使即刻再追第二次。",
+     mistakes:"一有感覺就加速、掂陰莖幫手、死收緊盆底谷、覺得冇高潮就係失敗跟住亂嚟。逼只會令身體緊張，感覺反而走咗。",
+     advance:"做到停喺平台幾分鐘、呼吸唔亂、唔射都享受得到，先去第 8 課整合。成日一升就射或者好焦慮，就返第 4 課練收放，或者縮短呢課時間。",
+     rest:"慢慢降落：呼吸拉長、減壓、慢慢拎出洗乾淨。至少休息一日；平台期玩得耐，盆底痠就休息兩日。"},
+    {purpose:"將學到嘅嘢完整行一次：放鬆、入、搵角度、收放、節奏、平台、收尾，全部用你自己最啱嘅方法。呢課唔追成績，係確認你已經識得自己照顧自己嘅身體反應。",
+     setup:"用最啱嗰件玩具，潤滑、毛巾、水、紙巾放手邊，排空、洗手、鎖門。回想之前記低嘅角度、節奏、姿勢；今日跟返嗰套，唔好突然試大件或者新玩法。",
+     position:"由最放鬆姿勢開始（側躺／仰躺），中段可以轉坐、企、行幾步，揀最有感覺嗰個停留。轉姿勢嗰陣慢慢嚟，確認底座喺外面。",
+     breathing:"開頭吸 4 秒呼 6 秒放鬆；輕壓同收放跟呼吸；平台期呼氣拉長到 8 秒。任何時候呼吸亂、身體緊，就停低回復慢呼吸，唔使趕進度。",
+     hands:"按摩器細幅度搖、肛塞靠姿勢同收放；唔掂陰莖住，除非你今日決定要射，咁就去到最後先掂。震動保持低至中檔，唔舒服即停。",
+     angle:"向肚輕壓 2–4／10，用你記低嘅角度；節奏每 2–3 秒一下、郁幾下停低；興奮維持 5–7／10 平台。唔舒服即減壓、退淺或者拎出，唔好完成主義。",
+     feel:"正常：成個過程有痠脹、波浪、平台感，有冇高潮都唔使評價。最重要係你知自己邊度有感覺、幾時要停、點樣放鬆。",
+     mistakes:"畢業課就想挑戰大玩具、玩好耐、一定要高潮先算完成。唔好。整合係鞏固，唔係考試；之後自由玩都係用返呢套安全節奏。",
+     advance:"完成之後可以重做任何一課鞏固，或者用肛塞／五段引導自由玩。建議一星期 2–3 次就夠，每次之間休息一日；感覺退步就返去第 1、4 課練放鬆同收放。",
+     rest:"慢慢拎出、洗乾淨玩具、飲水休息。留意痛、麻、出血、排尿情況；有唔舒服就休息到完全好返，持續就睇醫生。"}
+  ];
+  var PLUG_GUIDE={
+    purpose:"肛塞係放入去坐定，靠坐、企、行幾步同盆底收緊—放鬆改變前列腺壓力，唔係抽插。感覺通常慢熱，重點係戴得舒服、隨時拎得出、唔戴太耐。",
+    setup:"揀有闊底座、尖端向肚彎、尺寸舒服嘅前列腺肛塞；震動款先充電、試開關同檔位，知點樣即刻停震。排空、洗手、玩具洗乾淨、水性潤滑劑放手邊、毛巾墊底。第一次戴 10–20 分鐘就夠，唔好一嚟就 45 分鐘。",
+    position:"放入嗰陣側躺屈膝最易放鬆，或者一隻腳踩穩椅邊、臀部向後翹。戴好之後先坐定適應，再企、行幾步。低調偷玩只可以喺私隱、安全、唔會令其他人唔舒服嘅地方，確保隨時入到廁所拎出，唔好喺公共場合冒險。",
+    breathing:"入之前吸 4 秒呼 6 秒做 3 次；推入嗰下喺呼氣嗰陣，輕輕向下推放鬆括約肌。戴住嗰陣正常慢呼吸，坐低同企起身嗰下呼氣，唔好谷氣。",
+    hands:"一隻手扶住底座慢慢推入，另一隻手扶臀部或者床邊。入好之後唔使扶實；要調角度就輕扶底座移少少。拎出嗰陣捉實底座，唔好扯條繩或者震動線。",
+    angle:"尖端向肚方向，入到最闊嗰位停低呼吸，等括約肌自己鬆先過；入晒之後闊底座要貼住外面。坐低慢慢落、唔好突然壓；行步伐細啲；輕收盆底三成力 3–5 秒，再完全放鬆 8–10 秒。震動由低檔開始，唔舒服即調低／停。",
+    feel:"正常：坐低痠脹明顯、企起身減退、行嗰陣波浪感、輕微想尿感。唔正常：痛、麻、出血、強烈便意、頭暈、底座好似入咗去 — 即刻停震、放鬆、慢慢拎出。",
+    mistakes:"冇闊底座照用、潤滑唔夠、入得太快、戴住瞓、戴太耐唔捨得拎、震動開到最強追感覺、唔舒服死忍去到計時完。計時未完都可以隨時結束。",
+    advance:"今次戴得舒服、拎出順、之後冇痛冇麻，下次先慢慢加 5–10 分鐘或者試震動低檔。唔舒服就縮短時間、換細件啲，或者返開發課程第 1–3 課練放鬆同角度。",
+    rest:"到時停震、側躺或者坐定呼氣放鬆，捉住底座慢慢拉出，去到最闊嗰位停一停呼吸。洗乾淨玩具晾乾，留意身體反應；至少休息一日先再戴，唔好戴住瞓。"
+  };
+  var STEP_GUIDES={
+    breathe:{do:"淨係呼吸，唔好做其他嘢，等身體由緊張轉去放鬆。",
+      position:"仰躺屈膝雙腳平放，或者側躺屈膝夾枕頭；膊頭、下巴、臀部全部放鬆，唔好夾實。",
+      breathing:"鼻吸 4 秒（肚先脹），口呼 6 秒；呼氣嗰陣想像盆底慢慢降落。做足成段，頭暈就回復正常呼吸。",
+      hands:"雙手放肚上面感受起伏，唔好掂玩具、唔好掂陰莖。",
+      angle:"唔使任何壓力同角度；重點係呼氣長過吸氣，唔谷氣。",
+      feel:"呼吸慢咗、臀部鬆咗、盆底有降落感就啱。冇特別感覺都正常。",
+      mistakes:"吸到好大力、谷氣、呼氣嗰陣仲收緊盆底。放鬆唔係用力推，係俾佢自己落。"},
+    relax:{do:"完全放鬆，俾感覺自己湧出嚟，唔好追、唔好郁。",
+      position:"保持而家姿勢唔好郁，臀部、大髀、膊頭全部鬆；坐緊就坐穩，躺緊就躺平。",
+      breathing:"吸 4 秒、呼 6–8 秒，呼氣嗰陣盆底完全鬆開，好似電梯落到最底。",
+      hands:"手放鬆放低；扶住玩具嘅手只係輕扶保持位置，唔好加壓。",
+      angle:"壓力減到最細或者完全放開；角度唔好改，淨係等。",
+      feel:"放鬆嗰下痠脹、酥麻、波浪感湧上嚟係最常見嘅好感覺。冇都唔使谷。",
+      mistakes:"覺得冇感覺就即刻郁／加壓／收緊。俾多 10–20 秒，感覺好多時遲少少先到。"},
+    external:{do:"喺會陰同入口外圍輕壓打圈，搵外圍感覺，唔入去。",
+      position:"仰躺屈膝或者側躺屈膝，臀部放鬆，方便隻手掂到會陰（陰囊同肛門之間）。",
+      breathing:"吸 4 秒、呼 6 秒；輕壓嗰下喺呼氣嗰陣，放開嗰陣吸氣。",
+      hands:"食指同中指指腹（唔好用指甲）或者玩具底座，隔住皮膚打圈；另一隻手放肚監察呼吸。",
+      angle:"力度 1–2／10，壓 3–5 秒放 5 秒，每秒打一圈；搵到痠脹位停留輕壓，唔好越壓越大力。",
+      feel:"會陰痠、脹、暖，或者盆底酥麻。壓到痛即係太大力，減力。",
+      mistakes:"用指甲刮、大力捅、急住入去。呢步係外圍，唔係入門口。"},
+    insert:{do:"呼氣嗰陣慢慢入少少，停低適應，唔夾硬、唔谷深。",
+      position:"側躺屈膝（上面隻腳跨前）或者仰躺屈膝；臀部向後微微翹，唔好蹲住入第一次。",
+      breathing:"入之前做 3 個慢呼吸；推入嗰下喺呼氣嗰陣，同時輕輕向下推放鬆括約肌；吸氣停低唔郁。",
+      hands:"一隻手扶底座／手指慢慢推，另一隻手扶臀部。潤滑搽足入口同尖端，乾就退出補。",
+      angle:"每次入 1–2cm 停低呼吸；去到最闊位有阻力就停、呼氣、等佢鬆。方向順住入，唔好大力撬向肚。底座永遠留喺外面。",
+      feel:"脹、被撐開、輕微想大便感，停低之後減退係正常。尖痛、撕裂感即刻退返出嚟。",
+      mistakes:"入太快、痛都照推、潤滑唔夠、用麻醉產品遮痛。入唔到今日做到門口都算完成。"},
+    angle:{do:"尖端向肚方向輕壓，細細移角度，搵最痠脹嗰個位。",
+      position:"側躺或者仰躺屈膝，臀部墊枕頭抬高少少都得；保持放鬆，唔好夾臀。",
+      breathing:"呼氣輕壓維持 3–5 秒，吸氣放鬆壓力；全程吸 4 秒呼 6 秒。",
+      hands:"按摩器用手腕細幅度搖／輕扶底座；肛塞輕扶底座移少少，或者靠坐低同收盆底改壓力。",
+      angle:"前列腺約 5–7cm、向肚臍方向前壁。力度 2–3／10，壓幾秒放 8–10 秒；角度每次移約 1cm，停低感受，唔好亂撬。",
+      feel:"痠、脹、想尿、酥麻，放鬆嗰下更明顯。冇感覺就移少少角度，唔好加大力或者入深啲。",
+      mistakes:"向尾龍骨壓、入得太深、大力撬、壓住唔放。輕壓加放鬆先有感覺。"},
+    contract:{do:"三成力輕收盆底幾秒，再完全放鬆更耐，留意放鬆嗰下感覺。",
+      position:"保持而家姿勢，臀部同大髀唔好夾實；坐緊就坐穩，躺緊就躺平。",
+      breathing:"收緊嗰陣保持呼吸唔好谷氣；放鬆嗰陣長呼氣 6 秒。收 3–5 秒、放 8–10 秒。",
+      hands:"扶玩具嘅手保持角度唔加壓；另一隻手放肚，確保唔係谷氣谷到肚硬。",
+      angle:"向肚輕壓維持 2–3／10 唔變，變嘅只有盆底收放。收緊好似忍尿咁輕收三成力。",
+      feel:"收嗰陣壓力大咗，放嗰下波浪／酥麻湧上嚟。盆底痠到痛或者抽筋就停。",
+      mistakes:"收到十成力、收住唔放、面紅谷氣、越興奮越死夾。放鬆先係主角。"},
+    sit:{do:"慢慢坐低，感受椅面帶嚟嘅壓力，坐定唔好搖大力。",
+      position:"坐喺硬少少嘅椅面邊緣，雙腳平放地面，腰背自然挺直；慢慢落，唔好突然壓落去。",
+      breathing:"坐低嗰下呼氣；坐定之後吸 4 秒呼 6 秒，盆底放鬆唔夾實玩具。",
+      hands:"雙手放膝頭或者椅邊扶穩，唔使扶玩具；要檢查底座就輕摸確認仲喺外面。",
+      angle:"壓力大約 2–4／10，向肚方向痠脹就啱；太痛就企起身，唔好坐軟梳化陷落去。",
+      feel:"坐低痠脹明顯、波浪感一陣陣。痛、麻、強烈便意即刻企起身拎出。",
+      mistakes:"突然壓落去、坐住大力搖、唔舒服死坐到計時完。隨時可以企起身停。"},
+    stand:{do:"企直放鬆，感受壓力減退同玩具坐定嘅感覺。",
+      position:"雙腳同膊頭同闊企直，膝頭微屈唔好鎖死，膊頭放鬆，扶住牆或者椅背都得。",
+      breathing:"企起身嗰下呼氣；企定之後慢呼吸，盆底完全放鬆，唔好刻意夾實玩具。",
+      hands:"雙手自然放低或者扶穩；唔好一路摸底座，確認一次就夠。",
+      angle:"唔使加壓，淨係感受姿勢改變；覺得玩具好似滑出就輕收盆底，滑入／底座唔見就即刻處理拎出。",
+      feel:"壓力輕咗、身體放鬆、少少酥麻。頭暈就坐低休息。",
+      mistakes:"企住死夾盆底驚佢跌出嚟、企喺唔安全或者會暴露嘅地方。放鬆企就得。"},
+    walk:{do:"喺屋企私隱範圍慢慢行幾步，步伐細啲，感受每步壓力變化。",
+      position:"企直，扶住牆或者傢俬慢慢行，唔好行去樓梯、廚房熱嘢旁邊或者有人嘅地方。",
+      breathing:"正常慢呼吸，唔好谷氣；行幾步就停低呼氣放鬆。",
+      hands:"一隻手扶牆／傢俬保持平衡，另一隻手自然擺；唔使扶玩具。",
+      angle:"唔使加壓，步伐細、速度慢；每一步壓力輕微變化就夠，唔好跨大步。",
+      feel:"一陣陣波浪、痠脹上落。痛、麻、玩具移位唔舒服就停低，入廁所檢查／拎出。",
+      mistakes:"行去公共／人多地方、行太快太大步、唔舒服都照行。低調玩要私隱同安全行先。"},
+    rhythm:{do:"細幅度慢節奏郁幾下，再停低感受，唔好抽插加速。",
+      position:"側躺／仰躺最易控制，或者坐椅邊緣細幅度搖臀；攰就停低重新搵角度。",
+      breathing:"呼氣輕壓／郁少少，吸氣停低放鬆；呼吸急咗即係太快，停低抖順。",
+      hands:"按摩器用手指手腕搖，幅度 0.5–1cm；肛塞靠臀部細搖或者收放盆底。唔掂陰莖住。",
+      angle:"向肚輕壓 2–4／10，每 2–3 秒一下，郁 4–6 下停 10 秒。每次只改一樣：角度或者節奏，唔好一齊改。",
+      feel:"停低嗰陣感覺最明顯，興奮慢慢升但未到射邊緣。冇感覺返去輕壓停留。",
+      mistakes:"越郁越快、幅度越大、就快射仲加速。慢同停先係開發節奏。"},
+    plateau:{do:"停喺興奮平台 5–7／10，停低呼吸放鬆，唔逼射唔逼高潮。",
+      position:"保持最有感覺又最放鬆嘅姿勢唔好轉，臀部、膊頭、下巴全部鬆。",
+      breathing:"吸 4 秒、呼 8 秒；想射感覺嚟就完全停郁、長呼氣，等跌返平台先再輕壓。",
+      hands:"雙手放鬆唔掂陰莖；扶玩具只係保持角度，震動保持低檔或者停。",
+      angle:"向肚輕壓 2–3／10，郁 2–3 下停 15–30 秒；去到 7／10 減壓停郁，跌返 5／10 先再嚟。",
+      feel:"痠脹、想尿、酥麻、成身暖、波浪一陣陣。冇高潮都係成功平台練習。",
+      mistakes:"加速、掂陰莖幫手、死收緊谷高潮、冇高潮就焦慮亂嚟。放鬆先俾到感覺嚟。"},
+    remove:{do:"停震、呼氣放鬆，捉住底座慢慢拎出，唔好扯。",
+      position:"側躺屈膝或者坐定，臀部放鬆；唔好企住用力扯出嚟。",
+      breathing:"拎出嗰下長呼氣，盆底放鬆輕輕向下推；去到最闊位停一停呼吸再慢慢出。",
+      hands:"捉實闊底座慢慢拉，另一隻手扶臀部；乾或者卡住就加潤滑、等放鬆，唔好夾硬扯。",
+      angle:"順住入嗰個方向慢慢出，唔好大力撬。拎出之後檢查玩具完整、底座冇裂。",
+      feel:"出口脹一脹就過，之後輕鬆。痛、出血、玩具拎唔出唔好自己亂挖，去睇醫生／急症。",
+      mistakes:"扯出嚟、戴住瞓、舒服就無限延長唔拎。拎出都要慢，洗乾淨晾乾。"},
+    check:{do:"停低檢查：底座、玩具、身體反應同環境安全。",
+      position:"坐定或者企穩，唔好一路行一路檢查；需要就入廁所鎖門慢慢處理。",
+      breathing:"慢呼吸，唔好緊張谷氣；檢查嗰陣盆底放鬆。",
+      hands:"洗手之後輕摸確認底座喺外面、玩具冇裂痕；震動款確認知點停震。潤滑放手邊。",
+      angle:"唔使加壓；確認尖端向肚、底座貼住外面、冇滑入跡象。",
+      feel:"冇痛冇麻冇出血先繼續。有任何警告感覺就結束拎出，唔好勉強。",
+      mistakes:"唔檢查底座就開始、用裂咗嘅玩具、環境唔私隱都照玩。安全檢查唔可以跳。"}
+  };
+  function guideRows(rows){
+    return '<div class="guide-rows">'+rows.map(function(r){
+      return '<div class="guide-row'+(r[2]?' warn-row':'')+'"><b>'+esc(r[0])+
+        '</b><span>'+esc(r[1])+'</span></div>';
+    }).join("")+"</div>";
+  }
+  function lessonGuideRows(g){
+    return guideRows([
+      ["呢課目的",g.purpose],["開始前準備",g.setup],["身體姿勢",g.position],
+      ["呼吸點數",g.breathing],["手／玩具點做",g.hands],
+      ["角度・力度・速度",g.angle],["正常感覺",g.feel],
+      ["警告訊號",g.warn==="GUIDE_WARN_EXTERNAL"?GUIDE_WARN_EXTERNAL:GUIDE_WARN,1],
+      ["常見錯誤",g.mistakes],
+      ["重做定下一課",g.advance],["休息",g.rest],
+      ["安全清單",g.safety==="GUIDE_SAFETY_EXTERNAL"?GUIDE_SAFETY_EXTERNAL:GUIDE_SAFETY]
+    ]);
+  }
+  function stepGuideRows(kind,pr,stageName){
+    var a=STEP_GUIDES[pr[3]]||STEP_GUIDES.relax;
+    var rows=[
+      ["呢步做咩",a.do+"（"+stageName+" · "+pr[1]+"："+pr[2]+"）"],
+      ["身體姿勢",a.position],["呼吸點數",a.breathing],
+      ["手／玩具點做",a.hands],["角度・力度・速度",a.angle]
+    ];
+    if(kind==="plug"&&plug.type==="vib")
+      rows.push(["震動檔位","而家調去「"+(pr[4]||"停")+"」。低檔開始，唔舒服即刻調低或者停震，唔好開最強追感覺。"]);
+    if(kind==="plug")
+      rows.push(["底座檢查","任何時候闊底座都要留喺外面；摸唔到底座或者覺得入咗去，即刻停低處理，唔好再推入。"]);
+    rows.push(["正常感覺",a.feel],
+      ["警告訊號",(kind==="dev"&&dev.lessonIdx===0)?GUIDE_WARN_EXTERNAL:GUIDE_WARN,1],
+      ["常見錯誤",a.mistakes],
+      ["停留定下一段","做得舒服、呼吸唔亂就跟計時去下一段；未適應就撳暫停停留耐啲，唔使追進度。唔舒服就結束拎出，唔好等計時完。"],
+      ["休息","呢步之間唔使特別休息；成節做完至少休息一日，有痠痛就休息到完全冇事。"]);
+    return guideRows(rows);
+  }
+  function guideStagesHTML(phases){
+    return phases.map(function(ph,i){
+      return '<div class="guide-stage"><b>第 '+(i+1)+' 段 · '+esc(ph.name)+'</b><ul>'+
+        ph.prompts.map(function(pr){
+          var a=STEP_GUIDES[pr[3]]||STEP_GUIDES.relax;
+          return "<li><b>"+esc(pr[0])+" — "+esc(pr[1])+"。</b>"+esc(pr[2])+
+            " "+esc(a.do)+"</li>";
+        }).join("")+"</ul></div>";
+    }).join("");
+  }
+  function devGuideHTML(i,current){
+    var L=DEV_LESSONS[i], g=DEV_GUIDES[i], html="";
+    if(current&&dev.running){
+      var ph=dev.phases[dev.phaseIdx], pr=flowPrompt(dev);
+      html+='<div class="guide-now"><h4>而家呢步 · 已暫停，睇完先繼續</h4>'+
+        '<div class="guide-now-title">'+esc(pr[0])+" — "+esc(pr[1])+"</div>"+
+        "<p>第 "+(i+1)+" 課「"+esc(L.title)+"」· "+esc(ph.name)+
+        "（第 "+(dev.phaseIdx+1)+" / "+dev.phases.length+" 段）。"+
+        "教學開住嗰陣計時暫停咗，唔會走咗去下一段；閂咗先由原位繼續。</p>"+
+        stepGuideRows("dev",pr,ph.name)+"</div>";
+    }
+    html+='<div class="guide-sec"><h4>第 '+(i+1)+' 課 · '+esc(L.title)+
+      "（約 "+L.mins+" 分鐘 · "+esc(L.toy)+"）</h4><p>"+esc(L.goal)+"</p>"+
+      lessonGuideRows(g)+"</div>"+
+      '<div class="guide-sec"><h4>成課逐步流程</h4>'+
+      "<p>每段提示會自動轉；未適應可以撳暫停停留，唔使追計時。下面係每一小步點做：</p>"+
+      guideStagesHTML(L.stages)+"</div>";
+    return html;
+  }
+  function plugGuideHTML(current){
+    var phases=(current&&plug.running&&plug.phases.length)?plug.phases:plugPhases();
+    var html="";
+    if(current&&plug.running){
+      var ph=plug.phases[plug.phaseIdx], pr=flowPrompt(plug);
+      html+='<div class="guide-now"><h4>而家呢步 · 已暫停，睇完先繼續</h4>'+
+        '<div class="guide-now-title">'+esc(pr[0])+" — "+esc(pr[1])+"</div>"+
+        "<p>"+esc(ph.name)+"（第 "+(plug.phaseIdx+1)+" / "+plug.phases.length+
+        " 段）· "+(plug.type==="vib"?"震動肛塞":"普通肛塞")+" · "+
+        (plug.scene==="stealth"?"低調偷玩":"屋企慢慢")+
+        "。教學開住嗰陣計時暫停咗；閂咗先由原位繼續。戴住唔舒服唔使等，隨時結束拎出。</p>"+
+        stepGuideRows("plug",pr,ph.name)+"</div>";
+    }
+    html+='<div class="guide-sec"><h4>前列腺肛塞・戴住玩（'+
+      (plug.type==="vib"?"震動":"普通")+" · 計劃 "+plug.minutes+" 分鐘）</h4>"+
+      lessonGuideRows(PLUG_GUIDE)+"</div>"+
+      '<div class="guide-sec"><h4>成節逐步流程</h4>'+
+      "<p>每段提示會自動轉；未適應可以撳暫停，唔舒服隨時結束拎出，唔使等計時完。</p>"+
+      guideStagesHTML(phases)+"</div>";
+    return html;
+  }
+  var guideState={kind:null,lessonIdx:0,wasPaused:false,session:false};
+  function openGuide(kind,lessonIdx){
+    guideState.kind=kind;
+    guideState.lessonIdx=(typeof lessonIdx==="number")?lessonIdx:dev.lessonIdx;
+    var st=flowState(kind);
+    guideState.session=!!(st&&st.running&&!$(kind+"Session").hidden);
+    guideState.wasPaused=guideState.session?!!st.paused:false;
+    if(guideState.session&&!st.paused){
+      st.paused=true; st.last=performance.now();
+      if(navigator.vibrate) navigator.vibrate(0);
+      flowRender(kind);
+    }
+    $("guideTitle").textContent=kind==="plug"?"肛塞詳細教學":
+      "第 "+(guideState.lessonIdx+1)+" 課詳細教學 · "+
+      DEV_LESSONS[guideState.lessonIdx].title;
+    $("guideBody").innerHTML=kind==="plug"?
+      plugGuideHTML(guideState.session):
+      devGuideHTML(guideState.lessonIdx,guideState.session);
+    $("guideResumeBtn").textContent=guideState.session?
+      (guideState.wasPaused?"返去訓練（保持暫停）":"返去繼續訓練"):"閂咗教學";
+    $("guideOverlay").hidden=false;
+    $("guideOverlay").scrollTop=0;
+    $("guideClose").focus();
+  }
+  function closeGuide(){
+    if($("guideOverlay").hidden) return;
+    $("guideOverlay").hidden=true;
+    var kind=guideState.kind;
+    if(kind&&guideState.session){
+      var st=flowState(kind);
+      if(st&&st.running&&!guideState.wasPaused){
+        st.paused=false; st.last=performance.now(); flowRender(kind);
+      }
+    }
+    guideState.session=false;
+  }
+  function renderPlugPreGuide(){
+    var box=$("plugPreGuideBody"); if(!box) return;
+    box.innerHTML=guideRows([
+      ["目的",PLUG_GUIDE.purpose],["開始前準備",PLUG_GUIDE.setup],
+      ["放入姿勢",PLUG_GUIDE.position],["呼吸點數",PLUG_GUIDE.breathing],
+      ["角度・力度",PLUG_GUIDE.angle],["正常感覺",PLUG_GUIDE.feel],
+      ["警告訊號",GUIDE_WARN,1],["休息",PLUG_GUIDE.rest]
+    ]);
+  }
+  function renderDevPreGuide(){
+    var box=$("devPreGuideBody"); if(!box) return;
+    var nxt=devNextLesson();
+    if(nxt>=DEV_LESSONS.length){
+      box.innerHTML="<p class=\"note\">8 課已經完成，可以喺下面課程表撳任何一課嘅「詳細教學」重溫，或者重做一課鞏固。</p>";
+      return;
+    }
+    var L=DEV_LESSONS[nxt], g=DEV_GUIDES[nxt];
+    box.innerHTML="<p class=\"note\" style=\"margin-top:0\"><b>建議下一課：第 "+
+      (nxt+1)+" 課 · "+esc(L.title)+"</b>（約 "+L.mins+" 分鐘 · "+esc(L.toy)+
+      "）</p>"+guideRows([
+        ["呢課目的",g.purpose],["開始前準備",g.setup],["身體姿勢",g.position],
+        ["呼吸點數",g.breathing],["手／玩具點做",g.hands],
+        ["角度・力度・速度",g.angle],["正常感覺",g.feel],
+        ["警告訊號",g.warn==="GUIDE_WARN_EXTERNAL"?GUIDE_WARN_EXTERNAL:GUIDE_WARN,1],
+        ["重做定下一課",g.advance],["休息",g.rest]
+      ])+'<button class="guide-full-btn" id="devPreGuideBtn" type="button">'+
+      "睇第 "+(nxt+1)+" 課全版逐步教學 ›</button>";
+    var b=$("devPreGuideBtn");
+    if(b) b.addEventListener("click",function(){ openGuide("dev",nxt); });
+  }
+
+  function flowState(kind){ return kind==="plug"?plug:dev; }
+  function flowPhaseDur(st,i){ return st.minutes*60*st.phases[i].ratio; }
+  function flowPrompt(st){
+    var ph=st.phases[st.phaseIdx];
+    return ph.prompts[st.promptIdx%ph.prompts.length];
+  }
+  function flowBuildTimeline(kind){
+    var st=flowState(kind), box=$(kind+"Timeline");
+    box.innerHTML=st.phases.map(function(){ return "<div><i></i></div>"; }).join("");
+  }
+  function flowPills(kind){
+    if(kind==="plug"){
+      return '<span class="pill">類型：<b>'+(plug.type==="vib"?"震動肛塞":"普通肛塞")+'</b></span>'+
+        '<span class="pill">情境：<b>'+(plug.scene==="stealth"?"低調偷玩":"屋企慢慢")+'</b></span>'+
+        '<span class="pill">底座：<b>留喺外面</b></span>';
+    }
+    var L=DEV_LESSONS[dev.lessonIdx];
+    return '<span class="pill">第 '+(dev.lessonIdx+1)+' 課：<b>'+esc(L.title)+'</b></span>'+
+      '<span class="pill">玩具：<b>'+esc(L.toy)+'</b></span>'+
+      '<span class="pill">原則：<b>放鬆唔谷深</b></span>';
+  }
+  function flowAnimate(kind,action,vib){
+    var now=performance.now()/1000;
+    var bob=FLOW_REDUCED?0:Math.sin(now*2.2)*3;
+    var sway=FLOW_REDUCED?0:Math.sin(now*1.6)*4;
+    if(kind==="plug"){
+      var body=$("plugBodyG"), chair=$("plugChair"), ring=$("plugRing"),
+          toy=$("plugToyG"), rings=$("plugVibRings"), glow=$("plugGlow");
+      var ty=0,tx=0;
+      chair.setAttribute("opacity",action==="sit"?"1":"0");
+      if(action==="sit") ty=16+bob*.4;
+      else if(action==="walk") ty=Math.abs(bob);
+      else if(action==="stand"||action==="check") tx=sway*.5;
+      body.setAttribute("transform","translate("+tx+" "+ty+")");
+      var legSwing=(action==="walk"&&!FLOW_REDUCED)?Math.sin(now*5)*15:0;
+      $("plugLegA").setAttribute("transform","rotate("+legSwing+" 138 208)");
+      $("plugLegB").setAttribute("transform","rotate("+(-legSwing)+" 170 208)");
+      var rs=action==="contract"?.8:(action==="relax"||action==="breathe")?1.1:1;
+      if(action==="contract"&&!FLOW_REDUCED) rs=.8+Math.sin(now*4)*.04;
+      ring.setAttribute("transform","translate(150 190) scale("+rs+") translate(-150 -190)");
+      ring.setAttribute("stroke",action==="contract"?"#e88ab8":"#6fae8d");
+      var toyY=0;
+      if(plug.phaseIdx===0) toyY=34;
+      else if(plug.phaseIdx===1) toyY=18;
+      else if(action==="remove") toyY=16;
+      toy.setAttribute("transform","translate(0 "+toyY+")");
+      var vibOn=plug.type==="vib"&&vib&&vib!=="停";
+      var pulse=vib==="脈衝"?(Math.sin(now*6)>0?1:.15):1;
+      rings.setAttribute("opacity",vibOn?(.75*pulse):0);
+      var vs=vibOn&&!FLOW_REDUCED?1+Math.sin(now*7)*.06:1;
+      rings.setAttribute("transform","translate(166 172) scale("+vs+") translate(-166 -172)");
+      glow.setAttribute("opacity",action==="contract"||action==="sit"?.55:.32);
+      $("plugActionText").textContent=
+        action==="sit"?"坐低感受":action==="stand"?"企起身放鬆":
+        action==="walk"?"行幾步":action==="contract"?"輕收盆底":
+        action==="relax"?"完全放鬆":action==="insert"?"慢慢放入":
+        action==="remove"?"慢慢拎出":"檢查底座";
+    }else{
+      var dbody=$("devBodyG"), dring=$("devRing"), dtoy=$("devToyG"),
+          dglow=$("devGlow"), wave=$("devWave");
+      var dty=action==="sit"?14+bob*.4:action==="walk"?Math.abs(bob):0;
+      var dtx=action==="stand"?sway*.5:0;
+      dbody.setAttribute("transform","translate("+dtx+" "+dty+")");
+      var drs=action==="contract"?.8:(action==="relax"||action==="breathe")?1.1:1;
+      if(action==="contract"&&!FLOW_REDUCED) drs=.8+Math.sin(now*4)*.04;
+      dring.setAttribute("transform","translate(150 190) scale("+drs+") translate(-150 -190)");
+      dring.setAttribute("stroke",action==="contract"?"#e88ab8":"#6fae8d");
+      var showToy=dev.lessonIdx>=1&&action!=="breathe"&&action!=="external";
+      dtoy.setAttribute("opacity",showToy?"1":"0");
+      dtoy.setAttribute("transform","translate(0 "+(action==="insert"?16:action==="remove"?14:0)+")");
+      dglow.setAttribute("opacity",action==="plateau"||action==="contract"?.6:.32);
+      wave.setAttribute("transform","translate("+(FLOW_REDUCED?0:Math.sin(now*1.4)*8)+" 0)");
+      wave.setAttribute("opacity",action==="plateau"||action==="rhythm"?.9:.45);
+      $("devActionText").textContent=
+        action==="breathe"?"放鬆呼吸":action==="external"?"外圍感覺":
+        action==="insert"?"慢慢放入":action==="angle"?"向肚角度":
+        action==="contract"?"輕收盆底":action==="relax"?"完全放鬆":
+        action==="sit"?"坐定感受":action==="stand"?"企起身":
+        action==="walk"?"行幾步":action==="rhythm"?"慢節奏":
+        action==="plateau"?"平台期":action==="remove"?"慢慢拎出":"放鬆";
+    }
+  }
+  function flowRender(kind){
+    var st=flowState(kind);
+    if(!st.phases.length) return;
+    var ph=st.phases[st.phaseIdx], pr=flowPrompt(st);
+    var nextPr=ph.prompts[(st.promptIdx+1)%ph.prompts.length];
+    $(kind+"Phase").textContent=ph.name;
+    $(kind+"Count").textContent="第 "+(st.phaseIdx+1)+" / "+st.phases.length+" 段";
+    var word=$(kind+"Word");
+    word.textContent=st.paused?"暫停":pr[0];
+    word.className="flow-big"+(pr[3]==="relax"||pr[3]==="breathe"?" relax":
+      pr[3]==="remove"?" warn":"");
+    $(kind+"Next").textContent=nextPr[0];
+    $(kind+"Title").textContent=pr[1];
+    $(kind+"Desc").textContent=st.paused?"暫停咗，呼吸。唔舒服就結束拎出，唔使等。":pr[2];
+    $(kind+"Clock").textContent=fmt(Math.max(0,st.minutes*60-st.elapsed));
+    if(kind==="plug"){
+      $("plugClockSub").textContent="剩餘 · 已戴 "+fmt(plug.wearElapsed)+
+        " / 計劃 "+plug.minutes+" 分鐘";
+      var vibBox=$("plugVib");
+      vibBox.hidden=plug.type!=="vib";
+      if(plug.type==="vib")
+        $("plugVibBig").textContent="震動："+(pr[4]||"停");
+    }else{
+      $("devClockSub").textContent="剩餘 · 第 "+(dev.lessonIdx+1)+" 課 "+
+        DEV_LESSONS[dev.lessonIdx].title;
+    }
+    $(kind+"Pills").innerHTML=flowPills(kind);
+    var bars=$(kind+"Timeline").children;
+    for(var i=0;i<bars.length;i++){
+      bars[i].firstChild.style.width=(i<st.phaseIdx?100:
+        i===st.phaseIdx?Math.min(100,st.phaseElapsed/flowPhaseDur(st,i)*100):0)+"%";
+    }
+    $(kind+"PauseBtn").textContent=st.paused?"▶ 繼續":"⏸ 暫停";
+    flowAnimate(kind,pr[3],pr[4]||"");
+  }
+  function flowTick(kind,ts){
+    var st=flowState(kind);
+    if(!st.running) return;
+    var dt=Math.min(.25,(ts-st.last)/1000||0);
+    st.last=ts;
+    if(!st.paused){
+      st.elapsed+=dt; st.phaseElapsed+=dt; st.promptElapsed+=dt;
+      if(kind==="plug"&&plug.phaseIdx>=2&&plug.phaseIdx<plug.phases.length-1)
+        plug.wearElapsed+=dt;
+      if(st.promptElapsed>=42){
+        st.promptElapsed=0; st.promptIdx++;
+        buzz([35]);
+      }
+      if(st.phaseElapsed>=flowPhaseDur(st,st.phaseIdx)){
+        if(st.phaseIdx>=st.phases.length-1){ flowFinish(kind,true); return; }
+        st.phaseIdx++; st.phaseElapsed=0; st.promptIdx=0; st.promptElapsed=0;
+        buzz([70,50,70]);
+        try{ tone(660,.16,.1); }catch(e){}
+      }
+      if(st.elapsed>=st.minutes*60){ flowFinish(kind,true); return; }
+    }
+    flowRender(kind);
+    st.raf=requestAnimationFrame(function(t){ flowTick(kind,t); });
+  }
+  function flowStart(kind){
+    var st=flowState(kind);
+    ensureAudio();
+    st.running=true; st.paused=false; st.finished=false;
+    st.elapsed=0; st.phaseIdx=0; st.phaseElapsed=0;
+    st.promptIdx=0; st.promptElapsed=0;
+    if(kind==="plug") plug.wearElapsed=0;
+    st.phases=kind==="plug"?plugPhases():DEV_LESSONS[dev.lessonIdx].stages;
+    flowBuildTimeline(kind);
+    $(kind+"Setup").hidden=true;
+    $(kind+"Done").hidden=true;
+    $(kind+"Session").hidden=false;
+    wakeWanted=true; acquireWake();
+    st.last=performance.now();
+    cancelAnimationFrame(st.raf);
+    flowRender(kind);
+    st.raf=requestAnimationFrame(function(t){ flowTick(kind,t); });
+    $(kind+"Session").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function flowStop(kind){
+    var st=flowState(kind);
+    if(!st) return;
+    $("guideOverlay").hidden=true; guideState.session=false;
+    st.running=false; st.paused=false;
+    cancelAnimationFrame(st.raf);
+    var setup=$(kind+"Setup"), session=$(kind+"Session"), done=$(kind+"Done");
+    if(setup) setup.hidden=false;
+    if(session) session.hidden=true;
+    if(done) done.hidden=true;
+  }
+  function stopPlug(){ flowStop("plug"); }
+  function stopDev(){ flowStop("dev"); }
+  function flowFinish(kind,natural){
+    var st=flowState(kind);
+    if(st.finished) return;
+    st.finished=true; st.running=false; st.paused=false;
+    $("guideOverlay").hidden=true; guideState.session=false;
+    cancelAnimationFrame(st.raf);
+    if(navigator.vibrate) navigator.vibrate([80,60,80]);
+    $(kind+"Session").hidden=true;
+    $(kind+"Setup").hidden=true;
+    $(kind+"Done").hidden=false;
+    if(kind==="plug"){
+      $("plugStatWear").textContent=fmt(plug.wearElapsed);
+      $("plugStatTotal").textContent=fmt(plug.elapsed);
+      $("plugDoneMsg").textContent=natural?
+        "到時啦，慢慢拎出、洗乾淨玩具，留意有冇痛、麻或者出血。唔好戴住瞓。":
+        "提早結束都完全冇問題。停震、放鬆、慢慢拎出，唔好扯。";
+    }else{
+      var L=DEV_LESSONS[dev.lessonIdx];
+      var counted=natural||st.elapsed>=dev.minutes*60*.8;
+      $("devStatLesson").textContent="第 "+(dev.lessonIdx+1)+" 課";
+      $("devStatTime").textContent=fmt(dev.elapsed);
+      if(counted){
+        var key=String(dev.lessonIdx);
+        var prev=devProgress.done[key]||{count:0};
+        devProgress.done[key]={count:(prev.count||0)+1,at:Date.now()};
+        delete devProgress.skipped[key];
+        devProgress.lastAt=Date.now();
+        devProgress.selected=Math.min(DEV_LESSONS.length-1,dev.lessonIdx+1);
+        saveDevProgress();
+      }
+      $("devDoneMsg").textContent=counted?
+        "「"+L.title+"」完成。記住今次邊個角度、邊種節奏最啱你；建議至少休息一日先下一課。":
+        "今次未夠時間，唔會計入完成，唔使介意。休息下，下次再做返呢課。";
+      renderDevCourse();
+      var nxt=devNextLesson();
+      $("devDoneNext").innerHTML=nxt<DEV_LESSONS.length?
+        "<b>下一課建議：第 "+(nxt+1)+" 課 · "+esc(DEV_LESSONS[nxt].title)+"</b>"+
+        "<p>"+esc(DEV_LESSONS[nxt].goal)+" 建議至少休息一日先做。</p>":
+        "<b>8 課全部完成 🎉</b><p>之後可以重做任何一課，或者用肛塞／五段引導自由玩。唔使越玩越大、越入越深。</p>";
+    }
+    $(kind+"Done").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function flowRestore(kind,data){
+    var st=flowState(kind), dta=data||{};
+    if(kind==="plug"){
+      plug.type=dta.type||plug.type;
+      plug.minutes=dta.minutes||plug.minutes;
+      plug.customMin=dta.customMin||plug.customMin;
+      plug.customDur=!!dta.customDur;
+      plug.scene=dta.scene||plug.scene;
+      plug.wearElapsed=dta.wearElapsed||0;
+      syncPlugSetupUI();
+      plug.phases=plugPhases();
+    }else{
+      dev.lessonIdx=Math.max(0,Math.min(DEV_LESSONS.length-1,dta.lessonIdx||0));
+      dev.minutes=DEV_LESSONS[dev.lessonIdx].mins;
+      dev.toy=dta.toy||dev.toy;
+      syncDevToyUI();
+      dev.phases=DEV_LESSONS[dev.lessonIdx].stages;
+    }
+    st.running=true; st.finished=false; st.paused=!!dta.paused;
+    st.elapsed=dta.elapsed||0;
+    st.phaseIdx=Math.max(0,Math.min(st.phases.length-1,dta.phaseIdx||0));
+    st.phaseElapsed=dta.phaseElapsed||0;
+    st.promptIdx=dta.promptIdx||0;
+    st.promptElapsed=dta.promptElapsed||0;
+    flowBuildTimeline(kind);
+    $(kind+"Setup").hidden=true;
+    $(kind+"Done").hidden=true;
+    $(kind+"Session").hidden=false;
+    wakeWanted=true; acquireWake();
+    st.last=performance.now();
+    cancelAnimationFrame(st.raf);
+    flowRender(kind);
+    st.raf=requestAnimationFrame(function(t){ flowTick(kind,t); });
+    $(kind+"Session").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function syncPlugSetupUI(){
+    syncSegPressed("plugTypeSeg","plugType",plug.type);
+    syncSegPressed("plugDurSeg","plugMin",plug.customDur?"custom":plug.minutes);
+    syncSegPressed("plugSceneSeg","plugScene",plug.scene);
+    $("plugCustomDur").hidden=!plug.customDur;
+    $("plugCustomMin").value=plug.customMin;
+    $("plugCustomMinRange").value=plug.customMin;
+    $("plugCustomMinNum").textContent=plug.customMin+" 分鐘";
+    renderPlugPreGuide();
+  }
+  function syncDevToyUI(){ syncSegPressed("devToySeg","devToy",dev.toy); }
+  function devNextLesson(){
+    for(var i=0;i<DEV_LESSONS.length;i++){
+      if(!devProgress.done[String(i)]&&!devProgress.skipped[String(i)]) return i;
+    }
+    for(var j=0;j<DEV_LESSONS.length;j++){
+      if(!devProgress.done[String(j)]) return j;
+    }
+    return DEV_LESSONS.length;
+  }
+  function devRestText(){
+    if(!devProgress.lastAt) return "未做過課程，可以由第 1 課開始。";
+    var days=Math.floor((Date.now()-devProgress.lastAt)/86400000);
+    if(days<1) return "今日已經做過一課，建議休息到聽日先下一課；想重做輕鬆課都可以。";
+    if(days===1) return "休息咗一日，可以做下一課；有痠痛就再休息。";
+    return "休息咗 "+days+" 日，可以繼續；有唔舒服就唔好勉強。";
+  }
+  function renderDevCourse(){
+    var doneCount=Object.keys(devProgress.done).length;
+    $("devProgressFill").style.width=Math.round(doneCount/DEV_LESSONS.length*100)+"%";
+    $("devProgressText").textContent="已完成 "+doneCount+" / "+DEV_LESSONS.length+
+      " 課 · "+devRestText();
+    var nxt=devNextLesson();
+    $("devNextBox").innerHTML=nxt<DEV_LESSONS.length?
+      "<b>建議下一課：第 "+(nxt+1)+" 課 · "+esc(DEV_LESSONS[nxt].title)+"</b>"+
+      "<p>"+esc(DEV_LESSONS[nxt].goal)+" 約 "+DEV_LESSONS[nxt].mins+" 分鐘 · "+
+      esc(DEV_LESSONS[nxt].toy)+"。</p>"+
+      '<div class="lesson-btns"><button type="button" class="lesson-go" id="devNextBtn">▶ 開始第 '+(nxt+1)+' 課</button>'+
+      '<button type="button" id="devNextGuideBtn">📖 詳細教學</button></div>':
+      "<b>8 課全部完成 🎉</b><p>可以重做任何一課鞏固感覺，唔使追更大、更深或者一定要高潮。</p>";
+    var nb=$("devNextBtn");
+    if(nb) nb.addEventListener("click",function(){ startDevLesson(nxt); });
+    var ng=$("devNextGuideBtn");
+    if(ng) ng.addEventListener("click",function(){ openGuide("dev",nxt); });
+    renderDevPreGuide();
+    $("devLessonList").innerHTML=DEV_LESSONS.map(function(L,i){
+      var done=devProgress.done[String(i)], skipped=devProgress.skipped[String(i)];
+      var isNext=i===nxt;
+      return '<div class="lesson-row'+(isNext?" next":"")+(done?" done":"")+'">'+
+        '<div class="lesson-no">'+(done?"✓":(i+1))+'</div>'+
+        '<div class="lesson-main"><b>第 '+(i+1)+' 課 · '+esc(L.title)+'</b>'+
+        '<p>'+esc(L.goal)+'</p>'+
+        '<div class="lesson-meta"><span>'+L.mins+' 分鐘</span><span>'+esc(L.toy)+'</span>'+
+        (done?'<span class="tag-done">已完成'+(done.count>1?" ×"+done.count:"")+'</span>':"")+
+        (skipped&&!done?'<span>已跳過</span>':"")+
+        (isNext?'<span class="tag-next">建議下一課</span>':"")+'</div>'+
+        '<div class="lesson-btns">'+
+        '<button type="button" class="lesson-go" data-dev-start="'+i+'">'+
+        (done?"↻ 重做呢課":"▶ 開始呢課")+'</button>'+
+        '<button type="button" data-dev-guide="'+i+'">📖 詳細教學</button>'+
+        (!done?'<button type="button" class="lesson-skip" data-dev-skip="'+i+'">'+
+          (skipped?"取消跳過":"跳過呢課")+'</button>':"")+
+        '</div></div></div>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dev-start]"),function(b){
+      b.addEventListener("click",function(){
+        startDevLesson(parseInt(b.dataset.devStart,10));
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dev-guide]"),function(b){
+      b.addEventListener("click",function(){
+        openGuide("dev",parseInt(b.dataset.devGuide,10));
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dev-skip]"),function(b){
+      b.addEventListener("click",function(){
+        var i=parseInt(b.dataset.devSkip,10), key=String(i);
+        if(devProgress.skipped[key]) delete devProgress.skipped[key];
+        else devProgress.skipped[key]={at:Date.now()};
+        saveDevProgress(); renderDevCourse();
+      });
+    });
+  }
+  function startDevLesson(i){
+    dev.lessonIdx=Math.max(0,Math.min(DEV_LESSONS.length-1,i));
+    dev.minutes=DEV_LESSONS[dev.lessonIdx].mins;
+    devProgress.selected=dev.lessonIdx;
+    saveDevProgress();
+    sessionTrack={key:"develop",plannedMin:dev.minutes,recorded:false};
+    flowStart("dev");
+  }
+  function startPlug(){
+    plug.minutes=plug.customDur?plug.customMin:plug.minutes;
+    sessionTrack={key:"plug",plannedMin:plug.minutes,recorded:false};
+    flowStart("plug");
+  }
+
+  /* plug setup controls */
+  Array.prototype.forEach.call(document.querySelectorAll("#plugTypeSeg button"),function(b){
+    b.addEventListener("click",function(){
+      plug.type=b.dataset.plugType; syncPlugSetupUI();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#plugDurSeg button"),function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.plugMin==="custom"){ plug.customDur=true; plug.minutes=plug.customMin; }
+      else{ plug.customDur=false; plug.minutes=parseInt(b.dataset.plugMin,10); }
+      syncPlugSetupUI();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#plugSceneSeg button"),function(b){
+    b.addEventListener("click",function(){
+      plug.scene=b.dataset.plugScene; syncPlugSetupUI();
+    });
+  });
+  function plugCustomInput(v){
+    plug.customMin=Math.max(5,Math.min(45,parseInt(v,10)||15));
+    plug.minutes=plug.customMin; plug.customDur=true;
+    syncPlugSetupUI();
+  }
+  $("plugCustomMin").addEventListener("input",function(){ plugCustomInput(this.value); });
+  $("plugCustomMinRange").addEventListener("input",function(){ plugCustomInput(this.value); });
+  $("plugStartBtn").addEventListener("click",startPlug);
+  $("plugAgainBtn").addEventListener("click",function(){
+    flowStop("plug"); $("plugSetup").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#devToySeg button"),function(b){
+    b.addEventListener("click",function(){ dev.toy=b.dataset.devToy; syncDevToyUI(); });
+  });
+  $("devAgainBtn").addEventListener("click",function(){
+    flowStop("dev"); renderDevCourse();
+    $("devSetup").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $("devRepeatBtn").addEventListener("click",function(){ startDevLesson(dev.lessonIdx); });
+  ["plug","dev"].forEach(function(kind){
+    $(kind+"PauseBtn").addEventListener("click",function(){
+      var st=flowState(kind);
+      if(!st.running) return;
+      st.paused=!st.paused; st.last=performance.now();
+      if(st.paused&&navigator.vibrate) navigator.vibrate(0);
+      flowRender(kind);
+    });
+    $(kind+"SkipBtn").addEventListener("click",function(){
+      var st=flowState(kind);
+      if(!st.running) return;
+      if(st.phaseIdx>=st.phases.length-1){ flowFinish(kind,false); return; }
+      st.phaseIdx++; st.phaseElapsed=0; st.promptIdx=0; st.promptElapsed=0;
+      st.paused=false; st.last=performance.now();
+      buzz([50]); flowRender(kind);
+    });
+    $(kind+"EndBtn").addEventListener("click",function(){
+      var st=flowState(kind);
+      if(st.running) flowFinish(kind,false);
+    });
+  });
+
+  $("plugGuideBtn").addEventListener("click",function(){ openGuide("plug"); });
+  $("devGuideBtn").addEventListener("click",function(){ openGuide("dev",dev.lessonIdx); });
+  $("plugPreGuideBtn").addEventListener("click",function(){ openGuide("plug"); });
+  $("guideClose").addEventListener("click",closeGuide);
+  $("guideResumeBtn").addEventListener("click",closeGuide);
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&!$("guideOverlay").hidden) closeGuide();
+  });
+
+  /* restore pressed seg choices saved by the settings system */
+  (function initPlugDev(){
+    var t=document.querySelector('#plugTypeSeg button[aria-pressed="true"]');
+    if(t) plug.type=t.dataset.plugType;
+    var sc=document.querySelector('#plugSceneSeg button[aria-pressed="true"]');
+    if(sc) plug.scene=sc.dataset.plugScene;
+    var du=document.querySelector('#plugDurSeg button[aria-pressed="true"]');
+    if(du){
+      if(du.dataset.plugMin==="custom"){ plug.customDur=true; plug.minutes=plug.customMin; }
+      else plug.minutes=parseInt(du.dataset.plugMin,10);
+    }
+    var cm=parseInt($("plugCustomMin").value,10);
+    if(!isNaN(cm)){ plug.customMin=Math.max(5,Math.min(45,cm));
+      if(plug.customDur) plug.minutes=plug.customMin; }
+    var dt=document.querySelector('#devToySeg button[aria-pressed="true"]');
+    if(dt) dev.toy=dt.dataset.devToy;
+    if(typeof devProgress.selected==="number")
+      dev.lessonIdx=Math.max(0,Math.min(DEV_LESSONS.length-1,devProgress.selected));
+    syncPlugSetupUI(); syncDevToyUI(); renderDevCourse();
+  })();
+
+
+  /* ============================================================
+     開發課程總覽（控射／龜頭敏感・潮吹／提肛盆底，各 8 課）
+     + 每週訓練計劃（今晚即刻開始、簽到、連續日數、咖啡時間 .ics）
+     前列腺開發課程保留原有 8 課，呢度只係加多三個同類課程，
+     共用同一個逐課播放器；進度同計劃存 localStorage，
+     並接返訓練紀錄、備份同即鎖咖啡畫面。
+     ============================================================ */
+  var K_COURSES="trainingApp.v1.courses", K_WEEKLY="trainingApp.v1.weekly";
+  function L(t,m,goal,link,stages,guide){
+    return {title:t,mins:m,goal:goal,link:link||null,stages:stages,guide:guide||{}};
+  }
+  function ST(name,ratio,prompts){ return {name:name,ratio:ratio,prompts:prompts}; }
+  function PR(word,title,desc,action){ return [word,title,desc,action||""]; }
+
+  var COURSES={
+    edge:{name:"控射開發課程",icon:"🌊",color:"#c9a44a",
+      intro:"唔係死忍，而係識得睇住興奮度上落：認得邊緣、識呼吸降溫、停得低又起得返。8 課由覺察去到整合，唔保證射唔射由你完全控制，練嘅係提早知、提早停。",
+      warn:"痛、麻、皮膚損傷、陰莖腫痛、排尿痛或者射精痛，就即刻停，唔好再刺激；持續唔舒服去睇醫生。唔好用麻醉產品遮感覺，控射靠感覺，遮咗就練唔到。唔好夾硬忍住唔射到痛，忍唔住射咗唔係失敗。",
+      safety:"洗手、指甲剪短磨平；潤滑要夠，乾就補，唔好乾磨。鎖門、手機靜音，俾自己唔俾人打擾嘅時間。興奮度用 0–10 分計：7 分係開始接近邊緣，8–9 分好危險，10 分就射。呢課全程唔好去到 9 分以上。",
+      defaults:{
+        setup:"去廁所、洗手、潤滑放手邊、毛巾墊底。準備定紙巾。第一次做呢個課程，揀唔攰、唔趕時間嘅晚上；飲醉或者好攰嗰陣唔好練，感覺會唔準。",
+        position:"半躺或者坐喺床邊，背有承托，雙腳放鬆唔好夾實大髀。膊頭、下巴放鬆；身體越繃緊，越易一衝就過邊緣。",
+        breathing:"全程慢呼吸：吸 4 秒、呼 6 秒。興奮升嗰陣加長呼氣到 8 秒，同時放鬆盆底（好似輕輕向下推、電梯降落咁，唔好收緊死夾）。",
+        hands:"用慣用手輕握，潤滑夠先郁。速度同力度跟提示；停嗰陣真係放手或者完全唔郁，唔好偷偷繼續磨。",
+        angle:"力度用 3–5／10 就夠，唔使大力握實。去到 7 分就停低或者減速減力，跌返 5 分先再嚟。記住：提早停先係練到嘢，衝到 9 分先停多數太遲。",
+        feel:"正常：興奮一浪一浪上落、停低之後慢慢跌、盆底放鬆嗰下有酥麻感。射咗出嚟都唔使自責，記低係邊個位失控，下次早啲停。",
+        mistakes:"去到好接近先停、停嗰陣仲偷偷郁、死收緊盆底谷住、呼吸急促仲加速。全部都會令你更快過邊緣。",
+        rest:"做完慢慢呼吸等身體降落，飲啖水。建議隔一日先下一課；如果射咗或者好攰，休息耐啲都得。"},
+      lessons:[
+        L("認得興奮度",10,"學識用 0–10 分講得出自己而家幾興奮，唔使去到邊緣。",{type:"beat",label:"跟拍控射"},
+          [ST("放鬆準備",.2,[PR("呼吸","先鬆先開始","半躺、慢呼吸，唔好掂住。留意身體而家係幾多分（多數 0–2 分）。","breathe"),PR("潤滑","搽夠潤滑","洗手、搽潤滑，乾磨會令感覺唔準又傷皮膚。","check")]),
+           ST("慢慢升溫",.5,[PR("慢郁","去到 4–5 分就停","慢慢郁，興奮去到大約一半（4–5 分）就完全停低放手，呼吸等佢跌返 2–3 分。","rhythm"),PR("報分數","講得出幾多分","停低嗰陣喺心入面講：而家幾多分？邊度感覺最強？記住呢個對照。","plateau"),PR("再升一次","一樣去到 5 分停","再慢慢升到 5 分左右停低。今日唔好過 6 分，練嘅係認得，唔係忍耐。","rhythm")]),
+           ST("降溫收尾",.3,[PR("完全停低","等跌返低位","放手、長呼氣、放鬆盆底，等興奮跌返 2 分以下。","relax"),PR("記低感覺","邊個分數最明顯","記住 4 分同 5 分分別係咩感覺，下次靠佢判斷。","check")])],
+          {purpose:"控射第一步唔係忍，係認得。呢課只去到 5 分左右，學識分得出 3、4、5 分嘅分別，之後先至有得提早停。",
+           advance:"升到 5 分停得低、跌得返、講得出自己幾多分，先去第 2 課。如果一郁就衝過 7 分，重做呢課，速度再慢啲、潤滑再多啲。"}),
+        L("呼吸同反向提肛降溫",12,"興奮升嗰陣用長呼氣加盆底放鬆（反向提肛）降返落嚟。",{type:"beat",label:"跟拍控射"},
+          [ST("練習降溫動作",.25,[PR("長呼氣","呼 8 秒","未刺激住先練：吸 4 秒、呼 8 秒，呼氣嗰陣放鬆盆底，好似輕輕向下推咁。","breathe"),PR("反向提肛","電梯降落","唔好收緊，係放鬆降落。分得出收緊同放鬆嘅分別先開始。","relax")]),
+           ST("升溫降溫",.55,[PR("升到 6 分","慢慢升","慢慢郁去到 6 分左右，唔好過 7 分。","rhythm"),PR("停低降溫","長呼氣加放鬆","完全停低，長呼氣、盆底降落、放鬆大髀同臀部，等跌返 4 分。","relax"),PR("再嚟一次","用返同一招","再升到 6 分，再用呼吸降返落嚟。留意邊次降得快啲。","plateau")]),
+           ST("收尾",.2,[PR("完全放鬆","等身體降落","放手呼吸，等興奮跌返低位先起身。","relax")])],
+          {purpose:"好多人興奮嗰陣會不自覺收緊盆底，嗰樣反而推你去射。呢課練相反動作：長呼氣加盆底放鬆，係之後每一課嘅降溫工具。",
+           advance:"升到 6 分可以用呼吸喺半分鐘內降返 4 分，先去第 3 課。降唔到就重做，唔好升咁高先降。"}),
+        L("停—起步法一級",15,"升到 7 分停低，跌返 5 分再起步，重複幾次唔射。",{type:"edge",label:"邊緣控制"},
+          [ST("熱身",.2,[PR("慢慢升","去到 5 分","慢速熱身，去到 5 分停一停呼吸。","rhythm")]),
+           ST("停起循環",.6,[PR("升到 7 分停","提早停，唔好貪","去到 7 分（開始覺得接近）即刻完全停低放手，長呼氣降溫。","plateau"),PR("跌返 5 分再起","唔使跌到零","跌返 5 分左右先再慢慢起步，唔使等完全謝。","rhythm"),PR("重複循環","一次比一次穩","重複升—停—跌—起。邊次差啲失控，記低係去到幾多分先停。","plateau")]),
+           ST("收尾",.2,[PR("停低降溫","唔追結局","最後一次停低，呼吸等完全降落。今日唔射都係成功。","relax")])],
+          {purpose:"停—起步法（stop-start）係控射基本功：7 分停、5 分起。重點係停嗰下真係放手，唔係減速偷磨。",
+           advance:"做到 3 次以上 7 分停得低唔射，先去第 4 課。如果成日衝過 8 分，返第 2 課練降溫，或者呢課改做 6 分就停。"}),
+        L("停—起步法二級",15,"速度同力度加少少，停嘅時機要更早更準。",{type:"edge",label:"邊緣控制"},
+          [ST("熱身",.15,[PR("升到 5 分","熱身停一停","慢速升到 5 分，呼吸停一停。","rhythm")]),
+           ST("加強循環",.65,[PR("加快少少","去到 7 分停","速度比上課快少少，去到 7 分即停放手。","rhythm"),PR("降溫","長呼氣放鬆盆底","停低期間用第 2 課降溫法，唔好收緊谷住。","relax"),PR("再起步","跌返 5 分先郁","跌返 5 分再起，速度一樣。留意第二次係咪升得快啲。","plateau")]),
+           ST("收尾",.2,[PR("完全停低","記錄邊次最危險","降返低位，記低邊個速度最易失控。","relax")])],
+          {purpose:"同上一課一樣停—起，但刺激強少少，考你停嘅時機。早停唔係輸，遲停先係練唔到。",
+           advance:"加強速度都停得低 3 次，先去第 5 課。成日失控就唔好加速度，返一級練穩。"}),
+        L("邊緣停留",18,"停喺 7 分平台耐啲，唔升唔跌，享受波浪感。",{type:"edge",label:"邊緣控制"},
+          [ST("升到平台",.25,[PR("慢慢升","去到 6–7 分","慢速升到平台區，唔好衝。","rhythm")]),
+           ST("停留平台",.55,[PR("停喺平台","郁少少停耐啲","維持 6–7 分：郁幾下就停低呼吸，升就停、跌就輕輕郁返。","plateau"),PR("呼吸守住","長呼氣放鬆","興奮想衝就長呼氣、盆底降落，唔好死夾。","relax"),PR("波浪感","唔追高潮","留意一浪一浪嘅感覺，停留得耐先係進步。","plateau")]),
+           ST("降溫收尾",.2,[PR("慢慢降落","放手呼吸","完全停低等降返低位，唔使射收尾。","relax")])],
+          {purpose:"邊緣停留（edging）唔係吊喺 9 分等射，而係守住 6–7 分平台。守得住，先至有得控制節奏。",
+           advance:"平台停留到幾分鐘唔衝過 8 分，先去第 6 課。成日衝過就返停—起步法，平台改守 6 分。"}),
+        L("節奏變化",18,"快慢、輕重、停頓交替，唔俾身體習慣單一節奏衝線。",{type:"beat",label:"跟拍控射"},
+          [ST("熱身",.15,[PR("慢速熱身","去到 5 分","慢速升到 5 分停一停。","rhythm")]),
+           ST("變節奏",.65,[PR("慢—快—停","跟提示轉","慢郁一陣、快少少幾下、完全停低呼吸。快嗰陣唔好去到 8 分。","rhythm"),PR("輕—重—停","力度變化","輕握慢磨，再大力少少幾下，跟住停低降溫。","plateau"),PR("隨機停頓","唔好有規律","自己隨機停，唔好數拍子俾身體預測到。","relax")]),
+           ST("收尾",.2,[PR("降溫","放手呼吸","停低等降落，記低邊種節奏最易衝。","relax")])],
+          {purpose:"真實情況節奏唔會一成不變。呢課練轉速轉力嗰陣都守得住平台，唔會一加快就失控。",
+           advance:"節奏點變都停得低，先去第 7 課。某一節奏成日失控，就專練嗰種，速度減半。"}),
+        L("主人指令配合",18,"跟紅黃綠燈指令停同郁，練俾外在節奏管住都唔失控。",{type:"master",label:"主人指令"},
+          [ST("熱身",.15,[PR("升到 5 分","先熱身","慢速升到 5 分，呼吸停一停。","rhythm")]),
+           ST("跟指令",.65,[PR("綠燈先郁","紅燈即放手","綠燈慢郁、黃燈減速輕掂、紅燈完全放手呼吸。唔好偷郁。","plateau"),PR("紅燈降溫","長呼氣","紅燈期間用降溫呼吸，盆底放鬆，唔好谷住等綠燈。","relax"),PR("守住平台","唔過 7 分","成段守住 7 分以下，指令再急都唔好衝。","plateau")]),
+           ST("收尾",.2,[PR("停低降溫","唔追結局","完全停低降落，記低紅燈嗰陣忍唔忍到放手。","relax")])],
+          {purpose:"自己控制同俾人控制係兩回事。呢課配合主人指令模式，練紅燈即停、唔偷郁，係整合前嘅考驗。",
+           advance:"跟指令都守得住平台，先去第 8 課。紅燈成日偷郁，就返第 5 課練停留。做完呢課可以去主人指令模式實戰一次。"}),
+        L("整合：你嘅節奏",20,"用返自己最穩嘅停法同節奏，完整行一次，結局由你揀。",{type:"edge",label:"邊緣控制"},
+          [ST("熱身",.15,[PR("慢慢升","去到 5 分","用你最舒服嘅速度熱身。","rhythm")]),
+           ST("你嘅玩法",.65,[PR("停—起或者平台","揀最穩嗰招","用你最穩嘅方法守平台：停—起、邊緣停留或者變節奏都得。","plateau"),PR("降溫工具","呼吸加放鬆","想衝就長呼氣、盆底降落，提早停。","relax"),PR("守住節奏","唔俾興奮帶住走","興奮升你就停，跌你先起，節奏由你話事。","rhythm")]),
+           ST("自己揀結局",.2,[PR("揀結局","射唔射都得","想射就慢慢去到結局；唔想射就停低降溫。兩個都係成功，重點係你揀。","relax")])],
+          {purpose:"最後一課唔學新招，係用返學到嘅嘢完整行一次，證明節奏喺你手。之後可以重做任何一課，或者用邊緣控制／主人指令自由練。",
+           advance:"8 課完成之後，每星期用邊緣控制或者主人指令練 1–2 次維持手感就夠。失控多咗就返第 3–5 課重練。"}),
+      ]},
+    glans:{name:"龜頭敏感／潮吹開發課程",icon:"💧",color:"#7d9fc0",
+      intro:"集中練龜頭感覺：放鬆、潤滑、手掌打圈、繫帶、冠狀溝，慢慢試壓力同速度。所謂男性潮吹多數係前列腺液流多咗，流多流少人人唔同，唔保證噴到，更加唔好忍尿谷尿扮潮吹。",
+      warn:"痛、麻、皮膚損傷、龜頭紅腫、排尿痛，就即刻停，唔好再磨；持續唔舒服去睇醫生。千祈唔好忍尿、谷尿去扮潮吹，嗰樣傷身又唔係嗰回事；開始之前去咗廁所先。唔好用麻醉產品遮感覺。",
+      safety:"洗手、指甲剪短磨平；潤滑要夠，乾就補，龜頭唔好乾磨。開始之前去廁所排空。流唔流液都唔代表成功定失敗，唔好為咗流液大力谷或者磨到痛。",
+      defaults:{
+        setup:"去廁所排空、洗手、潤滑放手邊、毛巾墊底。揀唔趕時間嘅時候做，龜頭感覺要慢慢嚟，急就只會變普通打飛機。",
+        position:"半躺或者坐喺床邊，背有承托，雙腳放鬆。盆底同大髀唔好夾實，越放鬆，龜頭感覺越明顯。",
+        breathing:"吸 4 秒、呼 6 秒。興奮升或者想射嗰陣長呼氣 8 秒、放鬆盆底，停低等跌返平台先再嚟。",
+        hands:"跟提示用手掌、拇指或者兩指。力度細啲、潤滑夠先郁；停嗰陣真係停，唔好偷磨。",
+        angle:"力度 2–4／10 就夠，龜頭好敏感，大力只會痛或者好快射。去到 7 分興奮就停低呼吸，跌返 5 分先繼續。",
+        feel:"正常：龜頭酥麻、脹、想射又未射嘅平台感，尿道口可能濕濕哋或者流少少透明液。冇液流都完全正常，唔好谷。",
+        mistakes:"乾磨、大力捽、忍尿谷尿、去到邊緣仲加速、冇液流就焦慮加力。全部都唔好，感覺係放鬆先出嚟。",
+        rest:"做完慢慢呼吸、洗乾淨手同下身。建議隔一日先下一課；龜頭敏感或者痠就休息耐啲。"},
+      lessons:[
+        L("放鬆同認識龜頭感覺",10,"唔追興奮，先分得出龜頭唔同位置嘅感覺。",{type:"glans",label:"龜頭捽磨"},
+          [ST("放鬆準備",.25,[PR("呼吸","先鬆先開始","半躺慢呼吸，去咗廁所未？未就去咗先。唔好忍尿。","breathe"),PR("潤滑","搽夠潤滑","龜頭同手掌都搽潤滑，乾磨會痛又唔準。","check")]),
+           ST("輕觸探索",.55,[PR("指腹輕觸","唔同位置試下","用指腹輕輕掂龜頭頂、兩側、冠狀溝、繫帶，留意邊度最敏感。力度 1–2／10。","external"),PR("停低感受","唔好追勃起","掂一陣停一陣，淨係感受酥麻同溫度，唔好急住捽。","relax")]),
+           ST("收尾",.2,[PR("完全放鬆","記低最敏感位","放手呼吸，記住邊個位置最有感覺，下次由嗰度開始。","relax")])],
+          {purpose:"龜頭開發第一步係認得自己邊度最敏感、邊種輕觸最舒服。呢課唔追興奮，唔追流液。",
+           advance:"分得出唔同位置感覺、輕觸唔痛，先去第 2 課。敏感得滯一掂就想射，就重做呢課，力度再細啲。"}),
+        L("潤滑同手掌打圈",12,"手掌包住龜頭慢慢打圈，學識慢同輕。",{type:"glans",label:"龜頭捽磨"},
+          [ST("熱身",.2,[PR("潤滑夠","手掌搽滿","手掌同龜頭搽足潤滑，唔夠就補。","check"),PR("呼吸","慢呼吸","吸 4 秒呼 6 秒，盆底放鬆。","breathe")]),
+           ST("手掌打圈",.6,[PR("包住打圈","慢、輕、勻","手掌包住龜頭，慢慢打圈，每秒一圈左右，力度 2–3／10。","rhythm"),PR("停低呼吸","去到 6 分停","興奮升到 6 分就停低放手呼吸，跌返先再打圈。","plateau"),PR("再打圈","一樣慢","再嚟一輪打圈，唔好因為有感覺就加速。","rhythm")]),
+           ST("收尾",.2,[PR("停低降溫","等身體降落","放手呼吸，留意尿道口有冇濕，冇都唔使介意。","relax")])],
+          {purpose:"手掌打圈係最基本嘅龜頭刺激：面積大、壓力勻。學識慢同輕，之後先試其他捽法。",
+           advance:"打圈去到 6 分停得低、唔痛，先去第 3 課。乾或者痛就補潤滑減力，重做。"}),
+        L("繫帶輕捽",12,"拇指輕捽繫帶，搵嗰個位嘅酥麻感。",{type:"glans",label:"龜頭捽磨"},
+          [ST("熱身",.2,[PR("手掌打圈熱身","先升少少","手掌打圈熱身去到 4–5 分停一停。","rhythm")]),
+           ST("繫帶輕捽",.6,[PR("拇指捽繫帶","細幅度上下","拇指指腹放繫帶（龜頭下面連住包皮嗰條），細幅度輕輕上下捽，潤滑要夠。","external"),PR("停低感受","酥麻就停一停","有酥麻或者想射感就停低呼吸，唔好一路捽到射。","plateau"),PR("再捽一輪","力度唔好加","再捽一輪，力度一樣細，留意感覺有冇變強。","external")]),
+           ST("收尾",.2,[PR("放鬆降溫","記低感覺","放手呼吸，記住繫帶捽法啱唔啱你。","relax")])],
+          {purpose:"繫帶係好多人最敏感嘅位。呢課用拇指細幅度輕捽，學識喺酥麻嗰陣停低，唔好衝去射。",
+           advance:"繫帶捽到有感覺又停得低，先去第 4 課。痛或者太敏感就減力、補潤滑，或者跳過呢課都得。"}),
+        L("冠狀溝磨擦",15,"兩指夾住冠狀溝上下磨，試唔同角度。",{type:"glans",label:"龜頭捽磨"},
+          [ST("熱身",.2,[PR("打圈熱身","升到 5 分","手掌打圈熱身，去到 5 分停一停。","rhythm")]),
+           ST("冠狀溝磨",.6,[PR("兩指夾住磨","上下細幅度","食指同拇指輕夾冠狀溝（龜頭邊緣嗰條溝），上下細幅度磨，潤滑夠。","external"),PR("試角度","左右移少少","角度左右移少少，搵邊度最酥麻，停喺嗰度慢慢磨。","angle"),PR("停低降溫","去到 7 分停","興奮去到 7 分停低呼吸，跌返 5 分先再磨。","plateau")]),
+           ST("收尾",.2,[PR("放鬆","記低角度","放手降溫，記住最啱你嘅角度同力度。","relax")])],
+          {purpose:"冠狀溝磨擦感覺同打圈好唔同，比較集中。呢課試角度，搵自己最有感覺嗰個位。",
+           advance:"搵到角度、去到 7 分停得低，先去第 5 課。磨到痛就即刻減力補潤滑。"}),
+        L("壓力同速度變化",15,"同一捽法試輕重快慢，知邊種最易衝、邊種最享受。",{type:"glans",label:"龜頭捽磨"},
+          [ST("熱身",.15,[PR("打圈熱身","升到 5 分","用最舒服捽法熱身。","rhythm")]),
+           ST("變壓力速度",.65,[PR("輕慢","享受平台","最輕最慢磨一陣，守住 5–6 分平台。","plateau"),PR("重少少快少少","去到 7 分停","壓力速度加少少，去到 7 分即停呼吸。","rhythm"),PR("返輕慢","跌返平台","跌返 5 分，用輕慢繼續，留意對比。","relax")]),
+           ST("收尾",.2,[PR("降溫","記低邊種最啱","放手呼吸，記住邊種壓力速度最享受又唔易衝。","relax")])],
+          {purpose:"知自己邊種壓力速度最易失控、邊種可以停留平台，之後先至玩得耐又唔射。",
+           advance:"變壓力速度都守得住 7 分以下，先去第 6 課。某一速度成日衝，就唔好用嗰個速度。"}),
+        L("邊緣停頓",18,"去到近邊緣停低呼吸，再繼續，練平台耐力。",{type:"glans",label:"龜頭捽磨"},
+          [ST("升到平台",.25,[PR("慢慢升","去到 6–7 分","用最啱捽法慢慢升到平台。","rhythm")]),
+           ST("停頓循環",.55,[PR("近邊緣停低","完全放手","去到 7 分完全停低放手，長呼氣、放鬆盆底。","plateau"),PR("跌返再嚟","唔使跌到零","跌返 5 分再慢慢磨返上去。","rhythm"),PR("留意液體","濕就濕，唔好谷","尿道口濕或者流少少液都正常，唔好為咗流多啲而谷尿或者加力。","relax")]),
+           ST("收尾",.2,[PR("降溫收尾","唔追流液","停低等降落。有冇流液都唔使評價自己。","relax")])],
+          {purpose:"邊緣停頓係龜頭平台練習：近邊緣停、跌返再嚟。流液多數喺放鬆平台期慢慢出，唔係谷出嚟。",
+           advance:"停頓循環做到幾次唔射，先去第 7 課。成日衝過就早啲停，6 分就停。"}),
+        L("配合前列腺玩具（可選）",20,"龜頭刺激加前列腺輕壓守住，兩邊唔好一齊加速。",{type:"glans",label:"龜頭捽磨"},
+          [ST("準備",.2,[PR("玩具檢查","底座留喺外面","用前列腺玩具嘅話：洗乾淨、潤滑夠、闊底座留喺外面。唔用玩具就跳去龜頭部分一樣做到。","check"),PR("慢慢入","向肚輕壓守住","慢慢入、向肚方向輕壓坐定，唔好抽插加速。痛、麻、出血即刻拎出。","insert")]),
+           ST("兩邊配合",.6,[PR("龜頭慢磨","玩具守住唔郁","一隻手慢磨龜頭，玩具只係輕壓守住。兩邊唔好一齊加速。","plateau"),PR("停低呼吸","去到 7 分停手","興奮去到 7 分停低龜頭刺激，呼吸放鬆，玩具保持輕壓。","relax"),PR("再慢磨","跌返先郁","跌返 5 分先再慢磨龜頭。留意液體有冇多咗，冇都正常。","rhythm")]),
+           ST("收尾",.2,[PR("慢慢拎出","洗乾淨","停手、慢慢拎出玩具、洗乾淨。唔好戴住瞓。","remove")])],
+          {purpose:"龜頭加前列腺一齊刺激，流液機會可能大啲，但一樣唔保證。重點係玩具守住、龜頭慢磨，唔好兩邊一齊衝。",
+           advance:"配合到又守得住平台，先去第 8 課。唔舒服或者唔想用玩具，跳過呢課完全冇問題。"}),
+        L("整合：享受平台",20,"用最啱你嘅捽法停留平台，結局由你揀，唔追流液。",{type:"glans",label:"龜頭捽磨"},
+          [ST("熱身",.15,[PR("打圈熱身","升到 5 分","用最舒服方法熱身，潤滑夠。","rhythm")]),
+           ST("你嘅捽法",.65,[PR("最啱嗰招","守住平台","用你最啱嘅捽法（打圈／繫帶／冠狀溝）守住 6–7 分平台。","plateau"),PR("停頓呼吸","想衝就停","想射就停低長呼氣，跌返先再嚟。","relax"),PR("享受感覺","唔追流液","流液有就享受，冇就享受平台感。唔好谷尿、唔好加力追。","plateau")]),
+           ST("自己揀結局",.2,[PR("揀結局","射唔射都得","想射慢慢去結局，唔想就停低降溫。兩個都係成功。","relax")])],
+          {purpose:"最後一課用返最啱你嘅捽法完整行一次。記住：流多流少唔保證，享受平台先係開發到嘅嘢。",
+           advance:"8 課完成之後，用龜頭捽磨模式自由練就得，每星期 1–2 次。敏感或者痛就休息，唔好磨到損。"}),
+      ]},
+    pelvic:{name:"提肛／盆底開發課程",icon:"🎵",color:"#8fb8a8",
+      intro:"盆底肌唔係收到越緊越好，而係收得起又放得低。8 課由搵肌肉、放鬆、耐力、快收、呼吸配合、反向提肛，去到日常維持；幫控射同前列腺感覺打底。",
+      warn:"盆底痛、肛門痛、排尿困難、尿頻尿急變差、或者收緊嗰陣痛，就即刻停，唔好再練；持續唔舒服去睇醫生／物理治療師。唔好谷氣收到面紅，唔好一路收緊唔放。",
+      safety:"唔使任何玩具，坐定或者躺低就做到。收緊嗰陣正常呼吸唔好谷氣；臀部、大髀、肚唔好一齊用力。放鬆同收緊一樣重要，淨收唔放會令盆底過緊，反而影響控射同排尿。",
+      defaults:{
+        setup:"去廁所排空先練，唔好忍尿嗰陣練。揀安靜地方，坐硬椅或者躺低都得；著鬆身褲。",
+        position:"坐喺椅邊雙腳平放地面，腰背自然挺直；或者仰躺屈膝雙腳踩床。臀部同大髀放鬆，唔好夾實。",
+        breathing:"收緊嗰陣慢慢呼氣或者保持正常呼吸，唔好谷氣；放鬆嗰陣長呼氣。呼吸亂咗即係用力過頭，減力。",
+        hands:"一隻手放肚上面，確保收緊嗰陣肚唔係谷到硬；另一隻手放膝頭。唔使掂任何嘢。",
+        angle:"力度用三至五成力就夠，好似忍尿或者忍屁咁輕收。收幾秒、放更耐；放鬆要完全，唔好收住唔放。",
+        feel:"正常：盆底有輕輕向上提嘅感覺、放鬆嗰下有降落感。輕微痠可以接受；痛、抽筋、排尿唔舒服就停。",
+        mistakes:"收到十成力、谷氣、臀部大髀一齊夾、收住唔放、練到攰都死撐。盆底練嘅係控制，唔係大力。",
+        rest:"做完慢慢呼吸放鬆。建議隔一日先下一課；盆底痠就休息到完全冇事先再練，唔好日日谷到攰。"},
+      lessons:[
+        L("搵到盆底肌",8,"分得出邊舊肌肉係盆底，唔好用臀部同大髀代替。",{type:"kegel",label:"提肛訓練"},
+          [ST("放鬆準備",.25,[PR("坐定呼吸","先放鬆","坐定或者躺低，慢呼吸，臀部大髀完全放鬆。","breathe")]),
+           ST("搵肌肉",.55,[PR("好似忍尿咁輕收","三成力就夠","想像忍尿或者忍屁，輕輕向上收盆底，維持 3 秒。肚同臀部唔好用力。","contract"),PR("完全放鬆","放耐啲","完全放鬆 6 秒，留意降落感。分得出收同放先係搵到。","relax"),PR("再收一次","一樣輕","再輕收 3 秒、放 6 秒。唔好加力，準確重要過大力。","contract")]),
+           ST("收尾",.2,[PR("完全放鬆","記住感覺","放鬆呼吸，記住盆底收起嗰種感覺。","relax")])],
+          {purpose:"好多人以為提肛係夾臀部，其實係盆底輕輕向上提。呢課只係搵到佢，唔追次數同力度。",
+           advance:"收嗰陣臀部大髀唔用力、放嗰陣完全降落，先去第 2 課。分唔出就重做，力度再細啲。"}),
+        L("學識完全放鬆",8,"收完識得完全放低，唔好一路收住。",{type:"kegel",label:"提肛訓練"},
+          [ST("熱身",.2,[PR("輕收輕放","熱身幾次","輕收 3 秒、放 6 秒，做幾次熱身。","contract")]),
+           ST("放鬆練習",.6,[PR("收緊","三成力","輕收盆底 3 秒，保持呼吸。","contract"),PR("完全放鬆","電梯落到底","呼氣，盆底完全降落，好似電梯落到最底，停留感受。","relax"),PR("檢查有冇收住","臀部大髀鬆唔鬆","留意自己有冇不自覺收住；有就呼氣再放鬆一次。","breathe")]),
+           ST("收尾",.2,[PR("淨係放鬆","唔收住","最後淨係呼吸放鬆，唔好收緊收尾。","relax")])],
+          {purpose:"盆底過緊會影響控射、排尿同前列腺感覺。識得完全放鬆，同識得收緊一樣重要，甚至更重要。",
+           advance:"收完可以完全放低、唔會收住唔放，先去第 3 課。成日收住就重做呢課，唔好急住練耐力。"}),
+        L("耐力收緊",10,"輕收維持耐啲，呼吸唔亂，唔谷氣。",{type:"kegel",label:"提肛訓練"},
+          [ST("熱身",.2,[PR("輕收輕放","熱身","輕收 3 秒放 6 秒熱身。","contract")]),
+           ST("耐力練習",.6,[PR("收住維持","五成力，呼吸","五成力收住，維持住慢慢呼吸，唔好谷氣、唔好面紅。","contract"),PR("完全放鬆","放耐過收","完全放鬆更耐，等盆底抖順先再收。","relax"),PR("再維持一次","一樣時間","再收住維持一次，攰就縮短，唔好死撐到抽筋。","contract")]),
+           ST("收尾",.2,[PR("放鬆降溫","慢慢呼吸","完全放鬆，留意盆底有冇痠，痠就休息耐啲。","relax")])],
+          {purpose:"耐力係維持輕收而呼吸唔亂。唔使收到最緊，五成力維持得穩先係有用。",
+           advance:"維持嗰陣呼吸順、放鬆完全，先去第 4 課。谷氣或者抽筋就減力縮短時間重做。"}),
+        L("快速收放",10,"快收快放，練反應同控制，唔好亂咁夾。",{type:"kegel",label:"提肛訓練"},
+          [ST("熱身",.2,[PR("慢收慢放","熱身","慢收 3 秒放 6 秒熱身。","contract")]),
+           ST("快收快放",.6,[PR("快收快放","一下一下嚟","快速輕收、即刻完全放鬆，一下一下嚟，唔好連住收住。","contract"),PR("停低放鬆","檢查有冇收住","停低呼吸，確保盆底完全放低先再嚟。","relax"),PR("再一組","速度一樣","再做一組快收快放，攰就停，唔好夾到臀部都郁。","contract")]),
+           ST("收尾",.2,[PR("完全放鬆","慢慢呼吸","放鬆收尾，唔好收住走。","relax")])],
+          {purpose:"快收快放練盆底反應，之後控射嗰陣要停要放都快啲。重點係放嗰下要完全，唔係越快越好。",
+           advance:"快收快放都放得完全、臀部唔郁，先去第 5 課。放唔切就減慢速度重做。"}),
+        L("呼吸配合",10,"呼氣收、吸氣放，或者相反都試，搵最順嗰種。",{type:"kegel",label:"提肛訓練"},
+          [ST("熱身",.2,[PR("慢呼吸","先順呼吸","吸 4 秒呼 6 秒，唔收住，先順呼吸。","breathe")]),
+           ST("呼吸配合",.6,[PR("呼氣收緊","吸氣放鬆","呼氣嗰陣輕收盆底，吸氣嗰陣完全放鬆。跟住呼吸節奏。","contract"),PR("換轉試","吸氣收呼氣放","試下吸氣輕收、呼氣放鬆，留意邊種最順、最唔谷氣。","breathe"),PR("用最順嗰種","再做一組","用最順嗰種配合再做一組，記住佢。","relax")]),
+           ST("收尾",.2,[PR("淨呼吸放鬆","唔收住","慢慢呼吸放鬆收尾。","relax")])],
+          {purpose:"盆底同呼吸係連住嘅。搵到最順嘅配合，之後興奮嗰陣先至識用呼吸控制盆底。",
+           advance:"呼吸配合唔谷氣、收放跟得上，先去第 6 課。亂咗就返慢收慢放。"}),
+        L("反向提肛",10,"主動放鬆降落，唔係收緊；控射降溫同前列腺放鬆都靠佢。",{type:"kegel",label:"提肛訓練"},
+          [ST("對比練習",.3,[PR("先輕收","記住收嘅感覺","輕收 3 秒，記住向上提嘅感覺。","contract"),PR("完全放鬆","降落感","完全放鬆，留意降落嗰下。","relax")]),
+           ST("反向提肛",.5,[PR("呼氣降落","輕輕向下推","呼氣嗰陣想像盆底慢慢降落、輕輕向下推，好似去大便咁輕推，唔好谷到面紅。","relax"),PR("停留放鬆","唔好即刻收返","降落之後停留呼吸，唔好即刻收緊。留意會陰有冇酥麻感。","breathe"),PR("再降落一次","一樣輕","再呼氣降落一次，力度輕就夠，唔係谷大便。","relax")]),
+           ST("收尾",.2,[PR("正常呼吸","完全放鬆","回復正常呼吸，盆底放鬆收尾。","relax")])],
+          {purpose:"反向提肛係主動放鬆，唔係收緊。控射想降溫、前列腺想放鬆入玩具，都係靠呢個動作。",
+           advance:"分得出收緊同降落、降落嗰陣唔谷氣，先去第 7 課。谷到頭暈就減力，回復正常呼吸。"}),
+        L("功能性維持",12,"企、行、坐唔同姿勢都收得起放得低，唔好只識躺低練。",{type:"kegel",label:"提肛訓練"},
+          [ST("坐姿練習",.3,[PR("坐定輕收","維持呼吸","坐定輕收維持，呼吸唔亂，跟住完全放鬆。","contract")]),
+           ST("企同行",.5,[PR("企定輕收","企直放鬆膊頭","企直，輕收盆底維持呼吸，再完全放鬆。臀部唔好夾。","stand"),PR("行幾步","行嗰陣輕收","慢慢行幾步，行嗰陣輕收一下、放鬆一下。唔好行到搖晒。","walk"),PR("坐返低放鬆","完全降落","坐返低，呼氣完全放鬆盆底。","relax")]),
+           ST("收尾",.2,[PR("放鬆呼吸","記低邊個姿勢最難","慢慢呼吸，記住邊個姿勢最難控制，之後專練嗰個。","breathe")])],
+          {purpose:"盆底唔係淨係躺低先用。企、行、坐都控制到，先至幫到日常同其他訓練。",
+           advance:"唔同姿勢都收得起放得低，先去第 8 課。某姿勢做唔到就專練嗰個，唔好加力。"}),
+        L("整合維持",12,"慢收、快收、反向提肛輪住做，之後每星期維持就夠。",{type:"kegel",label:"提肛訓練"},
+          [ST("慢收耐力",.3,[PR("慢收維持","五成力呼吸","慢收維持呼吸，再完全放鬆。","contract")]),
+           ST("快收同反向",.5,[PR("快收快放","一下一下","快收快放一組，放嗰下要完全。","contract"),PR("反向提肛降落","呼氣降落","呼氣盆底降落停留，唔好即刻收返。","relax"),PR("呼吸配合","用最順嗰種","用你最順嘅呼吸配合做最後一組。","breathe")]),
+           ST("收尾",.2,[PR("完全放鬆","唔收住收尾","完全放鬆呼吸收尾。之後每星期練 2–3 次維持就夠，唔使日日谷。","relax")])],
+          {purpose:"最後一課將慢收、快收、反向提肛同呼吸配合輪住做一次，之後維持就得，唔使越練越勁。",
+           advance:"8 課完成之後，每星期用提肛訓練或者重做呢課 2–3 次維持。盆底痠痛或者排尿唔舒服就停低休息，持續就睇醫生。"}),
+      ]}
+  };
+  var COURSE_ORDER=["edge","glans","pelvic"];
+  var courseProgress=storeGet(K_COURSES,null);
+  if(!courseProgress||typeof courseProgress!=="object") courseProgress={};
+  COURSE_ORDER.forEach(function(k){
+    if(!courseProgress[k]||typeof courseProgress[k]!=="object")
+      courseProgress[k]={done:{},skipped:{},lastAt:0,selected:0};
+    if(!courseProgress[k].done) courseProgress[k].done={};
+    if(!courseProgress[k].skipped) courseProgress[k].skipped={};
+  });
+  function saveCourseProgress(){ storeSet(K_COURSES,courseProgress); }
+  function courseNextLesson(key){
+    if(key==="prostate") return devNextLesson();
+    var C=COURSES[key],p=courseProgress[key];
+    for(var i=0;i<C.lessons.length;i++)
+      if(!p.done[String(i)]&&!p.skipped[String(i)]) return i;
+    for(var j=0;j<C.lessons.length;j++)
+      if(!p.done[String(j)]) return j;
+    return C.lessons.length;
+  }
+  function courseLessonTitle(key,i){
+    if(key==="prostate") return DEV_LESSONS[i]?DEV_LESSONS[i].title:"";
+    return COURSES[key].lessons[i]?COURSES[key].lessons[i].title:"";
+  }
+  function courseName(key){
+    return key==="prostate"?"前列腺開發課程":COURSES[key].name;
+  }
+  function courseDoneCount(key){
+    if(key==="prostate") return Object.keys(devProgress.done).length;
+    return Object.keys(courseProgress[key].done).length;
+  }
+
+  /* ---------- 課程播放器（控射／龜頭／盆底共用） ---------- */
+  var course={key:"edge",lessonIdx:0,minutes:10,running:false,paused:false,
+    finished:false,elapsed:0,phaseIdx:0,phaseElapsed:0,promptIdx:0,
+    promptElapsed:0,phases:[],raf:0,last:0};
+  var courseGuideWasRunning=false;
+  function courseGuideHTML(key,i,current){
+    var C=COURSES[key],Lsn=C.lessons[i],g={},d=C.defaults;
+    ["purpose","setup","position","breathing","hands","angle","feel","mistakes","advance","rest"].forEach(function(f){
+      g[f]=(Lsn.guide&&Lsn.guide[f])||d[f]||"";
+    });
+    var html="";
+    if(current&&course.running){
+      var ph=course.phases[course.phaseIdx];
+      var pr=ph.prompts[course.promptIdx%ph.prompts.length];
+      html+='<div class="guide-now"><h4>而家呢步 · 已暫停，睇完先繼續</h4>'+
+        '<div class="guide-now-title">'+esc(pr[0])+" — "+esc(pr[1])+"</div>"+
+        "<p>"+esc(C.name)+"第 "+(i+1)+" 課「"+esc(Lsn.title)+"」· "+esc(ph.name)+
+        "（第 "+(course.phaseIdx+1)+" / "+course.phases.length+" 段）。"+
+        "教學開住嗰陣計時暫停咗；閂咗先由原位繼續。唔舒服隨時結束，唔使等計時完。</p>"+
+        guideRows([["呢步做咩",pr[1]+"："+pr[2]],["身體姿勢",g.position],
+          ["呼吸點數",g.breathing],["手點做",g.hands],
+          ["力度・速度",g.angle],["正常感覺",g.feel],
+          ["警告訊號",C.warn,1],["常見錯誤",g.mistakes],
+          ["停留定下一段","做得舒服、呼吸唔亂就跟計時去下一段；未適應就撳暫停停留耐啲。唔舒服就結束，唔好等計時完。"],
+          ["休息",g.rest]])+"</div>";
+    }
+    html+='<div class="guide-sec"><h4>'+esc(C.name)+" · 第 "+(i+1)+" 課 · "+
+      esc(Lsn.title)+"（約 "+Lsn.mins+" 分鐘）</h4><p>"+esc(Lsn.goal)+"</p>"+
+      guideRows([["呢課目的",g.purpose],["開始前準備",g.setup],
+        ["身體姿勢",g.position],["呼吸點數",g.breathing],
+        ["手點做",g.hands],["力度・速度",g.angle],["正常感覺",g.feel],
+        ["警告訊號",C.warn,1],["常見錯誤",g.mistakes],
+        ["重做定下一課",g.advance],["休息",g.rest],
+        ["安全清單",C.safety]])+"</div>"+
+      '<div class="guide-sec"><h4>成課逐步流程</h4>'+
+      "<p>每段提示會自動轉；未適應可以撳暫停停留，唔使追計時。下面係每一小步點做：</p>"+
+      Lsn.stages.map(function(ph2,si){
+        return '<div class="guide-stage"><b>第 '+(si+1)+" 段 · "+esc(ph2.name)+"</b><ul>"+
+          ph2.prompts.map(function(pr2){
+            return "<li><b>"+esc(pr2[0])+" — "+esc(pr2[1])+"。</b>"+esc(pr2[2])+"</li>";
+          }).join("")+"</ul></div>";
+      }).join("")+"</div>";
+    return html;
+  }
+  function openCourseGuide(key,i,current){
+    courseGuideWasRunning=!!(current&&course.running&&!course.paused);
+    if(courseGuideWasRunning){
+      course.paused=true; course.last=performance.now();
+      if(navigator.vibrate) navigator.vibrate(0);
+      courseRender();
+    }
+    guideState.kind=null; guideState.session=false;
+    $("guideTitle").textContent=COURSES[key].name+" · 第 "+(i+1)+" 課詳細教學 · "+
+      COURSES[key].lessons[i].title;
+    $("guideBody").innerHTML=courseGuideHTML(key,i,current);
+    $("guideResumeBtn").textContent=current?"返去繼續訓練":"閂咗教學";
+    $("guideOverlay").hidden=false;
+    $("guideOverlay").scrollTop=0;
+    $("guideClose").focus();
+  }
+  function resumeAfterCourseGuide(){
+    if(courseGuideWasRunning&&course.running){
+      course.paused=false; course.last=performance.now(); courseRender();
+    }
+    courseGuideWasRunning=false;
+  }
+  $("guideClose").addEventListener("click",resumeAfterCourseGuide);
+  $("guideResumeBtn").addEventListener("click",resumeAfterCourseGuide);
+
+  function renderCourses(){
+    var key=course.key;
+    if(key==="prostate"){ key="edge"; course.key="edge"; }
+    var C=COURSES[key],p=courseProgress[key];
+    Array.prototype.forEach.call($("courseTabs").children,function(b){
+      b.setAttribute("aria-pressed",String(b.dataset.course===key));
+    });
+    $("courseHeadTitle").textContent=C.icon+" "+C.name;
+    $("courseHeadIntro").textContent=C.intro;
+    var doneCount=Object.keys(p.done).length;
+    $("courseProgressFill").style.width=Math.round(doneCount/C.lessons.length*100)+"%";
+    var restTxt=!p.lastAt?"未做過呢個課程，可以由第 1 課開始。":
+      (Date.now()-p.lastAt<86400000?
+        "今日已經做過一課，建議休息到聽日先下一課；想重做輕鬆課都可以。":
+        "休息咗 "+Math.floor((Date.now()-p.lastAt)/86400000)+" 日，可以繼續；有唔舒服就唔好勉強。");
+    $("courseProgressText").textContent="已完成 "+doneCount+" / "+C.lessons.length+" 課 · "+restTxt;
+    var nxt=courseNextLesson(key);
+    $("courseNextBox").innerHTML=nxt<C.lessons.length?
+      "<b>建議下一課：第 "+(nxt+1)+" 課 · "+esc(C.lessons[nxt].title)+"</b>"+
+      "<p>"+esc(C.lessons[nxt].goal)+" 約 "+C.lessons[nxt].mins+" 分鐘。</p>"+
+      '<div class="lesson-btns"><button type="button" class="lesson-go" id="courseNextBtn">▶ 開始第 '+(nxt+1)+' 課</button>'+
+      '<button type="button" id="courseNextGuideBtn">📖 詳細教學</button></div>':
+      "<b>8 課全部完成 🎉</b><p>可以重做任何一課鞏固，或者去下面連結嘅模式自由練。</p>";
+    var nb=$("courseNextBtn");
+    if(nb) nb.addEventListener("click",function(){ startCourseLesson(key,nxt); });
+    var ng=$("courseNextGuideBtn");
+    if(ng) ng.addEventListener("click",function(){ openCourseGuide(key,nxt,false); });
+    $("courseSafetyText").textContent=C.safety+" "+C.warn;
+    $("courseLessonList").innerHTML=C.lessons.map(function(Lsn,i){
+      var done=p.done[String(i)],skipped=p.skipped[String(i)],isNext=i===nxt;
+      return '<div class="lesson-row'+(isNext?" next":"")+(done?" done":"")+'">'+
+        '<div class="lesson-no">'+(done?"✓":(i+1))+"</div>"+
+        '<div class="lesson-main"><b>第 '+(i+1)+" 課 · "+esc(Lsn.title)+"</b>"+
+        "<p>"+esc(Lsn.goal)+"</p>"+
+        '<div class="lesson-meta"><span>'+Lsn.mins+" 分鐘</span>"+
+        (Lsn.link?'<span>連結：'+esc(Lsn.link.label)+"</span>":"")+
+        (done?'<span class="tag-done">已完成'+(done.count>1?" ×"+done.count:"")+"</span>":"")+
+        (skipped&&!done?"<span>已跳過</span>":"")+
+        (isNext?'<span class="tag-next">建議下一課</span>':"")+"</div>"+
+        '<div class="lesson-btns">'+
+        '<button type="button" class="lesson-go" data-course-start="'+i+'">'+
+        (done?"↻ 重做呢課":"▶ 開始呢課")+"</button>"+
+        '<button type="button" data-course-guide="'+i+'">📖 詳細教學</button>'+
+        (Lsn.link?'<button type="button" data-course-link="'+i+'">去練：'+
+          esc(Lsn.link.label)+" ›</button>":"")+
+        (!done?'<button type="button" class="lesson-skip" data-course-skip="'+i+'">'+
+          (skipped?"取消跳過":"跳過呢課")+"</button>":"")+
+        "</div></div></div>";
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-course-start]"),function(b){
+      b.addEventListener("click",function(){
+        startCourseLesson(key,parseInt(b.dataset.courseStart,10)); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-course-guide]"),function(b){
+      b.addEventListener("click",function(){
+        openCourseGuide(key,parseInt(b.dataset.courseGuide,10),false); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-course-link]"),function(b){
+      b.addEventListener("click",function(){
+        var Lsn=C.lessons[parseInt(b.dataset.courseLink,10)];
+        if(Lsn.link) startLinkedMode(Lsn.link.type,Lsn.mins);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-course-skip]"),function(b){
+      b.addEventListener("click",function(){
+        var i=parseInt(b.dataset.courseSkip,10),k2=String(i);
+        if(p.skipped[k2]) delete p.skipped[k2];
+        else p.skipped[k2]={at:Date.now()};
+        saveCourseProgress(); renderCourses();
+      });
+    });
+    updateCoursesSub();
+  }
+  function updateCoursesSub(){
+    var el=$("coursesSub"); if(!el) return;
+    el.textContent="前列腺 "+courseDoneCount("prostate")+"/8 · 控射 "+
+      courseDoneCount("edge")+"/8 · 龜頭 "+courseDoneCount("glans")+
+      "/8 · 提肛盆底 "+courseDoneCount("pelvic")+"/8";
+  }
+  function coursePhaseDur(i){ return course.minutes*60*course.phases[i].ratio; }
+  function courseRender(){
+    if(!course.phases.length) return;
+    var C=COURSES[course.key],Lsn=C.lessons[course.lessonIdx];
+    var ph=course.phases[course.phaseIdx];
+    var pr=ph.prompts[course.promptIdx%ph.prompts.length];
+    var nextPr=ph.prompts[(course.promptIdx+1)%ph.prompts.length];
+    $("coursePhase").textContent=ph.name;
+    $("courseCount").textContent="第 "+(course.phaseIdx+1)+" / "+course.phases.length+" 段";
+    var word=$("courseWord");
+    word.textContent=course.paused?"暫停":pr[0];
+    word.className="flow-big"+(pr[3]==="relax"||pr[3]==="breathe"?" relax":
+      pr[3]==="remove"?" warn":"");
+    $("courseNext").textContent=nextPr[0];
+    $("courseTitle").textContent=pr[1];
+    $("courseDesc").textContent=course.paused?
+      "暫停咗，呼吸。唔舒服就結束，唔使等。":pr[2];
+    $("courseClock").textContent=fmt(Math.max(0,course.minutes*60-course.elapsed));
+    $("courseClockSub").textContent="剩餘 · "+C.name+"第 "+
+      (course.lessonIdx+1)+" 課 "+Lsn.title;
+    $("coursePills").innerHTML='<span class="pill">課程：<b>'+esc(C.name)+
+      '</b></span><span class="pill">第 '+(course.lessonIdx+1)+" 課：<b>"+
+      esc(Lsn.title)+'</b></span><span class="pill">原則：<b>放鬆唔谷</b></span>';
+    var bars=$("courseTimeline").children;
+    for(var i=0;i<bars.length;i++){
+      bars[i].firstChild.style.width=(i<course.phaseIdx?100:
+        i===course.phaseIdx?Math.min(100,course.phaseElapsed/coursePhaseDur(i)*100):0)+"%";
+    }
+    $("coursePauseBtn").textContent=course.paused?"▶ 繼續":"⏸ 暫停";
+  }
+  function courseTick(ts){
+    if(!course.running) return;
+    var dt=Math.min(.25,(ts-course.last)/1000||0);
+    course.last=ts;
+    if(!course.paused){
+      course.elapsed+=dt; course.phaseElapsed+=dt; course.promptElapsed+=dt;
+      if(course.promptElapsed>=42){
+        course.promptElapsed=0; course.promptIdx++; buzz([35]);
+      }
+      if(course.phaseElapsed>=coursePhaseDur(course.phaseIdx)){
+        if(course.phaseIdx>=course.phases.length-1){ courseFinish(true); return; }
+        course.phaseIdx++; course.phaseElapsed=0;
+        course.promptIdx=0; course.promptElapsed=0;
+        buzz([70,50,70]);
+        try{ tone(660,.16,.1); }catch(e){}
+      }
+      if(course.elapsed>=course.minutes*60){ courseFinish(true); return; }
+    }
+    courseRender();
+    course.raf=requestAnimationFrame(courseTick);
+  }
+  function startCourseLesson(key,i){
+    if(key==="prostate"){
+      showMode("prostate"); setSubmode("develop");
+      startDevLesson(i); return;
+    }
+    course.key=key;
+    course.lessonIdx=Math.max(0,Math.min(COURSES[key].lessons.length-1,i));
+    course.minutes=COURSES[key].lessons[course.lessonIdx].mins;
+    courseProgress[key].selected=course.lessonIdx;
+    saveCourseProgress();
+    showMode("courses");
+    ensureAudio();
+    course.running=true; course.paused=false; course.finished=false;
+    course.elapsed=0; course.phaseIdx=0; course.phaseElapsed=0;
+    course.promptIdx=0; course.promptElapsed=0;
+    course.phases=COURSES[key].lessons[course.lessonIdx].stages;
+    $("courseTimeline").innerHTML=course.phases.map(function(){
+      return "<div><i></i></div>"; }).join("");
+    $("courseSetup").hidden=true;
+    $("courseDone").hidden=true;
+    $("courseSession").hidden=false;
+    wakeWanted=true; acquireWake();
+    course.last=performance.now();
+    cancelAnimationFrame(course.raf);
+    courseRender();
+    course.raf=requestAnimationFrame(courseTick);
+    $("courseSession").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function stopCourse(){
+    course.running=false; course.paused=false;
+    cancelAnimationFrame(course.raf);
+    courseGuideWasRunning=false;
+    var s=$("courseSetup"),ss=$("courseSession"),dn=$("courseDone");
+    if(s) s.hidden=false;
+    if(ss) ss.hidden=true;
+    if(dn) dn.hidden=true;
+  }
+  function courseFinish(natural){
+    if(course.finished) return;
+    course.finished=true; course.running=false; course.paused=false;
+    cancelAnimationFrame(course.raf);
+    if(navigator.vibrate) navigator.vibrate([80,60,80]);
+    var C=COURSES[course.key],Lsn=C.lessons[course.lessonIdx];
+    var counted=natural||course.elapsed>=course.minutes*60*.8;
+    $("courseSession").hidden=true;
+    $("courseSetup").hidden=true;
+    $("courseDone").hidden=false;
+    $("courseStatLesson").textContent="第 "+(course.lessonIdx+1)+" 課";
+    $("courseStatTime").textContent=fmt(course.elapsed);
+    if(counted){
+      var p=courseProgress[course.key],k2=String(course.lessonIdx);
+      var prev=p.done[k2]||{count:0};
+      p.done[k2]={count:(prev.count||0)+1,at:Date.now()};
+      delete p.skipped[k2];
+      p.lastAt=Date.now();
+      p.selected=Math.min(C.lessons.length-1,course.lessonIdx+1);
+      saveCourseProgress();
+      if(course.elapsed>=20)
+        addRecord(C.name+" · 第 "+(course.lessonIdx+1)+" 課 "+Lsn.title,
+          course.minutes,course.elapsed,true,false);
+    }else if(course.elapsed>=60){
+      addRecord(C.name+" · 第 "+(course.lessonIdx+1)+" 課 "+Lsn.title,
+        course.minutes,course.elapsed,false,false);
+    }
+    $("courseDoneMsg").textContent=counted?
+      "「"+Lsn.title+"」完成。記住今次邊種感覺最明顯；建議至少休息一日先下一課。":
+      "今次未夠時間，唔會計入完成，唔使介意。休息下，下次再做返呢課。";
+    var nxt=courseNextLesson(course.key);
+    $("courseDoneNext").innerHTML=nxt<C.lessons.length?
+      "<b>下一課建議：第 "+(nxt+1)+" 課 · "+esc(C.lessons[nxt].title)+"</b>"+
+      "<p>"+esc(C.lessons[nxt].goal)+" 建議至少休息一日先做。</p>":
+      "<b>8 課全部完成 🎉</b><p>之後可以重做任何一課，或者去連結模式自由練。</p>";
+    var linkBtn=$("courseDoneLinkBtn");
+    if(Lsn.link){
+      linkBtn.hidden=false;
+      linkBtn.textContent="去練連結模式："+Lsn.link.label+" ›";
+      linkBtn.onclick=function(){ startLinkedMode(Lsn.link.type,Lsn.mins); };
+    }else linkBtn.hidden=true;
+    renderCourses();
+    $("courseDone").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  /* 一撳去連結模式（用返各模式自己嘅開始掣，紀錄照計） */
+  function startLinkedMode(type,min){
+    ensureAudio();
+    closeSheet();
+    min=Math.max(2,Math.round(min||10));
+    if(type==="kegel"){ showMode("kegel"); $("kStartBtn").click(); }
+    else if(type==="beat"){ showMode("edging"); setESubmode("beat");
+      clickSegBtn("ebDurSeg","min",min>=8?8:min>=5?5:3); $("ebStartBtn").click(); }
+    else if(type==="edge"){ showMode("edging"); setESubmode("edge");
+      clickSegBtn("eDurSeg","min",min>=20?20:min>=15?15:10); $("eStartBtn").click(); }
+    else if(type==="glans"){ showMode("edging"); setESubmode("glans");
+      clickSegBtn("glDurSeg","min","custom");
+      setCustomMin("glCustomMin",Math.min(45,min)); $("glStartBtn").click(); }
+    else if(type==="master"){ showMode("edging"); setESubmode("master");
+      clickSegBtn("mDurSeg","min","custom");
+      setCustomMin("mCustomMin",Math.min(45,min)); $("mStartBtn").click(); }
+    else if(type==="guided"){ showMode("prostate"); setSubmode("guided");
+      clickSegBtn("durSeg","min",min>=40?40:min>=25?25:15); $("startBtn").click(); }
+    else if(type==="thrust"){ showMode("prostate"); setSubmode("thrust");
+      clickSegBtn("dDurSeg","min","custom");
+      setCustomMin("dCustomMin",Math.min(60,min)); $("dStartBtn").click(); }
+    else if(type==="plug"){ showMode("prostate"); setSubmode("plug");
+      clickSegBtn("plugDurSeg","plugMin","custom");
+      setCustomMin("plugCustomMin",Math.max(10,Math.min(45,min)));
+      $("plugStartBtn").click(); }
+    wakeWanted=true; acquireWake();
+  }
+  Array.prototype.forEach.call($("courseTabs").children,function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.course==="prostate"){
+        showMode("prostate"); setSubmode("develop"); return;
+      }
+      stopCourse();
+      course.key=b.dataset.course;
+      renderCourses();
+      $("courseSetup").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  $("coursesBtn").addEventListener("click",function(){
+    showMode("courses"); renderCourses();
+  });
+  $("coursePauseBtn").addEventListener("click",function(){
+    if(!course.running) return;
+    course.paused=!course.paused; course.last=performance.now();
+    if(course.paused&&navigator.vibrate) navigator.vibrate(0);
+    courseRender();
+  });
+  $("courseSkipBtn").addEventListener("click",function(){
+    if(!course.running) return;
+    if(course.phaseIdx>=course.phases.length-1){ courseFinish(false); return; }
+    course.phaseIdx++; course.phaseElapsed=0;
+    course.promptIdx=0; course.promptElapsed=0;
+    course.paused=false; course.last=performance.now();
+    buzz([50]); courseRender();
+  });
+  $("courseEndBtn").addEventListener("click",function(){
+    if(course.running) courseFinish(false);
+  });
+  $("courseGuideBtn").addEventListener("click",function(){
+    openCourseGuide(course.key,course.lessonIdx,true);
+  });
+  $("courseAgainBtn").addEventListener("click",function(){
+    stopCourse(); renderCourses();
+    $("courseSetup").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $("courseRepeatBtn").addEventListener("click",function(){
+    startCourseLesson(course.key,course.lessonIdx);
+  });
+
+  /* ---------- 每週訓練計劃 ---------- */
+  var WEEKDAY_NAMES=["星期一","星期二","星期三","星期四","星期五","星期六","星期日"];
+  var FOCUS_LABELS={balanced:"均衡",prostate:"前列腺",edge:"控射",pelvic:"提肛盆底"};
+  var MODE_LABELS={kegel:"提肛訓練",beat:"跟拍控射",edge:"邊緣控制",
+    glans:"龜頭捽磨",master:"主人指令",guided:"前列腺五段引導",
+    thrust:"Dildo 抽插訓練",plug:"前列腺肛塞"};
+  var weeklyState=storeGet(K_WEEKLY,null);
+  if(!weeklyState||typeof weeklyState!=="object")
+    weeklyState={settings:null,weeks:{},createdAt:0};
+  if(!weeklyState.weeks) weeklyState.weeks={};
+  var pendingWeekly=null;
+  function saveWeekly(){ storeSet(K_WEEKLY,weeklyState); }
+  function dateKey(d){
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
+      String(d.getDate()).padStart(2,"0");
+  }
+  function parseDateKey(k){
+    var p=k.split("-");
+    return new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10));
+  }
+  function addDays(d,n){
+    var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+    x.setDate(x.getDate()+n); return x;
+  }
+  function mondayOf(d){
+    var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+    var dow=(x.getDay()+6)%7;
+    x.setDate(x.getDate()-dow); return x;
+  }
+  function todayKey(){ return dateKey(new Date()); }
+  function weeklyEntry(key){
+    var mon=dateKey(mondayOf(parseDateKey(key)));
+    var wk=weeklyState.weeks[mon];
+    return wk&&wk.days?wk.days[key]:null;
+  }
+  function itemIntensity(item){
+    if(!item||item.kind==="rest") return "rest";
+    if(item.kind==="course"){
+      if(item.course==="prostate") return "intenseP";
+      if(item.course==="pelvic") return "light";
+      return "intenseE";
+    }
+    if(item.type==="kegel") return "light";
+    if(item.type==="plug"||item.type==="guided"||item.type==="thrust")
+      return "intenseP";
+    return "intenseE";
+  }
+  function itemLabel(item){
+    if(!item||item.kind==="rest") return "休息日";
+    if(item.kind==="course")
+      return courseName(item.course)+" · 第 "+(item.lesson+1)+" 課 "+
+        courseLessonTitle(item.course,item.lesson);
+    return MODE_LABELS[item.type]||item.type;
+  }
+  function itemMins(item){
+    if(!item||item.kind==="rest") return 0;
+    if(item.kind==="course"){
+      if(item.course==="prostate")
+        return DEV_LESSONS[item.lesson]?DEV_LESSONS[item.lesson].mins:15;
+      var Lsn=COURSES[item.course].lessons[item.lesson];
+      return Lsn?Lsn.mins:10;
+    }
+    return item.mins||(weeklyState.settings?weeklyState.settings.length:20);
+  }
+  function weeklySlots(focus){
+    if(focus==="prostate")
+      return [{kind:"course",course:"prostate"},{kind:"course",course:"pelvic"},
+        {kind:"course",course:"prostate"},{kind:"mode",type:"plug"},
+        {kind:"course",course:"prostate"}];
+    if(focus==="edge")
+      return [{kind:"course",course:"edge"},{kind:"course",course:"pelvic"},
+        {kind:"course",course:"glans"},{kind:"course",course:"edge"},
+        {kind:"mode",type:"edge"}];
+    if(focus==="pelvic")
+      return [{kind:"course",course:"pelvic"},{kind:"mode",type:"kegel"},
+        {kind:"course",course:"pelvic"},{kind:"course",course:"edge"},
+        {kind:"course",course:"pelvic"}];
+    return [{kind:"course",course:"pelvic"},{kind:"course",course:"edge"},
+      {kind:"course",course:"prostate"},{kind:"course",course:"glans"},
+      {kind:"mode",type:"kegel"}];
+  }
+  function weeklyGenerate(monday,keepDone){
+    var s=weeklyState.settings;
+    if(!s) return null;
+    var monKey=dateKey(monday);
+    var old=weeklyState.weeks[monKey];
+    var today=todayKey();
+    var eligible=[],i;
+    for(i=0;i<7;i++){
+      var dk=dateKey(addDays(monday,i));
+      if(dk>=today) eligible.push(i);
+    }
+    if(!eligible.length) eligible=[0,1,2,3,4,5,6];
+    var chosen=s.days.filter(function(d){ return eligible.indexOf(d)>=0; });
+    if(chosen.length>s.sessions){
+      /* 偏好日多過次數：平均抽，今日係偏好日就一定留低 */
+      var todayIdx=(new Date().getDay()+6)%7;
+      var picked=[];
+      if(chosen.indexOf(todayIdx)>=0&&dateKey(addDays(monday,todayIdx))===today)
+        picked.push(todayIdx);
+      var step=chosen.length/s.sessions;
+      for(i=0;i<chosen.length&&picked.length<s.sessions;i++){
+        var cand=chosen[Math.floor(i*step)];
+        if(picked.indexOf(cand)<0) picked.push(cand);
+      }
+      for(i=0;i<chosen.length&&picked.length<s.sessions;i++)
+        if(picked.indexOf(chosen[i])<0) picked.push(chosen[i]);
+      chosen=picked.sort(function(a,b){return a-b;});
+    }
+    if(chosen.length<s.sessions){
+      /* 偏好日唔夠：補啲隔得開嘅日子，今晚優先 */
+      var todayIdx2=(new Date().getDay()+6)%7;
+      var order=eligible.slice().sort(function(a,b){
+        var da=Math.min.apply(null,chosen.length?chosen.map(function(c){
+          return Math.abs(c-a); }):[9]);
+        var db=Math.min.apply(null,chosen.length?chosen.map(function(c){
+          return Math.abs(c-b); }):[9]);
+        if(a===todayIdx2&&dateKey(addDays(monday,a))===today) return -1;
+        if(b===todayIdx2&&dateKey(addDays(monday,b))===today) return 1;
+        return db-da;
+      });
+      for(i=0;i<order.length&&chosen.length<s.sessions;i++)
+        if(chosen.indexOf(order[i])<0) chosen.push(order[i]);
+      chosen.sort(function(a,b){return a-b;});
+    }
+    var slots=weeklySlots(s.focus).slice();
+    var virtualNext={};
+    ["prostate","edge","glans","pelvic"].forEach(function(k){
+      virtualNext[k]=courseNextLesson(k);
+    });
+    function makeItem(slot){
+      if(slot.kind==="course"){
+        var total=slot.course==="prostate"?DEV_LESSONS.length:
+          COURSES[slot.course].lessons.length;
+        var idx=virtualNext[slot.course];
+        if(idx>=total) idx=total-1;
+        virtualNext[slot.course]=Math.min(total,idx+1);
+        return {kind:"course",course:slot.course,lesson:idx};
+      }
+      return {kind:"mode",type:slot.type,
+        mins:slot.type==="kegel"?2:s.length};
+    }
+    var days={},prevIntensity="rest",slotQueue=slots.slice();
+    for(i=0;i<7;i++){
+      var dk2=dateKey(addDays(monday,i));
+      var oldEntry=old&&old.days?old.days[dk2]:null;
+      if(keepDone&&oldEntry&&oldEntry.status&&oldEntry.status!=="past"){
+        days[dk2]=oldEntry;
+        prevIntensity=itemIntensity(oldEntry.item);
+        continue;
+      }
+      if(dk2<today){
+        days[dk2]={item:{kind:"rest"},status:"past",checkedAt:0};
+        prevIntensity="rest";
+        continue;
+      }
+      if(chosen.indexOf(i)<0){
+        days[dk2]={item:{kind:"rest"},status:"",checkedAt:0};
+        prevIntensity="rest";
+        continue;
+      }
+      if(!slotQueue.length) slotQueue=slots.slice();
+      var slot=slotQueue[0];
+      var item=makeItem(slot);
+      var inten=itemIntensity(item);
+      if(prevIntensity.indexOf("intense")===0&&inten.indexOf("intense")===0){
+        /* 唔好連續兩日高強度前列腺／控射：今日改輕量，嗰課推去下次 */
+        item={kind:"course",course:"pelvic",
+          lesson:Math.min(7,virtualNext.pelvic>=8?7:virtualNext.pelvic)};
+        virtualNext.pelvic=Math.min(8,item.lesson+1);
+        inten="light";
+      }else{
+        slotQueue.shift();
+      }
+      days[dk2]={item:item,status:"",checkedAt:0};
+      prevIntensity=inten;
+    }
+    weeklyState.weeks[monKey]={days:days,generatedAt:Date.now()};
+    saveWeekly();
+    return weeklyState.weeks[monKey];
+  }
+  function weeklyEnsureCurrent(){
+    if(!weeklyState.settings) return null;
+    var mon=mondayOf(new Date()),key=dateKey(mon);
+    if(!weeklyState.weeks[key]) weeklyGenerate(mon,true);
+    return weeklyState.weeks[key];
+  }
+  function weeklyStreak(){
+    var streak=0,d=new Date();
+    var entry=weeklyEntry(dateKey(d));
+    if(!entry||(entry.status!=="done"&&entry.status!=="rest-done"))
+      d=addDays(d,-1);
+    for(var i=0;i<370;i++){
+      var e=weeklyEntry(dateKey(d));
+      if(e&&(e.status==="done"||e.status==="rest-done")){
+        streak++; d=addDays(d,-1);
+      }else break;
+    }
+    return streak;
+  }
+  function weeklyWeekStats(){
+    var wk=weeklyEnsureCurrent();
+    var stats={sessions:0,done:0,checkins:0,skipped:0};
+    if(!wk) return stats;
+    Object.keys(wk.days).forEach(function(k){
+      var e=wk.days[k];
+      if(e.item&&e.item.kind!=="rest"&&e.status!=="past") stats.sessions++;
+      if(e.status==="done") stats.done++;
+      if(e.status==="done"||e.status==="rest-done") stats.checkins++;
+      if(e.status==="skipped") stats.skipped++;
+    });
+    return stats;
+  }
+  function weeklySetStatus(key,status){
+    var mon=dateKey(mondayOf(parseDateKey(key)));
+    var wk=weeklyState.weeks[mon];
+    if(!wk||!wk.days[key]) return;
+    wk.days[key].status=status;
+    wk.days[key].checkedAt=status?Date.now():0;
+    saveWeekly();
+    renderWeeklyCard();
+  }
+  function startWeeklyItem(key,optionalLight){
+    var entry=weeklyEntry(key);
+    if(!entry) return;
+    pendingWeekly={date:key,status:optionalLight?"rest-done":"done"};
+    closeSheet();
+    if(optionalLight){
+      var idx=courseNextLesson("pelvic");
+      if(idx>=8) idx=7;
+      startCourseLesson("pelvic",idx);
+      return;
+    }
+    var item=entry.item;
+    if(!item||item.kind==="rest"){
+      startWeeklyItem(key,true); return;
+    }
+    if(item.kind==="course") startCourseLesson(item.course,item.lesson);
+    else startLinkedMode(item.type,itemMins(item));
+  }
+  function weeklyAutoMark(rec){
+    if(!rec||!rec.completed||!weeklyState.settings) return;
+    var key=todayKey(),entry=weeklyEntry(key);
+    if(!entry||entry.status==="done"||entry.status==="rest-done") return;
+    var match=false,status="done";
+    if(pendingWeekly&&pendingWeekly.date===key){
+      match=true; status=pendingWeekly.status||"done";
+    }else if(entry.item&&entry.item.kind!=="rest"){
+      var label=itemLabel(entry.item);
+      if(rec.label.indexOf(label)>=0||
+         (entry.item.kind==="mode"&&
+          rec.label.indexOf(MODE_LABELS[entry.item.type])>=0))
+        match=true;
+    }
+    if(match){
+      weeklySetStatus(key,status);
+      pendingWeekly=null;
+      appToast("✓ 今日已自動簽到完成，連續簽到 "+weeklyStreak()+" 日。");
+    }
+  }
+  var _addRecord=addRecord;
+  addRecord=function(label,plannedMin,elapsedSec,completed,isCombo){
+    var rec=_addRecord(label,plannedMin,elapsedSec,completed,isCombo);
+    try{ weeklyAutoMark(rec); }catch(e){}
+    return rec;
+  };
+
+  function weeklyDotsHTML(){
+    var mon=mondayOf(new Date()),today=todayKey(),html="";
+    for(var i=0;i<7;i++){
+      var dk=dateKey(addDays(mon,i)),e=weeklyEntry(dk);
+      var cls="wdot";
+      if(e&&e.status==="done") cls+=" done";
+      else if(e&&e.status==="rest-done") cls+=" rest-done";
+      else if(e&&e.status==="skipped") cls+=" skipped";
+      else if(e&&e.item&&e.item.kind==="rest") cls+=" rest";
+      if(dk===today) cls+=" today";
+      html+='<span class="'+cls+'" title="'+WEEKDAY_NAMES[i]+'">'+
+        "一二三四五六日"[i]+"</span>";
+    }
+    return '<div class="weekly-dots" aria-label="本週簽到">'+html+"</div>";
+  }
+  function renderWeeklyCard(){
+    var box=$("weeklyToday");
+    if(!box) return;
+    var btns=$("weeklyCardBtns");
+    if(!weeklyState.settings){
+      $("weeklyStreakChip").textContent="未設定";
+      box.innerHTML="<b>今晚做邊課？</b>"+
+        "<p>揀專注方向同每星期幾次，即刻排好今個星期剩低嘅日子，今晚就開始到。"+
+        "休息日會自動隔開高強度前列腺／控射，唔會連續兩日谷。</p>";
+      btns.innerHTML='<button type="button" class="weekly-main" id="weeklySetupBtn">'+
+        "📅 建立每週計劃（今晚即刻開始）</button>";
+      $("weeklySetupBtn").addEventListener("click",function(){
+        weeklyDraft=null; openSheet("📅 每週訓練計劃",renderWeeklySheet);
+      });
+      return;
+    }
+    weeklyEnsureCurrent();
+    var key=todayKey(),entry=weeklyEntry(key);
+    var stats=weeklyWeekStats(),streak=weeklyStreak();
+    $("weeklyStreakChip").textContent="🔥 連續簽到 "+streak+" 日";
+    var s=weeklyState.settings;
+    var head="<p class=\"weekly-meta\">"+FOCUS_LABELS[s.focus]+" · 每星期 "+
+      s.sessions+" 次 · "+esc(s.time)+" · 本週完成 "+stats.done+"/"+
+      stats.sessions+" 次 · 簽到 "+stats.checkins+"/7 日</p>"+weeklyDotsHTML();
+    if(!entry){
+      box.innerHTML="<b>今晚做邊課？</b>"+head+
+        "<p>今個星期未排好，撳下面重新產生。</p>";
+      btns.innerHTML='<button type="button" class="weekly-main" id="weeklyOpenBtn2">'+
+        "開每週計劃 ›</button>";
+    }else if(entry.status==="done"){
+      box.innerHTML="<b>✓ 今晚已簽到完成</b>"+head+
+        "<p>"+esc(itemLabel(entry.item))+" 做完喇，休息下，聽日再睇計劃。</p>";
+      btns.innerHTML='<button type="button" id="weeklyOpenBtn2">睇成個星期 ›</button>'+
+        '<button type="button" id="weeklyUndoBtn">取消簽到</button>';
+    }else if(entry.status==="rest-done"){
+      box.innerHTML="<b>✓ 今晚休息已簽到</b>"+head+
+        "<p>休息都係訓練一部分。想輕輕郁下，可以做一課提肛盆底輕量課。</p>";
+      btns.innerHTML='<button type="button" class="weekly-main" id="weeklyLightBtn">'+
+        "▶ 輕量課：提肛盆底下一課</button>"+
+        '<button type="button" id="weeklyOpenBtn2">睇成個星期 ›</button>';
+    }else if(entry.status==="skipped"){
+      box.innerHTML="<b>今晚已跳過</b>"+head+
+        "<p>跳過唔使補做，唔好聽日谷兩份。想做返都可以而家開始。</p>";
+      btns.innerHTML='<button type="button" class="weekly-main" id="weeklyStartBtn">'+
+        "▶ 而家開始今晚嗰課</button>"+
+        '<button type="button" id="weeklyOpenBtn2">睇成個星期 ›</button>';
+    }else if(!entry.item||entry.item.kind==="rest"){
+      var pIdx=courseNextLesson("pelvic"); if(pIdx>=8) pIdx=7;
+      box.innerHTML="<b>🌙 今晚休息日</b>"+head+
+        "<p>今晚唔使谷，簽到休息就得。想輕輕郁下，可選輕量課：提肛盆底第 "+
+        (pIdx+1)+" 課 "+esc(courseLessonTitle("pelvic",pIdx))+"（約 "+
+        COURSES.pelvic.lessons[pIdx].mins+" 分鐘）。</p>";
+      btns.innerHTML='<button type="button" class="weekly-main" id="weeklyRestBtn">'+
+        "✓ 簽到休息</button>"+
+        '<button type="button" id="weeklyLightBtn">▶ 可選輕量課</button>'+
+        '<button type="button" id="weeklyOpenBtn2">睇成個星期 ›</button>';
+    }else{
+      box.innerHTML="<b>今晚做邊課</b>"+
+        '<p class="weekly-tonight">'+esc(itemLabel(entry.item))+" · 約 "+
+        itemMins(entry.item)+" 分鐘 · "+esc(s.time)+"</p>"+head+
+        "<p>撳開始即刻入嗰課／嗰個模式；做完會自動簽到。唔想做可以跳過，唔使補。</p>";
+      btns.innerHTML='<button type="button" class="weekly-main" id="weeklyStartBtn">'+
+        "▶ 今晚開始</button>"+
+        '<button type="button" id="weeklyCheckBtn">✓ 簽到完成</button>'+
+        '<button type="button" id="weeklySkipBtn">跳過今晚</button>'+
+        '<button type="button" id="weeklyOpenBtn2">成個星期 ›</button>';
+    }
+    var bind=function(id,fn){ var b=$(id); if(b) b.addEventListener("click",fn); };
+    bind("weeklyStartBtn",function(){ startWeeklyItem(key,false); });
+    bind("weeklyLightBtn",function(){ startWeeklyItem(key,true); });
+    bind("weeklyCheckBtn",function(){
+      weeklySetStatus(key,"done");
+      appToast("✓ 已簽到完成，連續簽到 "+weeklyStreak()+" 日。");
+    });
+    bind("weeklyRestBtn",function(){
+      weeklySetStatus(key,"rest-done");
+      appToast("✓ 休息已簽到，連續簽到 "+weeklyStreak()+" 日。");
+    });
+    bind("weeklySkipBtn",function(){ weeklySetStatus(key,"skipped"); });
+    bind("weeklyUndoBtn",function(){ weeklySetStatus(key,""); });
+    bind("weeklyOpenBtn2",function(){
+      weeklyDraft=null; openSheet("📅 每週訓練計劃",renderWeeklySheet);
+    });
+  }
+  var weeklyDraft=null;
+  function weeklyDefaultDraft(){
+    var todayIdx=(new Date().getDay()+6)%7;
+    var days=[todayIdx];
+    [2,4,6,1,3,5,0].forEach(function(d){
+      if(days.length<4&&days.indexOf(d)<0) days.push(d);
+    });
+    return {focus:"balanced",sessions:4,
+      days:days.sort(function(a,b){return a-b;}),time:"21:30",length:20};
+  }
+  function weeklyICS(){
+    var s=weeklyState.settings;
+    if(!s) return "";
+    var wk=weeklyEnsureCurrent(),trainDays=[];
+    if(wk){
+      var mon=mondayOf(new Date());
+      for(var i=0;i<7;i++){
+        var e=wk.days[dateKey(addDays(mon,i))];
+        if(e&&e.item&&e.item.kind!=="rest") trainDays.push(i);
+      }
+    }
+    if(!trainDays.length) trainDays=s.days.slice();
+    var lines=["BEGIN:VCALENDAR","VERSION:2.0",
+      "PRODID:-//coffee-timer//weekly//ZH-HK","CALSCALE:GREGORIAN"];
+    var now=new Date();
+    var stamp=now.getUTCFullYear()+
+      String(now.getUTCMonth()+1).padStart(2,"0")+
+      String(now.getUTCDate()).padStart(2,"0")+"T"+
+      String(now.getUTCHours()).padStart(2,"0")+
+      String(now.getUTCMinutes()).padStart(2,"0")+
+      String(now.getUTCSeconds()).padStart(2,"0")+"Z";
+    var timeParts=s.time.split(":");
+    var hh=parseInt(timeParts[0],10)||21,mm=parseInt(timeParts[1],10)||30;
+    for(var offset=0;offset<28;offset++){
+      var d=addDays(new Date(),offset);
+      var dow=(d.getDay()+6)%7;
+      if(trainDays.indexOf(dow)<0) continue;
+      var start=new Date(d.getFullYear(),d.getMonth(),d.getDate(),hh,mm);
+      var end=new Date(start.getTime()+s.length*60000);
+      var fmtD=function(x){
+        return x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+
+          String(x.getDate()).padStart(2,"0")+"T"+
+          String(x.getHours()).padStart(2,"0")+
+          String(x.getMinutes()).padStart(2,"0")+"00";
+      };
+      lines.push("BEGIN:VEVENT",
+        "UID:coffee-"+dateKey(d)+"-"+hh+mm+"@coffee-timer",
+        "DTSTAMP:"+stamp,
+        "DTSTART:"+fmtD(start),
+        "DTEND:"+fmtD(end),
+        "SUMMARY:咖啡時間",
+        "DESCRIPTION:咖啡時間",
+        "BEGIN:VALARM","TRIGGER:-PT10M","ACTION:DISPLAY",
+        "DESCRIPTION:咖啡時間","END:VALARM",
+        "END:VEVENT");
+    }
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n")+"\r\n";
+  }
+  function renderWeeklySheet(body){
+    var scrollTop=body.parentElement?body.parentElement.scrollTop:0;
+    if(!weeklyDraft)
+      weeklyDraft=weeklyState.settings?
+        JSON.parse(JSON.stringify(weeklyState.settings)):weeklyDefaultDraft();
+    var d=weeklyDraft;
+    var html="";
+    if(weeklyState.settings){
+      weeklyEnsureCurrent();
+      var stats=weeklyWeekStats();
+      html+='<p class="sub">本週完成 <b>'+stats.done+"/"+stats.sessions+
+        " 次</b> · 簽到 "+stats.checkins+"/7 日 · 🔥 連續簽到 "+
+        weeklyStreak()+" 日。做完今晚嗰課會自動簽到；休息日簽到休息都計連續。</p>"+
+        weeklyDotsHTML();
+      var mon=mondayOf(new Date()),today=todayKey();
+      html+='<div class="weekly-list">';
+      for(var i=0;i<7;i++){
+        var dk=dateKey(addDays(mon,i)),e=weeklyEntry(dk);
+        if(!e) continue;
+        var isToday=dk===today,isRest=!e.item||e.item.kind==="rest";
+        var statusTxt=e.status==="done"?"✓ 已簽到完成":
+          e.status==="rest-done"?"✓ 休息已簽到":
+          e.status==="skipped"?"已跳過":
+          e.status==="past"?"已過":isToday?"今晚":"未做";
+        html+='<div class="weekly-row'+(isToday?" today":"")+
+          (e.status==="done"||e.status==="rest-done"?" done":"")+'">'+
+          '<div class="weekly-day"><b>'+WEEKDAY_NAMES[i]+"</b><span>"+
+          (parseDateKey(dk).getMonth()+1)+"/"+parseDateKey(dk).getDate()+
+          (isToday?" · 今日":"")+"</span></div>"+
+          '<div class="weekly-main"><b>'+esc(itemLabel(e.item))+"</b>"+
+          "<p>"+(isRest?"休息，唔使谷":("約 "+itemMins(e.item)+" 分鐘 · "+
+            esc(weeklyState.settings.time)))+" · "+statusTxt+"</p>"+
+          '<div class="lesson-btns">';
+        if(e.status!=="past"&&e.status!=="done"&&e.status!=="rest-done"){
+          if(!isRest)
+            html+='<button type="button" class="lesson-go" data-w-start="'+dk+
+              '">▶ 開始</button>'+
+              '<button type="button" data-w-check="'+dk+'">✓ 簽到完成</button>'+
+              '<button type="button" data-w-skip="'+dk+'">跳過</button>';
+          else
+            html+='<button type="button" class="lesson-go" data-w-rest="'+dk+
+              '">✓ 簽到休息</button>'+
+              '<button type="button" data-w-light="'+dk+'">▶ 可選輕量課</button>';
+          if(i<6)
+            html+='<button type="button" data-w-swap="'+dk+'">同聽日交換</button>';
+        }else if(e.status==="done"||e.status==="rest-done"){
+          html+='<button type="button" data-w-undo="'+dk+'">取消簽到</button>';
+        }
+        html+="</div></div></div>";
+      }
+      html+="</div>"+
+        '<button type="button" class="ghost-btn" id="weeklyRegenBtn">'+
+        "↻ 重新產生今個星期（保留已簽到）</button>"+
+        '<button type="button" class="ghost-btn" id="weeklyICSBtn">'+
+        "⬇ 匯出提醒 .ics（只寫「咖啡時間」）</button>"+
+        '<p class="note">.ics 入面每個提醒標題同內容都只係「咖啡時間」，'+
+        "匯入 iPhone／Google Calendar 之後，鎖屏通知唔會露餡。"+
+        "匯出未來 4 星期、跟今個星期嘅訓練星期同時間。</p>"+
+        '<p class="sheet-status" id="weeklyStatus" role="status"></p>';
+    }else{
+      html+='<p class="sub">第一次設定：揀好之後即刻排今個星期剩低嘅日子，'+
+        "今晚就有課做，唔使等下星期。休息日自動隔開，唔會連續兩日"+
+        "高強度前列腺／控射。</p>";
+    }
+    html+='<div class="label">專注方向</div><div class="seg" id="wFocusSeg">'+
+      Object.keys(FOCUS_LABELS).map(function(k){
+        return '<button type="button" data-w-focus="'+k+'" aria-pressed="'+
+          (d.focus===k)+'">'+FOCUS_LABELS[k]+"</button>";
+      }).join("")+"</div>"+
+      '<div class="label">每星期幾次</div><div class="seg" id="wSessionsSeg">'+
+      [3,4,5].map(function(n){
+        return '<button type="button" data-w-sessions="'+n+'" aria-pressed="'+
+          (d.sessions===n)+'">'+n+" 次</button>";
+      }).join("")+"</div>"+
+      '<div class="label">偏好日子（撳嚟揀／唔揀）</div>'+
+      '<div class="seg" id="wDaysSeg">'+
+      WEEKDAY_NAMES.map(function(name,i){
+        return '<button type="button" data-w-day="'+i+'" aria-pressed="'+
+          (d.days.indexOf(i)>=0)+'">週'+"一二三四五六日"[i]+"</button>";
+      }).join("")+"</div>"+
+      '<p class="note">偏好日少過次數會自動補隔得開嘅日子；多過次數會平均抽。'+
+      "今晚係偏好日嘅話，今晚一定有課。</p>"+
+      '<div class="form-grid form-2"><div><label for="wTime">偏好時間</label>'+
+      '<input type="time" id="wTime" value="'+esc(d.time)+'"></div>'+
+      '<div><label for="wLength">每次大約幾耐</label>'+
+      '<select id="wLength">'+
+      [15,20,30,40].map(function(n){
+        return '<option value="'+n+'"'+(d.length===n?" selected":"")+">"+
+          n+" 分鐘</option>";
+      }).join("")+"</select></div></div>"+
+      '<button type="button" class="start-btn" id="weeklySaveBtn">'+
+      (weeklyState.settings?"儲存設定並重新排今個星期":
+        "建立計劃（今晚即刻開始）")+"</button>"+
+      '<p class="note">計劃會排下一課未完成嘅開發課程（跟專注方向），'+
+      "做完一課下星期自動排下一課。計劃、簽到同連續日數存喺呢部機，"+
+      "備份匯出會一齊包埋。</p>";
+    body.innerHTML=html;
+    if(body.parentElement) body.parentElement.scrollTop=scrollTop;
+    var rerender=function(){ renderWeeklySheet(body); };
+    Array.prototype.forEach.call(body.querySelectorAll("[data-w-focus]"),function(b){
+      b.addEventListener("click",function(){ d.focus=b.dataset.wFocus; rerender(); });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll("[data-w-sessions]"),function(b){
+      b.addEventListener("click",function(){
+        d.sessions=parseInt(b.dataset.wSessions,10); rerender(); });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll("[data-w-day]"),function(b){
+      b.addEventListener("click",function(){
+        var day=parseInt(b.dataset.wDay,10),idx=d.days.indexOf(day);
+        if(idx>=0) d.days.splice(idx,1); else d.days.push(day);
+        d.days.sort(function(a,b2){return a-b2;});
+        rerender();
+      });
+    });
+    var timeEl=body.querySelector("#wTime");
+    if(timeEl) timeEl.addEventListener("change",function(){ d.time=this.value||"21:30"; });
+    var lenEl=body.querySelector("#wLength");
+    if(lenEl) lenEl.addEventListener("change",function(){
+      d.length=parseInt(this.value,10)||20; });
+    var saveBtn=body.querySelector("#weeklySaveBtn");
+    if(saveBtn) saveBtn.addEventListener("click",function(){
+      if(timeEl&&timeEl.value) d.time=timeEl.value;
+      if(lenEl) d.length=parseInt(lenEl.value,10)||20;
+      var first=!weeklyState.settings;
+      weeklyState.settings=JSON.parse(JSON.stringify(d));
+      if(first) weeklyState.createdAt=Date.now();
+      weeklyGenerate(mondayOf(new Date()),!first);
+      saveWeekly(); renderWeeklyCard(); rerender();
+      appToast(first?"計劃排好喇，今晚嗰課喺主選單最上面，撳開始就得。":
+        "設定已儲存，今個星期重新排好（已簽到嘅保留）。");
+    });
+    var regenBtn=body.querySelector("#weeklyRegenBtn");
+    if(regenBtn) regenBtn.addEventListener("click",function(){
+      weeklyGenerate(mondayOf(new Date()),true);
+      renderWeeklyCard(); rerender();
+      appToast("今個星期重新產生咗，已簽到嘅日子保留。");
+    });
+    var icsBtn=body.querySelector("#weeklyICSBtn");
+    if(icsBtn) icsBtn.addEventListener("click",function(){
+      var ok=downloadText("coffee-time.ics",weeklyICS());
+      var st=body.querySelector("#weeklyStatus");
+      if(st) st.textContent=ok?
+        "已匯出 coffee-time.ics，匯入月曆之後提醒只會寫「咖啡時間」。":
+        "呢部機下載唔到檔案，試下用電腦開呢頁下載。";
+    });
+    var bindAll=function(attr,fn){
+      Array.prototype.forEach.call(body.querySelectorAll("["+attr+"]"),function(b){
+        b.addEventListener("click",function(){ fn(b.getAttribute(attr)); });
+      });
+    };
+    bindAll("data-w-start",function(k){ startWeeklyItem(k,false); });
+    bindAll("data-w-light",function(k){ startWeeklyItem(k,true); });
+    bindAll("data-w-check",function(k){
+      weeklySetStatus(k,"done"); rerender(); });
+    bindAll("data-w-rest",function(k){
+      weeklySetStatus(k,"rest-done"); rerender(); });
+    bindAll("data-w-skip",function(k){
+      weeklySetStatus(k,"skipped"); rerender(); });
+    bindAll("data-w-undo",function(k){
+      weeklySetStatus(k,""); rerender(); });
+    bindAll("data-w-swap",function(k){
+      var nextKey=dateKey(addDays(parseDateKey(k),1));
+      var mon=dateKey(mondayOf(parseDateKey(k)));
+      var wk=weeklyState.weeks[mon];
+      if(!wk||!wk.days[k]||!wk.days[nextKey]) return;
+      var tmp=wk.days[k].item;
+      wk.days[k].item=wk.days[nextKey].item;
+      wk.days[nextKey].item=tmp;
+      if(wk.days[k].status==="skipped") wk.days[k].status="";
+      if(wk.days[nextKey].status==="skipped") wk.days[nextKey].status="";
+      saveWeekly(); renderWeeklyCard(); rerender();
+      appToast("已同聽日交換，休息同訓練日對調咗。");
+    });
+  }
+  $("weeklyOpenBtn").addEventListener("click",function(){
+    weeklyDraft=null; openSheet("📅 每週訓練計劃",renderWeeklySheet);
+  });
+
+  /* ---------- 接返模式切換／即鎖：離開課程頁即停計時 ---------- */
+  var _showMode2=showMode;
+  showMode=function(name){
+    if(name!=="courses") stopCourse();
+    _showMode2(name);
+    $("coursesView").hidden=name!=="courses";
+    if(name==="menu") renderWeeklyCard();
+  };
+  renderCourses();
+  renderWeeklyCard();
+  updateCoursesSub();
+
   /* ---------- 匯出 / 匯入備份 ---------- */
   function backupData(){
     return {app:"training-app",version:1,exportedAt:new Date().toISOString(),
       settings:snapshotSettings(),records:records,toys:toyProfiles,
       sentences:senStore,combo:comboPlan,favourites:favourites,
+      develop:devProgress,courses:courseProgress,weekly:weeklyState,
       lastProstate:storeGet(K_LAST,null)};
   }
   function appendBackupSection(body){
     var div=document.createElement("div");
     div.innerHTML='<div class="label" style="margin-top:20px">備份與還原</div>'+
-      '<p class="sub" style="margin-bottom:10px">將設定、紀錄、玩具檔案、主人句子、最愛組合一次過匯出做一個檔；換機或者清咗瀏覽器資料，匯入返就還原晒。</p>'+
+      '<p class="sub" style="margin-bottom:10px">將設定、紀錄、玩具檔案、主人句子、最愛組合、四個開發課程進度同每週計劃簽到一次過匯出做一個檔；換機或者清咗瀏覽器資料，匯入返就還原晒。</p>'+
       '<button type="button" class="ghost-btn" id="backupExportBtn">⬇ 匯出全部備份（JSON）</button>'+
       '<button type="button" class="ghost-btn" id="backupImportBtn">⬆ 匯入備份檔</button>'+
       '<input type="file" id="backupFile" accept=".json,application/json" hidden>'+
@@ -9541,6 +12306,28 @@
       if(data.combo&&Array.isArray(data.combo.steps)&&data.combo.steps.length)
         comboPlan=data.combo;
       if(Array.isArray(data.favourites)) favourites=data.favourites;
+      if(data.develop&&typeof data.develop==="object"){
+        devProgress=data.develop;
+        if(!devProgress.done) devProgress.done={};
+        if(!devProgress.skipped) devProgress.skipped={};
+        saveDevProgress(); renderDevCourse();
+      }
+      if(data.courses&&typeof data.courses==="object"){
+        COURSE_ORDER.forEach(function(k){
+          if(data.courses[k]&&typeof data.courses[k]==="object"){
+            courseProgress[k]=data.courses[k];
+            if(!courseProgress[k].done) courseProgress[k].done={};
+            if(!courseProgress[k].skipped) courseProgress[k].skipped={};
+          }
+        });
+        saveCourseProgress(); renderCourses();
+      }
+      if(data.weekly&&typeof data.weekly==="object"){
+        weeklyState=data.weekly;
+        if(!weeklyState.weeks) weeklyState.weeks={};
+        weeklyDraft=null;
+        saveWeekly(); renderWeeklyCard();
+      }
       if(data.settings) storeSet(K_SET,data.settings);
       if(data.lastProstate) storeSet(K_LAST,data.lastProstate);
       saveRecords(); saveToys(); saveSentences(); saveComboPlan(); saveFavourites();
@@ -9548,7 +12335,7 @@
       var sl=storeGet(K_LAST,null);
       if(sl&&sl.snap) rememberProstate(sl.snap,sl.label||"");
       closeSheet();
-      appToast("備份已還原：設定、紀錄、玩具、句子同最愛組合都返晒嚟。");
+      appToast("備份已還原：設定、紀錄、玩具、句子、最愛組合、開發進度同每週計劃都返晒嚟。");
     });
   }
 
